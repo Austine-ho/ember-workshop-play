@@ -1865,8 +1865,9 @@ function begin() {
 function tick(dt) { const pause = Net.role === 'solo' && (UI.hold || (UI.tab || UI.mod) && !S.set.auto); if (!pause && scene === 'play') step(dt); Net.tick(dt); if ((saveT += dt) > 10) { saveT = 0; save(); } }
 function loop(t) {
   requestAnimationFrame(loop); const raw = (t - last) / 1000; last = t; if (!(raw > 0)) return; let dt = Math.min(raw, .05); Mus.tick(dt); if (W.slow > 0) { W.slow -= dt; dt *= .3; } if (!running) { if (Art.capy) { W.t += dt; titleDraw(dt); } return; }
+  if (loop.rs) { loop.rs = 0; resize(); } // 改畫布大小會清空畫面，一定要在重畫之前做
   try { tick(dt); if (scene === 'play' && !(window.__g && __g.nr)) render(dt); UI.frame(dt); } catch (e) { console.error(e); if (!loop.er) { loop.er = 1; UI.toast('畫面發生錯誤，已嘗試繼續'); } }
-  if (raw < .2) { slow = lerp(slow, raw, .03); if (slow > .026 && V.q > 1 && W.t > 6) { V.q = V.q > 1.5 ? 1.5 : 1; slow = .016; resize(); } } // 掉幀時自動降解析度
+  if (raw < .2) { slow = lerp(slow, raw, .03); if (slow > .026 && V.q > 1 && W.t > 6) { V.q = V.q > 1.5 ? 1.5 : 1; slow = .016; loop.rs = 1; } } // 掉幀時自動降解析度
 }
 function titleDraw(dt) { if (W.map) return; me.x = Math.cos(W.t * .12) * 420; me.y = Math.sin(W.t * .12) * 420 - 380; me.vx = me.vy = 0; const pl = S.pets.on; S.pets.on = false; const h = Art.hero[me.cls]; me.dead = 0; me.inv = 0; W.hide = 1; render(dt); W.hide = 0; S.pets.on = pl; }
 // 房主切到背景時用 Worker 計時，桌機上隊友不會卡住
