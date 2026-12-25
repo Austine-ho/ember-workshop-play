@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>餘燼工坊：星骸獵人｜手機橫向就能玩的刷寶動作遊戲</title>
+<meta name="description" content="三職業、40 關、十種風格的長地圖，最多四人連線。手機瀏覽器直接玩，免費、免安裝、沒有內購也沒有廣告。">
+<meta property="og:title" content="餘燼工坊：星骸獵人">
+<meta property="og:description" content="手機橫向就能玩的刷寶動作遊戲：三職業、40 關、十種地圖、最多四人連線。免費。">
+<meta property="og:image" content="https://austine-ho.github.io/ember-workshop-play/site/img/og.jpg">
+<meta property="og:url" content="https://austine-ho.github.io/ember-workshop-play/site/">
+<link rel="icon" href="img/icon.png">
+<style>
+:root { --gold: #ffc14d; --deep: #071019; --card: rgba(255,255,255,.06); --stroke: rgba(255,255,255,.14); --safe-l: env(safe-area-inset-left); --safe-r: env(safe-area-inset-right); }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: var(--deep); color: #eef3f6; line-height: 1.65; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 calc(20px + var(--safe-r)) 0 calc(20px + var(--safe-l)); }
+nav { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(12px); background: rgba(7,16,25,.8); border-bottom: 1px solid var(--stroke); }
+nav .wrap { display: flex; align-items: center; gap: 14px; height: 58px; }
+nav img { width: 34px; height: 34px; border-radius: 8px; }
+nav b { font-size: 17px; }
+nav .sp { flex: 1; }
+nav a.l { text-decoration: none; opacity: .85; font-size: 14px; }
+.btn { display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 10px; font-weight: 800; text-decoration: none; border: 1px solid var(--stroke); background: rgba(7,16,25,.6); white-space: nowrap; }
+.btn.p { background: linear-gradient(180deg, #ffc65c, #e58a2c); color: #241200; border: 0; }
+.hero { padding: 56px 0 40px; background: linear-gradient(180deg, rgba(7,16,25,.45), var(--deep)), url(img/hero.webp) center 30%/cover; }
+.hero h1 { font-size: clamp(28px, 6vw, 50px); margin: 0 0 8px; letter-spacing: 2px; color: #ffd98c; }
+.hero p.lead { font-size: clamp(16px, 2.4vw, 19px); max-width: 640px; }
+.hero .shot { margin-top: 26px; border-radius: 14px; overflow: hidden; border: 1px solid var(--stroke); }
+.hero .shot img { display: block; width: 100%; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 34px 0; }
+.nums div { background: var(--card); border: 1px solid var(--stroke); border-radius: 12px; padding: 16px; text-align: center; }
+.nums b { display: block; font-size: 28px; color: var(--gold); }
+h2 { font-size: 25px; margin: 48px 0 16px; }
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.feat article { background: var(--card); border: 1px solid var(--stroke); border-radius: 14px; overflow: hidden; }
+.feat article img { width: 100%; display: block; aspect-ratio: 844/390; object-fit: cover; }
+.feat article div { padding: 14px 18px 18px; }
+.feat h3 { margin: 0 0 6px; font-size: 18px; }
+.feat p { margin: 0; opacity: .88; font-size: 15px; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.gal img { width: 100%; border-radius: 10px; border: 1px solid var(--stroke); display: block; }
+details { background: var(--card); border: 1px solid var(--stroke); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+summary { font-weight: 700; cursor: pointer; }
+footer { margin-top: 60px; padding: 28px 0 40px; border-top: 1px solid var(--stroke); font-size: 14px; opacity: .85; }
+@media (max-width: 720px) { .nums { grid-template-columns: repeat(2, 1fr); } .feat { grid-template-columns: 1fr; } .gal { grid-template-columns: 1fr 1fr; } nav a.l { display: none; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><img src="img/icon.png" alt=""><b>餘燼工坊</b><span class="sp"></span><a class="l" href="#feat">玩法</a><a class="l" href="#gal">截圖</a><a class="l" href="#faq">常見問題</a><a class="btn p" href="../">立即遊玩</a></div></nav>
+<header class="hero"><div class="wrap">
+  <h1>餘燼工坊：星骸獵人</h1>
+  <p class="lead">把手機轉橫就能開打的刷寶動作遊戲。選一個職業，沿著長長的地圖一路打下去，撿裝備、升技能、放大招，也能找朋友一起玩，最多四個人。</p>
+  <div class="cta"><a class="btn p" href="../">免費開始玩</a><a class="btn" href="https://www.dockin.store/apps/ember-workshop">在靠港查看</a></div>
+  <div class="shot"><img src="img/s4.webp" alt="秘法星使在雪原放冰霜技能"></div>
+</div></header>
+<main class="wrap">
+  <section class="nums"><div><b>40</b>個關卡</div><div><b>10</b>種地圖風格</div><div><b>3</b>職業各五招</div><div><b>免費</b>沒有內購和廣告</div></section>
+  <h2 id="feat">玩法</h2>
+  <section class="feat"><article><img src="img/s2.webp" alt="三個職業，各有大招" loading="lazy"><div><h3>三個職業，各有大招</h3><p>星骸獵人遠距離射擊，熔爐狂戰衝進怪堆，秘法星使控場。每個職業五招，打怪集滿就能放大招。</p></div></article><article><img src="img/s6.webp" alt="一路往前走的長地圖" loading="lazy"><div><h3>一路往前走的長地圖</h3><p>每關由好幾個區域連成，路上有岔路、寶箱、伏兵、受困旅人和試煉旗幟。十種地圖各有自己的機關。</p></div></article><article><img src="img/s3.webp" alt="不是只有打怪" loading="lazy"><div><h3>不是只有打怪</h3><p>解除封印、護送礦車、守護爐心、收集星核、搗毀巢穴，八種任務穿插首領戰。</p></div></article><article><img src="img/skill.webp" alt="養成自己的打法" loading="lazy"><div><h3>養成自己的打法</h3><p>升級技能、強化熔爐、點亮星圖、換上更好的裝備。技能點可以重置，不怕點錯。</p></div></article></section>
+  <h2 id="gal">實機截圖</h2>
+  <section class="gal"><img src="img/hub.webp" alt="餘燼工坊大廳" loading="lazy"><img src="img/map.webp" alt="關卡地圖" loading="lazy"><img src="img/s1.webp" alt="護送礦車" loading="lazy"><img src="img/s5.webp" alt="天空浮島放大招" loading="lazy"><img src="img/posts.webp" alt="風景明信片收藏" loading="lazy"><img src="img/s3.webp" alt="楓紅機關庭" loading="lazy"></section>
+  <h2 id="faq">常見問題</h2>
+  <details><summary>需要安裝嗎？</summary><p>不用，瀏覽器打開就能玩。想要全螢幕、像 App 一樣開，可以用瀏覽器選單的「加入主畫面」。</p></details><details><summary>要付費嗎？</summary><p>免費。沒有內購，也沒有廣告，寶物都是打出來的。</p></details><details><summary>怎麼跟朋友一起玩？</summary><p>在工坊按「組隊」開房間，把六碼房間代碼給朋友輸入，最多四人。連線由開房間的人當主機，房主離開時隊伍會解散。少數公司或學校網路會擋住連線，換成手機網路通常就可以。</p></details><details><summary>手忙腳亂怎麼辦？</summary><p>開啟自動模式，角色會自己走路、攻擊和放技能。你也可以只留幾招自己放。</p></details><details><summary>紀錄存在哪裡？</summary><p>存在你這台裝置的瀏覽器。清除瀏覽資料或換手機，紀錄不會跟著走。</p></details><details><summary>隱私</summary><p>不用註冊，遊戲本身不收集個人資料。多人連線時，會透過 PeerJS 的公用配對服務找到對方，並讓玩家的裝置直接互連，過程中會用到網路位址。</p></details><details><summary>音樂是誰做的？</summary><p>全部由 Scott Buckley 創作，以 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授權使用，本遊戲有裁切並調整音量。曲名：Song Of The Forge、Amberlight、Into The Wilds、Balefire、The Illusionist、Legionnaire、Tears of a Distant Sun、Goliath、Fate and Fortune、Victor Lux、Juggernaut。<a href="https://www.scottbuckley.com.au">www.scottbuckley.com.au</a></p></details>
+</main>
+<footer><div class="wrap">餘燼工坊：星骸獵人　測試版　<a href="../">開始玩</a>　<a href="https://www.dockin.store/apps/ember-workshop">靠港頁面</a></div></footer>
+</body>
+</html>

@@ -847,7 +847,7 @@ function updEnemies(dt) {
     else switch (M.ai) {
       case 'melee': if (d < reach) { mv = 0; if (e.at <= 0) { e.at = 1.1; ev(['m', T.pid, e.dmg]); if (e.af === 5) e.hp = Math.min(e.mhp, e.hp + e.mhp * .06); } } break;
       case 'guard': if (d < reach + 8) { mv = 0; if (e.at <= 0) { e.at = 1.7; ev(['m', T.pid, e.dmg]); } } break;
-      case 'heal': { const a2 = D.find(q => q !== e && !q.dead && q.hp < q.mhp * .85 && dist(q, e) < 260); mv = d < 260 ? -.7 : d > 380 ? 1 : 0; if (e.at <= 0 && a2) { e.at = 2.6; for (const q of D) if (!q.dead && dist(q, e) < 230) { if (isB(q)) { if (q.hb > W.t) continue; q.hb = W.t + 3; } q.hp = Math.min(q.mhp, q.hp + q.mhp * (isB(q) ? .008 : .16)); } ev(['hl', e.x | 0, e.y | 0]); } break; }
+      case 'heal': { const a2 = D.find(q => q.k !== 'mender' && !q.dead && q.hp < q.mhp * .85 && dist(q, e) < 260); mv = d < 260 ? -.7 : d > 380 ? 1 : 0; if (e.at <= 0 && a2) { e.at = 2.6; for (const q of D) if (!q.dead && q.k !== 'mender' && dist(q, e) < 230) { if (isB(q)) { if (q.hb > W.t) continue; q.hb = W.t + 3; } q.hp = Math.min(q.mhp, q.hp + q.mhp * (isB(q) ? .008 : .16)); } ev(['hl', e.x | 0, e.y | 0]); } break; }
       case 'snipe': mv = 0; if (d < 680 && e.at <= 0) { e.at = 3.4; ev(['l', e.x | 0, e.y | 0, +a.toFixed(2), 700, 17, 1.05, e.dmg]); } break;
       case 'blink': if (d < reach) { mv = 0; if (e.at <= 0) { e.at = 1.2; ev(['m', T.pid, e.dmg]); } } else if ((e.bl = (e.bl || rnd(1, 3)) - dt) <= 0 && d < 520) { e.bl = 3.4; const q = a + Math.PI + rnd(-1.4, 1.4); W.fx.push({ k: 'spark', x: e.x, y: e.y, z: 30, t: 0, d: .3, c: '#9fe4ff', s: 2 }); e.x = T.x - Math.cos(q) * 85; e.y = T.y - Math.sin(q) * 85; e.at = Math.max(e.at, .55); ev(['z', T.x | 0, T.y | 0, 74, .6, e.dmg * .9, 3]); } break;
       case 'nest': mv = 0; break;
@@ -1208,14 +1208,15 @@ function autoMove(dt) {
   const st = Math.sin(W.t * .7) > 0 ? 1 : -1; return [Math.cos(a + 1.5 * st) * .4, Math.sin(a + 1.5 * st) * .4];
 }
 const _gc = {}; function misGoalC() { const k = W.map.key + W.sp.mi + W.guard; return _gc.k === k ? _gc.p : (_gc.k = k, _gc.p = misGoal()); } // 固定同一個物件，尋路快取才有效
+function noTarget() { if (!S.set.auto && !(me.noT > W.t)) { me.noT = W.t + 1; UI.tick('附近沒有敵人，技能沒有施放'); } }
 function cast(i) {
   if (scene !== 'play' || UI.hold || W.ph === 'over' || me.dead || me.leap || !S.cls) return; const s = me.st;
   if (i === 2) { if (me.cd[2] > 0) return; me.cd[2] = 3; me.dash = .18; me.inv = .32; me.da = me.mv ? Math.atan2(me.vy, me.vx) : me.aim + Math.PI; Snd.play('dash'); novaFx(); return; }
   const si = i < 2 ? i : i - 1, k = CLS[S.cls].sk[si]; if (!skOpen(si)) { UI.tick(`Lv.${SKLV[si]} 解鎖「${k.n}」`); return; } if (k.ult ? me.ult < 100 : me.cd[i] > 0) return; if (me.en < k.en) { if (!S.set.auto) UI.tick('星能不足'); return; }
   me.en -= k.en; me.cd[i] = k.cd * (1 - s.cdr / 100); const T = nearest(me, 420), rk = hero().sk[k.k] || 0, m = skMul(k, rk), w = (1 + s.aoe / 100) * skWide(rk), d = { a: T ? Math.atan2(T.y - me.y, T.x - me.x) : me.aim, m, w: +w.toFixed(2) };
-  if (k.k === 'a1') { const pts = [], ids = []; let p = me; const n = 6 + Math.floor(s.chain); while (pts.length < n) { const e = nearest(p, pts.length ? 230 * w : 430, q => !ids.includes(q.id)); if (!e) break; ids.push(e.id); pts.push([e.x | 0, e.y | 0]); p = e; } if (!pts.length) { me.cd[i] = 0; me.en += k.en; return; } d.p = pts; d.ids = ids; }
+  if (k.k === 'a1') { const pts = [], ids = []; let p = me; const n = 6 + Math.floor(s.chain); while (pts.length < n) { const e = nearest(p, pts.length ? 230 * w : 430, q => !ids.includes(q.id)); if (!e) break; ids.push(e.id); pts.push([e.x | 0, e.y | 0]); p = e; } if (!pts.length) { me.cd[i] = 0; me.en += k.en; return noTarget(); } d.p = pts; d.ids = ids; }
   if (k.k === 'a2') { let c = T || { x: me.x + Math.cos(me.aim) * 200, y: me.y + Math.sin(me.aim) * 200 }, best = 0; for (const e of W.en) if (dist(e, me) < 460) { const n = W.en.reduce((q, o) => q + (dist(o, e) < 180 ? 1 : 0), 0); if (n > best) { best = n; c = e; } } d.p = []; for (let q = 0; q < 8; q++) { const a = rnd(TAU), r = q ? rnd(30, 190) * w : 0; d.p.push([(c.x + Math.cos(a) * r) | 0, (c.y + Math.sin(a) * r) | 0]); } }
-  if (si > 1) { if (rk >= MAXRK) d.w2 = 1; if (!aim2(k.k, d, T)) { me.cd[i] = 0; me.en += k.en; return; } if (k.ult) castUlt(); }
+  if (si > 1) { if (rk >= MAXRK) d.w2 = 1; if (!aim2(k.k, d, T)) { me.cd[i] = 0; me.en += k.en; return noTarget(); } if (k.ult) castUlt(); }
   if (k.k === 'b2') { const l = T ? clamp(dist(T, me) - 60, 0, 190) : 120; d.x = (me.x + Math.cos(d.a) * l) | 0; d.y = (me.y + Math.sin(d.a) * l) | 0; }
   if (!k.ult) UI.skill(k.n); cnt('cast'); act(k.k, d); if (PW.echo && !k.ult && k.k !== 'b1' && k.k !== 'b2' && k.k !== 'h4' && k.k !== 'b4' && k.k !== 'a4' && Math.random() < .25 * PW.echo) W.later.push({ t: .45, f: () => { if (!me.dead) act(k.k, d); } }); else if (PW.echo && !k.ult && ['b1', 'b2', 'b4', 'h4', 'a4'].includes(k.k) && Math.random() < .25 * PW.echo) me.cd[i] = .6;
 }
@@ -1314,6 +1315,7 @@ const Net = {
     c.on('open', () => {
       let pid = 0; for (const i of [1, 2, 3]) if (!this.conns.has(i)) { pid = i; break; }
       if (!pid || (c.metadata && c.metadata.v !== VER)) { c.send({ t: 'no', r: pid ? '遊戲版本不同，請雙方重新整理' : '房間已滿（最多 4 人）' }); setTimeout(() => c.close(), 500); return; }
+      if (this.out.length) { const e = this.out.splice(0); for (const q of this.conns.values()) if (q.open) q.send({ e }); } // 加入前的事件不要送給新隊友
       this.conns.set(pid, c); c.rx = performance.now(); mates.set(pid, this.mate(pid, {})); c.send({ t: 'wel', pid, sp: scene === 'play' && W.ph !== 'over' ? W.sp : null, ph: W.ph }); UI.dirty = 1; Snd.play('level');
       const bye = () => { if (this.conns.get(pid) === c) { this.conns.delete(pid); const m = mates.get(pid); mates.delete(pid); UI.toast((m && m.nm || '隊友') + ' 離開了隊伍'); UI.dirty = 1; UI.team(); } }; c.on('close', bye); c.on('error', bye); c.bye = bye;
       c.on('data', d => { c.rx = performance.now(); try { this.fromClient(pid, d); } catch (e) { } }); UI.team();
@@ -1502,7 +1504,7 @@ function dGround() { // 地面標示：軌道、解封圈、守護圈
   if (M.path) for (const [w, c, d] of [[26, 'rgba(30,20,12,.8)', [8, 14]], [5, '#b98a48', []]]) { g.lineWidth = w; g.strokeStyle = c; g.setLineDash(d); g.beginPath(); M.path.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](p.x, p.y * YS)); g.stroke(); g.setLineDash([]); }
 }
 function dGuide() { // 目標方向箭頭
-  const go = !me.dead && misGoal(); if (!go || dist(go, me) < 230) return; if (W.t - (dGuide.t || 0) > .25 || W.t < dGuide.t) { dGuide.t = W.t; dGuide.o = nav(me, go); } const o = dGuide.o, a = Math.atan2((o.y - me.y) * YS, o.x - me.x), x = me.x + Math.cos(a) * 92, y = me.y * YS - 34 + Math.sin(a) * 74 + Math.sin(W.t * 6) * 2; g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#ffd27a'; g.strokeStyle = '#241200'; g.lineWidth = 3; g.beginPath(); g.moveTo(17, 0); g.lineTo(-9, -12); g.lineTo(-3, 0); g.lineTo(-9, 12); g.closePath(); g.stroke(); g.fill(); g.restore();
+  const go = !me.dead && misGoal(); if (!go || dist(go, me) < 230) return; if (!dGuide.o || W.t - (dGuide.t || 0) > .25 || W.t < dGuide.t) { dGuide.t = W.t; dGuide.o = nav(me, go); } const o = dGuide.o, a = Math.atan2((o.y - me.y) * YS, o.x - me.x), x = me.x + Math.cos(a) * 92, y = me.y * YS - 34 + Math.sin(a) * 74 + Math.sin(W.t * 6) * 2; g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#ffd27a'; g.strokeStyle = '#241200'; g.lineWidth = 3; g.beginPath(); g.moveTo(17, 0); g.lineTo(-9, -12); g.lineTo(-3, 0); g.lineTo(-9, 12); g.closePath(); g.stroke(); g.fill(); g.restore();
 }
 function dBoons() { // 自己身上的祝福外觀
   if (me.dead || scene !== 'play') return; const x = me.x, y = me.y * YS; if (PW.orbit) add(() => { for (let i = 0, n = 1 + PW.orbit; i < n; i++) { const a = W.t * 3.4 + i * TAU / n, px = x + Math.cos(a) * 95, py = y + Math.sin(a) * 95 * YS - 26; g.drawImage(glow('#5cc8ff'), px - 26, py - 26, 52, 52); if (im('fx/slash')) dfx('fx/slash', px, py, 54, 54, W.t * 9 + i); else { g.fillStyle = '#eafcff'; g.fillRect(px - 9, py - 3, 18, 6); } } });
@@ -1863,7 +1865,7 @@ function begin() {
 function tick(dt) { const pause = Net.role === 'solo' && (UI.hold || (UI.tab || UI.mod) && !S.set.auto); if (!pause && scene === 'play') step(dt); Net.tick(dt); if ((saveT += dt) > 10) { saveT = 0; save(); } }
 function loop(t) {
   requestAnimationFrame(loop); const raw = (t - last) / 1000; last = t; if (!(raw > 0)) return; let dt = Math.min(raw, .05); Mus.tick(dt); if (W.slow > 0) { W.slow -= dt; dt *= .3; } if (!running) { if (Art.capy) { W.t += dt; titleDraw(dt); } return; }
-  try { tick(dt); if (scene === 'play') render(dt); UI.frame(dt); } catch (e) { console.error(e); if (!loop.er) { loop.er = 1; UI.toast('畫面發生錯誤，已嘗試繼續'); } }
+  try { tick(dt); if (scene === 'play' && !(window.__g && __g.nr)) render(dt); UI.frame(dt); } catch (e) { console.error(e); if (!loop.er) { loop.er = 1; UI.toast('畫面發生錯誤，已嘗試繼續'); } }
   if (raw < .2) { slow = lerp(slow, raw, .03); if (slow > .026 && V.q > 1 && W.t > 6) { V.q = V.q > 1.5 ? 1.5 : 1; slow = .016; resize(); } } // 掉幀時自動降解析度
 }
 function titleDraw(dt) { if (W.map) return; me.x = Math.cos(W.t * .12) * 420; me.y = Math.sin(W.t * .12) * 420 - 380; me.vx = me.vy = 0; const pl = S.pets.on; S.pets.on = false; const h = Art.hero[me.cls]; me.dead = 0; me.inv = 0; W.hide = 1; render(dt); W.hide = 0; S.pets.on = pl; }
@@ -1894,7 +1896,7 @@ $('#cur').innerHTML = `<span class="cu gold">${gi('ui/gold')}<b id="cg"></b></sp
 $('#team').insertAdjacentHTML('afterbegin', ic('team')); $('#gear').innerHTML = gi('ui/gearset'); $('#pclose').innerHTML = ic('x'); $('#sk2').firstChild.innerHTML = gi('skill/dash');
 load(); me.cls = S.cls || 'hunter'; me.st = calc(me.cls); me.hp = me.st.hp; W.decal = []; resize();
 requestAnimationFrame(() => setTimeout(() => { buildArt(); loadArt(); if (hasArt('bg/title')) $('#tbg').style.backgroundImage = `url(${artUrl('bg/title')})`; $('#go').textContent = S.cls ? '繼續冒險' : '進入裂隙'; $('#go').disabled = false; if (S.cls) $('#tinfo').textContent = `${CLS[S.cls].n}　Lv.${hero().lv}　${campN() >= 40 ? '主線完成' : '進度 ' + STAGES[campN()].id}`; }, 30)); requestAnimationFrame(loop);
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => { });
 if (new URLSearchParams(location.search).get('dev') === 'ember') window.__g = { W, me, mates, Net, UI, ACT, step, get S() { return S; }, set S(v) { S = v; }, calc, restat, best, spawn, STAGES, STG, BOON, BK, PW, giveBoon, stageRoom, dailyRoom, endRoom, tutRoom, startSpec, startStage, stageClear, campN, goals, claimable, nextSpec, W0: () => scene, misGoal, hurt, onHitFx, codAll, ART, Im, goHub, ev, daily, refreshPw, mates, MIS, TALK, onDeath, tick, hitMe, novaFx, makeItem, gainXp, cast, BIO, GAD, needBio, postN, onTrial, updGad, input, V, Mus, Snd, MUS, cast, act, SKLV, sdf, nav, see, genMap, onGo, setWalk, stride, clampRoom, misInit, seeded, pay, forgeCost, skPts, starPts, STARS, skillKeys, petCost, save, sanSave, drop };
 })();</script>
 </body>
