@@ -69,7 +69,7 @@ h3{font-size:1.05rem;line-height:1.3}h3 small{color:var(--mu);font-weight:500}h4
 .cls{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.cls>button{position:relative;background:linear-gradient(color-mix(in srgb,var(--k) 22%,#0b1a1f),#0b1a1f 60%);border:2px solid color-mix(in srgb,var(--k) 45%,#0b1a1f);border-radius:.9rem;padding:.3rem .6rem .6rem;display:grid;justify-items:center;text-align:center;align-content:space-between}.cls .on,.cls>button:active{border-color:var(--k)}.cls canvas{height:7rem;width:7rem}.cls b{font-size:.95rem;color:var(--k)}.cls small{display:block;font-size:.7rem}.cls p{font-size:.7rem;line-height:1.4;margin-top:.2rem}.cls .bars span{display:flex;gap:.4rem;align-items:center;font-size:.65rem;color:var(--mu)}.cls .bars span i{flex:1;height:.25rem;background:#24454c;border-radius:1px}.cls .bars span i b{display:block;height:100%;background:var(--k);border-radius:1px}.cls .bars{margin:.3rem 0}.cls em{display:block;font-style:normal;font-weight:800;background:var(--k);color:#151005;border-radius:.5rem;padding:.25rem}
 /* 標題 */
 #title{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,rgba(3,9,12,.92),rgba(3,9,12,.5) 55%,transparent);padding:0 calc(2.5rem + var(--sl));z-index:4}#title.off{display:none}.tt{max-width:23rem;display:grid;gap:.4rem;justify-items:start}.tt h1{font-size:3.4rem;line-height:1.05;font-weight:900;letter-spacing:.06em;color:#ffd07a;text-shadow:0 0 28px rgba(255,120,30,.55)}.tt h2{font-size:1.3rem;letter-spacing:.42em;font-weight:600;color:#bfe6f5}.tt p{color:#b4cacc;margin:.5rem 0 .8rem}.tt .btn{min-height:3rem;font-size:1.05rem;padding:0 2.2rem}.tt small{color:var(--mu)}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}#banner.go,#cast.go{animation-duration:1.6s!important}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}#lore.go{animation-duration:6s!important}#banner.go,#cast.go{animation-duration:1.6s!important}}
 /* ===== V2：大廳、地圖、劇情、祝福 ===== */
 .gi{width:1.5em;height:1.5em;object-fit:contain;flex:none;display:block}.gi.big{width:4.2rem;height:4.2rem}
 #hub,#over{position:absolute;inset:0;display:none}#hub.on{display:block}#hub{background:radial-gradient(ellipse at 50% 60%,#4a2a12,#0c1a1f 70%)}.hbg,.mbg,.tkbg{position:absolute;inset:0;background:center/cover no-repeat}.hbg::after,.mbg::after,.tkbg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(3,9,12,.55),rgba(3,9,12,.1) 35%,rgba(3,9,12,.65))}
@@ -98,6 +98,11 @@ h3{font-size:1.05rem;line-height:1.3}h3 small{color:var(--mu);font-weight:500}h4
 .sk span .gi{width:100%;height:100%}.sic .gi{width:100%;height:100%}.sic{border:0;width:3.2rem;height:3.2rem}#nav .gi{width:1.6rem;height:1.6rem}#nav .lk .gi{filter:grayscale(1) brightness(.6)}#ptabs .gi{width:1.7rem;height:1.7rem}.cu .gi{width:1.3em;height:1.3em}.hh i .gi{filter:grayscale(1) brightness(.45)}.hh i.on .gi{filter:none}#gear .gi{width:1.3rem;height:1.3rem}
 
 #over.on~#hud #card,#over.on #card{display:none}
+
+#mini{border-radius:.5rem;border:1px solid var(--ln);width:7rem;height:3.5rem}#rt{display:flex;align-items:center;justify-content:center;margin-top:.2rem}#rt i{width:.5rem;height:.5rem;border-radius:50%;background:#1c343a;border:1.5px solid #6b8c92}#rt u{width:1.1rem;height:2px;background:#4a686e}#rt i.on{background:var(--amb);border-color:#fff}#rt i.ok{background:var(--blu);border-color:var(--blu)}#prog.boss #rt{display:none}#bl{top:calc(3.7rem + var(--st))}
+#lore{position:absolute;left:50%;bottom:5.2rem;transform:translateX(-50%);max-width:26rem;text-align:center;opacity:0;pointer-events:none;z-index:2;padding:.6rem 1.4rem;background:rgba(5,16,20,.86);border:1px solid #2f6f86;border-radius:.8rem}#lore p{font-size:.95rem;line-height:1.55;color:#d8f2ff}#lore small{color:var(--blu);font-size:.72rem}#lore.go{animation:lor 6s}@keyframes lor{0%{opacity:0}6%{opacity:1}88%{opacity:1}100%{opacity:0}}.hub #lore{display:none}
+.stp{gap:.5rem;align-items:center}.stp b{min-width:4.6rem}.stp small{flex:1}.stp em{font-style:normal;font-weight:800;min-width:3rem;text-align:center;color:var(--amb)}.tbs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .9rem;max-height:15rem;align-content:start}.tbs b{color:#ffe2a0;font-size:.85rem}.tbs p{font-size:.76rem;line-height:1.5;margin:.15rem 0}
+.stp .gi{width:1.6rem;height:1.6rem}
 </style>
 </head>
 <body>
@@ -107,13 +112,13 @@ h3{font-size:1.05rem;line-height:1.3}h3 small{color:var(--mu);font-weight:500}h4
   <div id="hud">
     <div id="tl"><button id="facew" data-a="nav" data-v="hero" aria-label="角色"><canvas id="face" width="112" height="112"></canvas><b id="lv">1</b></button><div class="bars"><div class="nmr"><b id="nm"></b><span id="pow"></span></div><div class="bar hp"><i id="hpf"></i><span id="hpt"></span></div><div class="bar en"><i id="enf"></i></div><div class="bar xp"><i id="xpf"></i></div></div></div>
     <div id="mates"></div><div id="ticks"></div>
-    <button id="prog" data-a="mis"><span class="pl"><b id="pt"></b><em id="pn"></em></span><span class="bar"><i id="pf"></i></span></button>
+    <button id="prog" data-a="mis"><span class="pl"><b id="pt"></b><em id="pn"></em></span><span class="bar"><i id="pf"></i></span><span id="rt"></span></button>
     <div id="tr"><div id="cur"></div><div class="row"><button id="team" class="chip" data-a="team"><span id="tn">組隊</span></button><button id="retreat" class="chip" data-a="retreat">撤退</button><button id="gear" class="chip" data-a="gear" aria-label="設定"></button></div><canvas id="mini" width="200" height="100"></canvas></div>
     <div id="bl"></div><div id="card"></div><div id="nav"></div>
     <div id="skills"><button id="auto" data-a="auto">AUTO</button><button id="sk2" class="sk s" aria-label="閃避"><span></span><em></em></button><button id="sk0" class="sk"><span></span><em></em></button><button id="sk1" class="sk l"><span></span><em></em></button></div>
     <div id="joy"><i></i></div><div id="cast"></div>
   </div>
-  <div id="banner"></div>
+  <div id="banner"></div><div id="lore"></div>
   <div id="over"></div>
   <div id="panel"><div id="ptabs"></div><div id="pmain"><div id="phead"><div id="pcur"></div><button id="pclose" class="cx" data-a="pclose" aria-label="關閉"></button></div><div id="pbody"></div></div></div>
   <div id="modal"></div>
@@ -186,7 +191,7 @@ const Snd = {
 };
 
 // ===== 遊戲資料 =====
-const VER = 2, SCALE = 8; // SCALE：放大所有傷害/血量數字，追求高暴擊爽感
+const VER = 3, SCALE = 8; // SCALE：放大所有傷害/血量數字，追求高暴擊爽感
 const RAR = [
   { n: '普通', c: '#c9d3d6', m: 1, w: 500 }, { n: '精良', c: '#4db4ff', m: 1.25, w: 320 }, { n: '史詩', c: '#bb6bff', m: 1.55, w: 130 },
   { n: '傳說', c: '#ff9a2e', m: 1.95, w: 34 }, { n: '星話', c: '#ff4a55', m: 2.5, w: 5 }];
@@ -224,7 +229,7 @@ const CLS = {
   },
   arcanist: {
     n: '秘法星使', en: 'ARCANIST', c: '#5cc8ff', role: '極致範圍・元素連鎖', desc: '閃電在怪群間彈跳，隕石一次清空畫面。', team: '清圖、全隊增傷減防', bars: [5, 1, 5],
-    atk: 27, hp: 390, rate: 1.35, range: 390, spd: 195, base: { cr: 10, cd: 75, skd: 10, dr: 8 },
+    atk: 27, hp: 450, rate: 1.35, range: 390, spd: 195, base: { cr: 10, cd: 75, skd: 10, dr: 12 },
     sk: [{ k: 'a1', n: '電漿連鎖', d: '高壓閃電在最多 6 名敵人間彈跳，並降低其防禦。', m: 2.7, cd: 3.6, en: 22 }, { k: 'a2', n: '星落隕石術', d: '召喚燃燒星骸從天而降，大範圍毀滅轟炸。', m: 3.6, cd: 11, en: 45 }],
     ps: [{ k: 'p1', n: '元素共鳴', s: 'vuln', v: 3 }, { k: 'p2', n: '連鎖導體', s: 'chain', v: .5 }, { k: 'p3', n: '星能湧流', s: 'eng', v: 8 }, { k: 'p4', n: '隕石學', s: 'aoe', v: 4 }]
   }
@@ -244,6 +249,7 @@ const MON = {
   slime: { n: '星漿史萊姆', hp: 120, dmg: 12, spd: 95, r: 32, xp: 6, ai: 'melee' },
   slimelet: { n: '小史萊姆', hp: 34, dmg: 8, spd: 140, r: 18, xp: 2, ai: 'melee' },
   nest: { n: '怪物巢穴', hp: 420, dmg: 0, spd: 0, r: 40, xp: 14, ai: 'nest' },
+  thief: { n: '發條偷寶鼠', hp: 230, dmg: 0, spd: 212, r: 24, xp: 20, ai: 'flee' },
   colossus: { n: '熔爐巨像', hp: 2300, dmg: 26, spd: 74, r: 78, xp: 90, boss: 1, pat: ['zones', 'charge', 'ring', 'zones'] },
   queen: { n: '噬星蟲后', hp: 2100, dmg: 23, spd: 92, r: 72, xp: 90, boss: 1, pat: ['summon', 'spiral', 'zones', 'ring'] },
   bishop: { n: '齒輪主教', hp: 2000, dmg: 24, spd: 82, r: 62, xp: 90, boss: 1, pat: ['spiral', 'ring', 'charge', 'zones'] },
@@ -310,7 +316,7 @@ const ic = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="cu
 // ===== 戰役內容：章節、關卡、劇情、祝福、任務 =====
 const MIS = {
   hunt: ['殲滅', '清除區域內的敵人'], collect: ['採集', '找回散落的星核碎片'], survive: ['生存', '撐到裂隙輻射退去'], escort: ['護送', '靠近礦車推進，清開擋路的敵人'],
-  defend: ['守護', '別讓爐心被摧毀'], nest: ['搗巢', '摧毀所有怪物巢穴'], seal: ['解封', '站進光圈為符文碑充能'], boss: ['首領', '擊敗首領']
+  defend: ['守護', '別讓爐心被摧毀'], nest: ['搗巢', '摧毀所有怪物巢穴'], seal: ['解封', '站進光圈為符文碑充能（圈內減傷 25%）'], boss: ['首領', '擊敗首領']
 };
 const MUT = {
   spore: ['毒孢瀰漫', '地面不定時噴出毒霧'], over: ['齒輪過載', '敵人移動與攻擊加快 25%'], frost: ['極寒', '冰柱持續從天而降'], eclipse: ['星蝕', '敵人傷害 +20%，掉寶率 +40%'], swarm: ['蟲潮', '敵人數量 +50%，生命 -25%'], dark: ['長夜', '視野縮小，只看得見身邊的火光']
@@ -372,7 +378,7 @@ const BOON = {
   thorns: ['反震', '受擊時震暈並傷害周圍'], gunner: ['火力支援', '構裝體射速加倍、傷害 +50%'], armor: ['星鋼', '生命 +12%、減傷 +6%'], greed: ['貪婪', '金幣 +40%、掉寶率 +25%'], nova: ['星爆步', '閃避時在原地引發爆炸']
 };
 const BK = Object.keys(BOON), BSTAT = { swift: { ms: 12, as: 12 }, crit: { cr: 8, cd: 25 }, haste: { cdr: 10, eng: 25 }, giant: { aoe: 20, skd: 12 }, armor: { hpp: 12, dr: 6 }, greed: { gold: 40, drop: 25 } };
-const DOORS = { boon: ['強化祝福', '下一次祝福直接得到 2 層'], chest: ['寶箱', '清完下一區會出現寶箱'], heal: ['治療泉', '立刻回復全部生命'], shop: ['旅行商人', '花金幣買補給、祝福或裝備'], elite: ['菁英挑戰', '下一區多 3 隻菁英，必得星核與裝備'], event: ['奇遇', '不知道會遇到什麼'] };
+const DOORS = { boon: ['強化祝福', '路上有星紋神龕，下一次祝福 2 層'], chest: ['寶箱', '路上有守衛看守的大寶箱'], heal: ['治療泉', '路上有泉水，回復全部生命'], shop: ['旅行商人', '路上有商人，賣補給、祝福與裝備'], elite: ['菁英挑戰', '三隻菁英擋路，必得星核與裝備'], event: ['奇遇', '路上有一座神祕祭壇'] };
 const DIC = { boon: 'star', chest: 'chest', heal: 'heal', shop: 'shop', elite: 'elite', event: 'event' };
 // 奇遇：[敘述, [選項, 效果說明, fn 名]...]
 const EVENTS = [
@@ -386,11 +392,11 @@ const GUIDE = [ // [說明, 進度函式, 目標, 獎勵]
   ['完成新手教學', s => s.tut ? 1 : 0, 1, { gold: 800 }], ['通過 1-1', s => campN(s) >= 1 ? 1 : 0, 1, { dust: 20 }], ['升級任一技藝', s => CK.some(k => Object.keys(s.heroes[k].sk).length) ? 1 : 0, 1, { gold: 1500 }], ['任一槽位強化到 +3', s => Math.max(...SK.map(k => s.forge[k] || 0)), 3, { core: 2 }],
   ['吸收 5 次星紋祝福', s => s.stat.boon || 0, 5, { dust: 40 }], ['小水豚升到 3 級', s => s.pets.capy, 3, { gold: 5000 }], ['點亮 3 顆星', s => Object.keys(s.stars).length, 3, { core: 3 }], ['帶回第一枚爐心（1-8）', s => campN(s) >= 8 ? 1 : 0, 1, { core: 5, dust: 100 }],
   ['第一章拿到 20 顆星', s => starsIn(s, 0), 20, { core: 6 }], ['完成一次每日裂隙', s => s.stat.daily || 0, 1, { core: 3 }], ['裝備一件傳說以上裝備', s => CK.some(k => SK.some(q => s.heroes[k].eq[q] && s.heroes[k].eq[q].r > 2)) ? 1 : 0, 1, { dust: 200 }], ['重鑄 5 次詞條', s => s.stat.reroll || 0, 5, { core: 5 }],
-  ['無盡裂隙到達第 5 層', s => s.maxF, 5, { core: 5 }], ['帶回三枚爐心（3-8）', s => campN(s) >= 24 ? 1 : 0, 1, { core: 12, dust: 400 }], ['三個職業都升到 10 級', s => CK.filter(k => s.heroes[k].lv >= 10).length, 3, { core: 10 }], ['重燃高爐（5-8）', s => campN(s) >= 40 ? 1 : 0, 1, { core: 30, dust: 1000 }], ['惡夢難度通過 10 關', s => STAGES.filter(q => s.camp['h' + q.id]).length, 10, { core: 30 }]];
+  ['無盡裂隙到達第 5 層', s => s.maxF, 5, { core: 5 }], ['帶回三枚爐心（3-8）', s => campN(s) >= 24 ? 1 : 0, 1, { core: 12, dust: 400 }], ['三個職業都升到 10 級', s => CK.filter(k => s.heroes[k].lv >= 10).length, 3, { core: 10 }], ['重燃高爐（5-8）', s => campN(s) >= 40 ? 1 : 0, 1, { core: 30, dust: 1000 }], ['惡夢難度通過 10 關', s => STAGES.filter(q => s.camp['h' + q.id]).length, 10, { core: 30 }], ['收錄 10 座星語石碑', s => tabN(s), 10, { core: 10 }], ['找到 30 個路邊秘密', s => s.stat.poi || 0, 30, { dust: 300 }]];
 const DAILY = [['擊敗 150 隻怪物', 'kill', 150], ['擊敗 8 隻菁英', 'elite', 8], ['擊敗 2 隻首領', 'boss', 2], ['通過 3 個關卡', 'stage', 3], ['吸收 6 次祝福', 'boon', 6], ['強化 5 次', 'forge', 5], ['熔解 10 件裝備', 'melt', 10], ['打開 3 個寶箱', 'chest', 3], ['施放 60 次技能', 'cast', 60], ['完成 4 次非殲滅目標', 'mis', 4]];
-const ACH = [['怪物清道夫', 'kill', [200, 1000, 5000, 20000]], ['菁英獵手', 'elite', [20, 100, 400]], ['弒王者', 'boss', [5, 25, 100]], ['裂隙行者', 'stage', [10, 40, 120]], ['無傷通關', 'flawless', [3, 15, 40]], ['星紋學者', 'boon', [30, 150, 500]], ['寶箱愛好者', 'chest', [5, 30, 100]], ['鐵匠學徒', 'forge', [20, 100, 300]], ['傳說收藏家', 'leg', [3, 20, 80]], ['好奇心', 'event', [5, 20, 60]], ['並肩作戰', 'coop', [1, 10, 40]], ['護爐者', 'defend', [3, 12, 40]], ['拆巢專家', 'nest', [10, 50, 150]], ['重鑄狂人', 'reroll', [10, 50, 200]]];
+const ACH = [['怪物清道夫', 'kill', [200, 1000, 5000, 20000]], ['菁英獵手', 'elite', [20, 100, 400]], ['弒王者', 'boss', [5, 25, 100]], ['裂隙行者', 'stage', [10, 40, 120]], ['無傷通關', 'flawless', [3, 15, 40]], ['星紋學者', 'boon', [30, 150, 500]], ['寶箱愛好者', 'chest', [5, 30, 100]], ['鐵匠學徒', 'forge', [20, 100, 300]], ['傳說收藏家', 'leg', [3, 20, 80]], ['好奇心', 'event', [5, 20, 60]], ['並肩作戰', 'coop', [1, 10, 40]], ['護爐者', 'defend', [3, 12, 40]], ['拆巢專家', 'nest', [10, 50, 150]], ['重鑄狂人', 'reroll', [10, 50, 200]], ['探險家', 'poi', [20, 100, 400]], ['石碑解讀者', 'tablet', [5, 12, 20]]];
 const CODT = [10, 60, 250, 1000];
-const LORE = { spider: '本來負責清掃街道。三百年沒人叫牠停。', hound: '背上的水晶會在牠思念主人時發光。', spore: '唯一的眼睛只看得見溫度。', bomber: '礦工替它取名「小砰」。它很想當個好同事。', golem: '每天日出會朝東方鞠躬，那裡曾是城門。', mender: '它的歌能治好一切，除了自己。', shield: '盾上刻著信徒全家的名字。', sniper: '鐘樓沒有鐘，只有它。', wraith: '仍在找通往甲板的樓梯。', slime: '吃飽了就會打嗝，嗝是星星的味道。', nest: '裡面混著廢鐵、蛋，和一本育兒手冊。', colossus: '胸口刻著「守護居民」。', queen: '她只是想讓孩子吃飽。', bishop: '他怕鐘一停，她就會死。', captain: '貨物清單上只有一項：「還給她」。', aether: '她掉下來的時候，先跟大地說了對不起。' };
+const LORE = { spider: '本來負責清掃街道。三百年沒人叫牠停。', hound: '背上的水晶會在牠思念主人時發光。', spore: '唯一的眼睛只看得見溫度。', bomber: '礦工替它取名「小砰」。它很想當個好同事。', golem: '每天日出會朝東方鞠躬，那裡曾是城門。', mender: '它的歌能治好一切，除了自己。', shield: '盾上刻著信徒全家的名字。', sniper: '鐘樓沒有鐘，只有它。', wraith: '仍在找通往甲板的樓梯。', slime: '吃飽了就會打嗝，嗝是星星的味道。', nest: '裡面混著廢鐵、蛋，和一本育兒手冊。', thief: '偷來的寶物從沒花過。牠只是喜歡聽金幣響。', colossus: '胸口刻著「守護居民」。', queen: '她只是想讓孩子吃飽。', bishop: '他怕鐘一停，她就會死。', captain: '貨物清單上只有一項：「還給她」。', aether: '她掉下來的時候，先跟大地說了對不起。' };
 
 // ----- 進度查詢 -----
 const campN = (s = S) => { let n = 0; for (const q of STAGES) { if (!s.camp[q.id]) break; n++; } return n; };
@@ -592,10 +598,11 @@ function buildArt() {
 }
 
 // ===== 圖檔美術（art/ 內的 WebP；缺圖時退回程序化美術）=====
-const ART = {"bg/ch1":"bg/ch1.8b3614.webp","bg/ch2":"bg/ch2.2e5154.webp","bg/ch3":"bg/ch3.1dee17.webp","bg/ch4":"bg/ch4.3d6437.webp","bg/ch5":"bg/ch5.b87123.webp","bg/hub":"bg/hub.a72fb6.webp","bg/map":"bg/map.b9359a.webp","bg/title":"bg/title.cb0e1f.webp","boon/arc":"boon/arc.dd54d1.webp","boon/armor":"boon/armor.e3d059.webp","boon/barrier":"boon/barrier.cdef2e.webp","boon/burst":"boon/burst.70218f.webp","boon/comet":"boon/comet.2bdfb6.webp","boon/crit":"boon/crit.822c1e.webp","boon/echo":"boon/echo.3276f3.webp","boon/ember":"boon/ember.8014d7.webp","boon/execute":"boon/execute.2aa650.webp","boon/frost":"boon/frost.a113f7.webp","boon/giant":"boon/giant.8a57f4.webp","boon/greed":"boon/greed.b232e6.webp","boon/gunner":"boon/gunner.e65f47.webp","boon/haste":"boon/haste.b8fd09.webp","boon/leech":"boon/leech.9dbedc.webp","boon/nova":"boon/nova.f7c6cc.webp","boon/orbit":"boon/orbit.f4a181.webp","boon/rage":"boon/rage.fec0cf.webp","boon/swift":"boon/swift.512561.webp","boon/thorns":"boon/thorns.d3267a.webp","boss/aether":"boss/aether.b024c2.webp","boss/bishop":"boss/bishop.2abc48.webp","boss/captain":"boss/captain.fad152.webp","boss/colossus":"boss/colossus.857479.webp","boss/queen":"boss/queen.bc9654.webp","bust/arcanist":"bust/arcanist.e52322.webp","bust/breaker":"bust/breaker.ed77e7.webp","bust/hunter":"bust/hunter.db9772.webp","bust/lumi":"bust/lumi.104596.webp","bust/marlene":"bust/marlene.adb936.webp","bust/nox":"bust/nox.0875c2.webp","floor/1":"floor/1.40b202.webp","floor/2":"floor/2.df4f04.webp","floor/3":"floor/3.58ba66.webp","floor/4":"floor/4.0552dd.webp","floor/5":"floor/5.589d49.webp","fx/beam":"fx/beam.c71463.webp","fx/bluering":"fx/bluering.1af0dc.webp","fx/bolt":"fx/bolt.27345a.webp","fx/boom":"fx/boom.d0b881.webp","fx/bullet":"fx/bullet.1f6b0f.webp","fx/foe":"fx/foe.1593cf.webp","fx/foe2":"fx/foe2.8fd875.webp","fx/heal":"fx/heal.f90444.webp","fx/ice":"fx/ice.bac6c4.webp","fx/meteor":"fx/meteor.6b629c.webp","fx/orb":"fx/orb.6dba8a.webp","fx/ring":"fx/ring.4ad631.webp","fx/rune":"fx/rune.573daf.webp","fx/shock":"fx/shock.9a2911.webp","fx/slash":"fx/slash.764e5d.webp","fx/spark":"fx/spark.3d64fe.webp","hero/arcanist-attack":"hero/arcanist-attack.c41d40.webp","hero/arcanist-idle":"hero/arcanist-idle.124228.webp","hero/arcanist-run1":"hero/arcanist-run1.ba235d.webp","hero/arcanist-run2":"hero/arcanist-run2.d31a4c.webp","hero/breaker-attack":"hero/breaker-attack.dbb235.webp","hero/breaker-idle":"hero/breaker-idle.715aa5.webp","hero/breaker-run1":"hero/breaker-run1.133217.webp","hero/breaker-run2":"hero/breaker-run2.a5b334.webp","hero/hunter-attack":"hero/hunter-attack.c505c2.webp","hero/hunter-idle":"hero/hunter-idle.c662e4.webp","hero/hunter-run1":"hero/hunter-run1.81097a.webp","hero/hunter-run2":"hero/hunter-run2.6527d2.webp","item/boot-0":"item/boot-0.2ad664.webp","item/boot-1":"item/boot-1.792f25.webp","item/boot-2":"item/boot-2.c1d24d.webp","item/chest-0":"item/chest-0.264579.webp","item/chest-1":"item/chest-1.957b50.webp","item/chest-2":"item/chest-2.83afda.webp","item/glove-0":"item/glove-0.4188a2.webp","item/glove-1":"item/glove-1.8fd1bb.webp","item/glove-2":"item/glove-2.c9e0d5.webp","item/helm-0":"item/helm-0.5d6361.webp","item/helm-1":"item/helm-1.b73b48.webp","item/helm-2":"item/helm-2.e25b8a.webp","item/neck-0":"item/neck-0.64013e.webp","item/neck-1":"item/neck-1.204f55.webp","item/neck-2":"item/neck-2.f130aa.webp","item/relic-0":"item/relic-0.139529.webp","item/relic-1":"item/relic-1.5f39d3.webp","item/relic-2":"item/relic-2.8af8e6.webp","item/ring-0":"item/ring-0.1af551.webp","item/ring-1":"item/ring-1.344752.webp","item/ring-2":"item/ring-2.a96956.webp","item/weapon-arcanist-0":"item/weapon-arcanist-0.ea21eb.webp","item/weapon-arcanist-1":"item/weapon-arcanist-1.8325ab.webp","item/weapon-arcanist-2":"item/weapon-arcanist-2.d9d097.webp","item/weapon-breaker-0":"item/weapon-breaker-0.94649b.webp","item/weapon-breaker-1":"item/weapon-breaker-1.3d663f.webp","item/weapon-breaker-2":"item/weapon-breaker-2.3f88e2.webp","item/weapon-hunter-0":"item/weapon-hunter-0.e735d7.webp","item/weapon-hunter-1":"item/weapon-hunter-1.5bf824.webp","item/weapon-hunter-2":"item/weapon-hunter-2.2296b9.webp","mission/boss":"mission/boss.7927e6.webp","mission/chest":"mission/chest.01e3d4.webp","mission/collect":"mission/collect.ddd547.webp","mission/defend":"mission/defend.563c69.webp","mission/elite":"mission/elite.b26253.webp","mission/escort":"mission/escort.7fbe1d.webp","mission/event":"mission/event.67d3d6.webp","mission/heal":"mission/heal.7314fe.webp","mission/hunt":"mission/hunt.7ed945.webp","mission/nest":"mission/nest.9ac9ab.webp","mission/seal":"mission/seal.c9544c.webp","mission/shop":"mission/shop.38ce42.webp","mission/survive":"mission/survive.9a292d.webp","mob/bomber":"mob/bomber.2cf24d.webp","mob/golem":"mob/golem.2c0a91.webp","mob/hound":"mob/hound.05be6c.webp","mob/mender":"mob/mender.bdbf0b.webp","mob/nest":"mob/nest.67941f.webp","mob/shield":"mob/shield.b76fd4.webp","mob/slime":"mob/slime.fd4870.webp","mob/sniper":"mob/sniper.e19b62.webp","mob/spider":"mob/spider.ba4db3.webp","mob/spore":"mob/spore.f21dbe.webp","mob/wraith":"mob/wraith.23d262.webp","obj/capy-run":"obj/capy-run.7ce09e.webp","obj/capy":"obj/capy.6cd341.webp","obj/cart":"obj/cart.2dffe6.webp","obj/chest-open":"obj/chest-open.40b015.webp","obj/chest":"obj/chest.987d92.webp","obj/core":"obj/core.5c0292.webp","obj/crate":"obj/crate.5cc2f4.webp","obj/merchant":"obj/merchant.8cfc88.webp","obj/portal":"obj/portal.f67ada.webp","obj/seal":"obj/seal.baac5a.webp","obj/shard":"obj/shard.fcaa33.webp","obj/turret":"obj/turret.b751f2.webp","prop/p1a":"prop/p1a.e94137.webp","prop/p1b":"prop/p1b.65a7d0.webp","prop/p2a":"prop/p2a.d26b29.webp","prop/p2b":"prop/p2b.173891.webp","prop/p3a":"prop/p3a.cac623.webp","prop/p3b":"prop/p3b.3166ab.webp","prop/p4a":"prop/p4a.e0c381.webp","prop/p4b":"prop/p4b.d85ea7.webp","prop/p5a":"prop/p5a.377855.webp","prop/p5b":"prop/p5b.3a0102.webp","skill/a1":"skill/a1.fff2e3.webp","skill/a2":"skill/a2.02d515.webp","skill/b1":"skill/b1.cbefd9.webp","skill/b2":"skill/b2.ec91ee.webp","skill/dash":"skill/dash.044c81.webp","skill/h1":"skill/h1.4f6b42.webp","skill/h2":"skill/h2.fb651d.webp","ui/bag":"ui/bag.5ae3f5.webp","ui/codex":"ui/codex.3b8d1a.webp","ui/coop":"ui/coop.280741.webp","ui/core":"ui/core.c2d79d.webp","ui/daily":"ui/daily.8b958f.webp","ui/dust":"ui/dust.02ef61.webp","ui/endless":"ui/endless.52fbdd.webp","ui/forge":"ui/forge.4b76f2.webp","ui/gearset":"ui/gearset.e76a72.webp","ui/gold":"ui/gold.60b223.webp","ui/hero":"ui/hero.931ca2.webp","ui/lock":"ui/lock.a5f2aa.webp","ui/map":"ui/map.2729ea.webp","ui/medal":"ui/medal.8b6b9c.webp","ui/pet":"ui/pet.1cce35.webp","ui/quest":"ui/quest.4120a8.webp","ui/retreat":"ui/retreat.1b40a1.webp","ui/skill":"ui/skill.dd3d7c.webp","ui/star":"ui/star.8e7b32.webp"}, Im = {}, _wh = {};
+const ART = {"bg/ch1":"bg/ch1.8b3614.webp","bg/ch2":"bg/ch2.2e5154.webp","bg/ch3":"bg/ch3.1dee17.webp","bg/ch4":"bg/ch4.3d6437.webp","bg/ch5":"bg/ch5.b87123.webp","bg/hub":"bg/hub.a72fb6.webp","bg/map":"bg/map.b9359a.webp","bg/title":"bg/title.cb0e1f.webp","boon/arc":"boon/arc.dd54d1.webp","boon/armor":"boon/armor.e3d059.webp","boon/barrier":"boon/barrier.cdef2e.webp","boon/burst":"boon/burst.70218f.webp","boon/comet":"boon/comet.2bdfb6.webp","boon/crit":"boon/crit.822c1e.webp","boon/echo":"boon/echo.3276f3.webp","boon/ember":"boon/ember.8014d7.webp","boon/execute":"boon/execute.2aa650.webp","boon/frost":"boon/frost.a113f7.webp","boon/giant":"boon/giant.8a57f4.webp","boon/greed":"boon/greed.b232e6.webp","boon/gunner":"boon/gunner.e65f47.webp","boon/haste":"boon/haste.b8fd09.webp","boon/leech":"boon/leech.9dbedc.webp","boon/nova":"boon/nova.f7c6cc.webp","boon/orbit":"boon/orbit.f4a181.webp","boon/rage":"boon/rage.fec0cf.webp","boon/swift":"boon/swift.512561.webp","boon/thorns":"boon/thorns.d3267a.webp","boss/aether":"boss/aether.b024c2.webp","boss/bishop":"boss/bishop.2abc48.webp","boss/captain":"boss/captain.fad152.webp","boss/colossus":"boss/colossus.857479.webp","boss/queen":"boss/queen.bc9654.webp","bust/arcanist":"bust/arcanist.e52322.webp","bust/breaker":"bust/breaker.ed77e7.webp","bust/hunter":"bust/hunter.db9772.webp","bust/lumi":"bust/lumi.104596.webp","bust/marlene":"bust/marlene.adb936.webp","bust/nox":"bust/nox.0875c2.webp","deco/1a":"deco/1a.f14ff2.webp","deco/1b":"deco/1b.4b8047.webp","deco/1c":"deco/1c.f9fb43.webp","deco/1d":"deco/1d.8704a3.webp","deco/1e":"deco/1e.12765e.webp","deco/1f":"deco/1f.553c35.webp","deco/2a":"deco/2a.7378a8.webp","deco/2b":"deco/2b.c1926a.webp","deco/2c":"deco/2c.6aa43d.webp","deco/2d":"deco/2d.869ead.webp","deco/2e":"deco/2e.e4aedb.webp","deco/2f":"deco/2f.07ba88.webp","deco/3a":"deco/3a.c495eb.webp","deco/3b":"deco/3b.4fb547.webp","deco/3c":"deco/3c.068f6d.webp","deco/3d":"deco/3d.730876.webp","deco/3e":"deco/3e.981c71.webp","deco/3f":"deco/3f.fd2830.webp","deco/4a":"deco/4a.814c5d.webp","deco/4b":"deco/4b.2d0b74.webp","deco/4c":"deco/4c.4877f2.webp","deco/4d":"deco/4d.f9dfa9.webp","deco/4e":"deco/4e.cd7f2f.webp","deco/4f":"deco/4f.47e47e.webp","deco/5a":"deco/5a.ab879d.webp","deco/5b":"deco/5b.435f9f.webp","deco/5c":"deco/5c.f81c1c.webp","deco/5d":"deco/5d.2873d9.webp","deco/5e":"deco/5e.a2e126.webp","deco/5f":"deco/5f.90f642.webp","floor/1":"floor/1.40b202.webp","floor/2":"floor/2.df4f04.webp","floor/3":"floor/3.58ba66.webp","floor/4":"floor/4.0552dd.webp","floor/5":"floor/5.589d49.webp","fx/beam":"fx/beam.c71463.webp","fx/bluering":"fx/bluering.1af0dc.webp","fx/bolt":"fx/bolt.27345a.webp","fx/boom":"fx/boom.d0b881.webp","fx/bullet":"fx/bullet.1f6b0f.webp","fx/foe":"fx/foe.1593cf.webp","fx/foe2":"fx/foe2.8fd875.webp","fx/heal":"fx/heal.f90444.webp","fx/ice":"fx/ice.bac6c4.webp","fx/meteor":"fx/meteor.6b629c.webp","fx/orb":"fx/orb.6dba8a.webp","fx/ring":"fx/ring.4ad631.webp","fx/rune":"fx/rune.573daf.webp","fx/shock":"fx/shock.9a2911.webp","fx/slash":"fx/slash.764e5d.webp","fx/spark":"fx/spark.3d64fe.webp","hero/arcanist-attack":"hero/arcanist-attack.c41d40.webp","hero/arcanist-idle":"hero/arcanist-idle.124228.webp","hero/arcanist-run1":"hero/arcanist-run1.ba235d.webp","hero/arcanist-run2":"hero/arcanist-run2.d31a4c.webp","hero/breaker-attack":"hero/breaker-attack.dbb235.webp","hero/breaker-idle":"hero/breaker-idle.715aa5.webp","hero/breaker-run1":"hero/breaker-run1.133217.webp","hero/breaker-run2":"hero/breaker-run2.a5b334.webp","hero/hunter-attack":"hero/hunter-attack.c505c2.webp","hero/hunter-idle":"hero/hunter-idle.c662e4.webp","hero/hunter-run1":"hero/hunter-run1.81097a.webp","hero/hunter-run2":"hero/hunter-run2.6527d2.webp","item/boot-0":"item/boot-0.2ad664.webp","item/boot-1":"item/boot-1.792f25.webp","item/boot-2":"item/boot-2.c1d24d.webp","item/chest-0":"item/chest-0.264579.webp","item/chest-1":"item/chest-1.957b50.webp","item/chest-2":"item/chest-2.83afda.webp","item/glove-0":"item/glove-0.4188a2.webp","item/glove-1":"item/glove-1.8fd1bb.webp","item/glove-2":"item/glove-2.c9e0d5.webp","item/helm-0":"item/helm-0.5d6361.webp","item/helm-1":"item/helm-1.b73b48.webp","item/helm-2":"item/helm-2.e25b8a.webp","item/neck-0":"item/neck-0.64013e.webp","item/neck-1":"item/neck-1.204f55.webp","item/neck-2":"item/neck-2.f130aa.webp","item/relic-0":"item/relic-0.139529.webp","item/relic-1":"item/relic-1.5f39d3.webp","item/relic-2":"item/relic-2.8af8e6.webp","item/ring-0":"item/ring-0.1af551.webp","item/ring-1":"item/ring-1.344752.webp","item/ring-2":"item/ring-2.a96956.webp","item/weapon-arcanist-0":"item/weapon-arcanist-0.ea21eb.webp","item/weapon-arcanist-1":"item/weapon-arcanist-1.8325ab.webp","item/weapon-arcanist-2":"item/weapon-arcanist-2.d9d097.webp","item/weapon-breaker-0":"item/weapon-breaker-0.94649b.webp","item/weapon-breaker-1":"item/weapon-breaker-1.3d663f.webp","item/weapon-breaker-2":"item/weapon-breaker-2.3f88e2.webp","item/weapon-hunter-0":"item/weapon-hunter-0.e735d7.webp","item/weapon-hunter-1":"item/weapon-hunter-1.5bf824.webp","item/weapon-hunter-2":"item/weapon-hunter-2.2296b9.webp","mission/boss":"mission/boss.7927e6.webp","mission/chest":"mission/chest.01e3d4.webp","mission/collect":"mission/collect.ddd547.webp","mission/defend":"mission/defend.563c69.webp","mission/elite":"mission/elite.b26253.webp","mission/escort":"mission/escort.7fbe1d.webp","mission/event":"mission/event.67d3d6.webp","mission/heal":"mission/heal.7314fe.webp","mission/hunt":"mission/hunt.7ed945.webp","mission/nest":"mission/nest.9ac9ab.webp","mission/seal":"mission/seal.c9544c.webp","mission/shop":"mission/shop.38ce42.webp","mission/survive":"mission/survive.9a292d.webp","mob/bomber":"mob/bomber.2cf24d.webp","mob/golem":"mob/golem.2c0a91.webp","mob/hound":"mob/hound.05be6c.webp","mob/mender":"mob/mender.bdbf0b.webp","mob/nest":"mob/nest.67941f.webp","mob/shield":"mob/shield.b76fd4.webp","mob/slime":"mob/slime.fd4870.webp","mob/sniper":"mob/sniper.e19b62.webp","mob/spider":"mob/spider.ba4db3.webp","mob/spore":"mob/spore.f21dbe.webp","mob/thief":"mob/thief.dba333.webp","mob/wraith":"mob/wraith.23d262.webp","obj/altar":"obj/altar.63f609.webp","obj/barrel":"obj/barrel.34c02d.webp","obj/camp":"obj/camp.cc3a78.webp","obj/capy-run":"obj/capy-run.7ce09e.webp","obj/capy":"obj/capy.6cd341.webp","obj/cart":"obj/cart.2dffe6.webp","obj/chest-open":"obj/chest-open.40b015.webp","obj/chest":"obj/chest.987d92.webp","obj/core":"obj/core.5c0292.webp","obj/crate":"obj/crate.5cc2f4.webp","obj/fountain":"obj/fountain.16d223.webp","obj/gate-open":"obj/gate-open.013fcb.webp","obj/gate":"obj/gate.bfdc83.webp","obj/merchant":"obj/merchant.8cfc88.webp","obj/portal":"obj/portal.f67ada.webp","obj/seal":"obj/seal.baac5a.webp","obj/shard":"obj/shard.fcaa33.webp","obj/shrine-off":"obj/shrine-off.73b94e.webp","obj/shrine":"obj/shrine.4530f7.webp","obj/sign":"obj/sign.cfb573.webp","obj/tablet":"obj/tablet.eb0f36.webp","obj/turret":"obj/turret.b751f2.webp","obj/vent":"obj/vent.dc39ac.webp","prop/p1a":"prop/p1a.e94137.webp","prop/p1b":"prop/p1b.65a7d0.webp","prop/p2a":"prop/p2a.d26b29.webp","prop/p2b":"prop/p2b.173891.webp","prop/p3a":"prop/p3a.cac623.webp","prop/p3b":"prop/p3b.3166ab.webp","prop/p4a":"prop/p4a.e0c381.webp","prop/p4b":"prop/p4b.d85ea7.webp","prop/p5a":"prop/p5a.377855.webp","prop/p5b":"prop/p5b.3a0102.webp","road/1":"road/1.b46e27.webp","road/2":"road/2.b79c78.webp","road/3":"road/3.fda86f.webp","road/4":"road/4.ac6ba6.webp","road/5":"road/5.a7d777.webp","skill/a1":"skill/a1.fff2e3.webp","skill/a2":"skill/a2.02d515.webp","skill/b1":"skill/b1.cbefd9.webp","skill/b2":"skill/b2.ec91ee.webp","skill/dash":"skill/dash.044c81.webp","skill/h1":"skill/h1.4f6b42.webp","skill/h2":"skill/h2.fb651d.webp","ui/bag":"ui/bag.5ae3f5.webp","ui/codex":"ui/codex.3b8d1a.webp","ui/coop":"ui/coop.280741.webp","ui/core":"ui/core.c2d79d.webp","ui/daily":"ui/daily.8b958f.webp","ui/dust":"ui/dust.02ef61.webp","ui/endless":"ui/endless.52fbdd.webp","ui/explore":"ui/explore.e7559f.webp","ui/forge":"ui/forge.4b76f2.webp","ui/gearset":"ui/gearset.e76a72.webp","ui/gold":"ui/gold.60b223.webp","ui/hero":"ui/hero.931ca2.webp","ui/lock":"ui/lock.a5f2aa.webp","ui/map":"ui/map.2729ea.webp","ui/medal":"ui/medal.8b6b9c.webp","ui/pet":"ui/pet.1cce35.webp","ui/quest":"ui/quest.4120a8.webp","ui/retreat":"ui/retreat.1b40a1.webp","ui/skill":"ui/skill.dd3d7c.webp","ui/star":"ui/star.8e7b32.webp","ui/view":"ui/view.bfc404.webp"}, Im = {}, _wh = {};
 const hasArt = k => k in ART, artUrl = k => 'art/' + ART[k];
 const im = k => Im[k];
-function loadArt() { for (const k in ART) if (/^(hero|mob|boss|obj|prop|fx|floor|item)\//.test(k)) { const i = new Image(); i.decoding = 'async'; i.onload = () => { Im[k] = i; if (k.startsWith('floor/')) setFloor(+k[6] - 1, i); if (UI && /^(hero|obj)/.test(k)) UI.pc = null, UI.dirty = 1; }; let n = 0; i.onerror = () => { if (n++ < 3) setTimeout(() => i.src = artUrl(k) + '?r=' + n, 1500 * n); }; i.src = artUrl(k); } }
+function loadArt() { for (const k in ART) if (/^(hero|mob|boss|obj|prop|fx|floor|item|deco|road|mission)\//.test(k)) { const i = new Image(); i.decoding = 'async'; i.onload = () => { Im[k] = i; if (k.startsWith('floor/')) setFloor(+k[6] - 1, i); if (UI && /^(hero|obj)/.test(k)) UI.pc = null, UI.dirty = 1; }; let n = 0; i.onerror = () => { if (n++ < 3) setTimeout(() => i.src = artUrl(k) + '?r=' + n, 1500 * n); }; i.src = artUrl(k); } }
+function needBg(ci) { const k = 'bg/ch' + (ci + 1); if (!hasArt(k) || Im[k]) return; const i = new Image(); i.onload = () => { Im[k] = i; }; i.src = artUrl(k); }
 function setFloor(n, i) { Art.floor[n] = mk(1024, 512, c => { c.drawImage(i, 0, 0, 1024, 512); c.fillStyle = 'rgba(4,10,14,.28)'; c.fillRect(0, 0, 1024, 512); }, 1); }
 const white = k => _wh[k] || (_wh[k] = (() => { const i = Im[k], c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(255,255,255,.42)'; x.fillRect(0, 0, c.width, c.height); return c; })());
 // 以腳底為原點畫圖；h 是畫面高度
@@ -623,7 +630,7 @@ function sanItem(o) {
 let _uid = Date.now() % 1e9; const uid = () => ++_uid;
 function sanSave(d) {
   d = d && typeof d === 'object' ? d : {}; const I = (v, df = 0, mx = 1e300) => Math.floor(num0(v, 0, mx, df)), set = d.set || {};
-  const o = { v: 1, cls: own(CLS, d.cls) ? d.cls : null, name: String(d.name || '').slice(0, 8), heroes: {}, gold: I(d.gold), dust: I(d.dust), core: I(d.core), bag: [], forge: {}, stars: {}, maxF: I(d.maxF, 0, 9999), floor: Math.max(1, I(d.floor, 1, 9999)), kills: I(d.kills), pets: { capy: Math.max(1, I(d.pets && d.pets.capy, 1, 100)), turret: Math.max(1, I(d.pets && d.pets.turret, 1, 100)), on: !(d.pets && d.pets.on === false) }, set: { snd: set.snd !== false, shake: set.shake !== false, num: set.num !== false, auto: set.auto !== false, melt: I(set.melt, 0, 4) }, seen: !!d.seen };
+  const o = { v: 1, cls: own(CLS, d.cls) ? d.cls : null, name: String(d.name || '').slice(0, 8), heroes: {}, gold: I(d.gold), dust: I(d.dust), core: I(d.core), bag: [], forge: {}, stars: {}, maxF: I(d.maxF, 0, 9999), floor: Math.max(1, I(d.floor, 1, 9999)), kills: I(d.kills), pets: { capy: Math.max(1, I(d.pets && d.pets.capy, 1, 100)), turret: Math.max(1, I(d.pets && d.pets.turret, 1, 100)), on: !(d.pets && d.pets.on === false) }, set: { snd: set.snd !== false, shake: set.shake !== false, num: set.num !== false, auto: set.auto !== false, melt: I(set.melt, 0, 4), view: Math.round(num0(set.view, 60, 120, 90)), ui: Math.round(num0(set.ui, 75, 115, 90)) }, seen: !!d.seen };
   o.floor = Math.min(o.floor, o.maxF + 1);
   for (const k of CK) {
     const h = (d.heroes && d.heroes[k]) || {}, n = newHero(); n.lv = Math.max(1, I(h.lv, 1, 999)); n.xp = I(h.xp);
@@ -634,7 +641,7 @@ function sanSave(d) {
   o.bag = (Array.isArray(d.bag) ? d.bag : []).map(sanItem).filter(Boolean).slice(0, BAG_MAX);
   for (const s of SK) o.forge[s] = I(d.forge && d.forge[s], 0, 500);
   o.camp = {}; for (const h of ['', 'h']) for (const q of STAGES) { const v = I(d.camp && d.camp[h + q.id], 0, 3); if (v) o.camp[h + q.id] = v; }
-  o.stat = cmap(d.stat); if (!d.stat && d.kills) o.stat.kill = I(d.kills); o.cod = cmap(d.cod); o.ach = cmap(d.ach, 9); o.guide = cmap(d.guide, 1); o.seenT = cmap(d.seenT, 1); o.tut = d.tut || o.maxF > 0 ? 1 : 0;
+  o.stat = cmap(d.stat); if (!d.stat && d.kills) o.stat.kill = I(d.kills); o.cod = cmap(d.cod); o.ach = cmap(d.ach, 9); o.guide = cmap(d.guide, 1); o.seenT = cmap(d.seenT, 1); o.lore = cmap(d.lore, 1); o.tut = d.tut || o.maxF > 0 ? 1 : 0;
   o.day = d.day && Array.isArray(d.day.q) && Number.isFinite(d.day.d) ? { d: d.day.d, q: d.day.q.filter(x => Array.isArray(x) && DAILY[x[0]]).slice(0, 5).map(x => [x[0], num0(x[1], 0, 1e15, 0), x[2] ? 1 : 0]), box: d.day.box ? 1 : 0, run: d.day.run ? 1 : 0 } : null;
   let sp = starTot(o); for (const n of STARS) { const r = Math.min(sp, n.max || 1, I(d.stars && d.stars[n.id])); if (r && (!n.p || o.stars[n.p])) { o.stars[n.id] = r; sp -= r; } }
   return o;
@@ -669,7 +676,7 @@ function calc(cls = S.cls, swap) {
   for (const s of SK) { const it = swap && s in swap ? swap[s] : h.eq[s]; if (!it) continue; const v = mainVal(it) * forgeMul(s); if (SLOTS[s].main === 'atk') atk += v; else hp += v; for (const a of it.a) t[a[0]] += affVal(it, a); }
   for (const p of C.ps) add({ [p.s]: p.v }, h.sk[p.k] || 0);
   for (const id in S.stars) add(STARMAP[id].s, S.stars[id]);
-  if (cls === S.cls && W.boons) for (const k in BSTAT) add(BSTAT[k], pwOf(k, h, swap)); if (W.tmp) add(W.tmp); const cb = codAll() * .4 + hearts() * 5; t.atkp += cb; t.hpp += cb;
+  if (cls === S.cls && W.boons) for (const k in BSTAT) add(BSTAT[k], pwOf(k, h, swap)); if (W.tmp) add(W.tmp); if (W.buf && cls === S.cls) add(W.buf.o); const cb = codAll() * .4 + hearts() * 5; t.atkp += cb; t.hpp += cb;
   t.gold += (S.pets.capy - 1) * 3; for (const k in CAP) t[k] = Math.min(CAP[k], t[k]);
   t.atk = atk * (1 + t.atkp / 100); t.hp = hp * (1 + t.hpp / 100);
   const dps = t.atk * (1 + t.cr / 100 * t.cd / 100) * (1 + t.as / 100 * .6 + t.bas / 250) * (1 + t.skd / 160) * (1 + t.cdr / 160 + t.eng / 500 + t.vuln / 300 + t.aoe / 300 + t.chain / 12), ehp = t.hp / (1 - t.dr / 100) * (1 + t.ls * .08);
@@ -701,7 +708,6 @@ function gainXp(v) {
 }
 
 // ===== 戰鬥模擬 =====
-const ROOM = 1280; // |x|+|y| <= ROOM
 const W = { floor: 1, kills: 0, goal: 40, ph: 'hunt', en: [], shots: [], es: [], zones: [], fx: [], nums: [], loot: [], obs: [], dots: [], later: [], t: 0, shake: 0, spawnT: 0, phT: 0 };
 const me = { pid: 0, x: 0, y: 0, hp: 1, en: 100, cd: [0, 0, 0], atkT: 0, face: 1, aim: 0, ph: 0, mv: 0, dead: 0, st: null, own: true, inv: 0, whirl: 0, dash: 0, swing: 0, hurtT: 0, cls: 'hunter' };
 const pet = { x: -40, y: 20, face: 1, ph: 0, atkT: 0 };
@@ -711,7 +717,6 @@ const nP = () => 1 + mates.size;
 const isAuth = () => Net.role !== 'client';
 let eid = 1;
 function restat() { const r = me.st ? me.hp / me.st.hp : 1; me.st = calc(); refreshPw(); me.hp = clamp(r, 0, 1) * me.st.hp; UI.dirty = 1; }
-function clampRoom(o, r = 30) { const m = ROOM - r * 1.5, s = Math.abs(o.x) + Math.abs(o.y); if (s > m) { const d = (s - m) / 2; o.x -= Math.sign(o.x) * d; o.y -= Math.sign(o.y) * d; } for (const b of W.obs) { const dx = o.x - b.x, dy = o.y - b.y, q = b.r + r * .7, d2 = dx * dx + dy * dy; if (d2 < q * q) { const d = Math.sqrt(d2) || 1, nx = dx / d, ny = dy / d; o.x = b.x + nx * q - ny * 1.5; o.y = b.y + ny * q + nx * 1.5; } } }
 
 // 事件：房主產生 → 自己套用 + 廣播
 function ev(e) { applyEv(e); if (Net.role === 'host') Net.out.push(e); }
@@ -724,15 +729,18 @@ function applyEv(e) {
     case 'd': onDeath(e); break;
     case 'r': UI.unres(); loadRoom(sanSpec(e[1])); break;
     case 'h': UI.unres(); goHub(); break;
-    case 'rc': onRoomClear(e[1], e[2], e[3], num0(e[4], -900, 900, 0), num0(e[5], -900, 900, 0)); break;
+    case 'rc': onRoomClear(e[1], e[2], e[3]); break;
+    case 'go': onGo(); break;
     case 'x': onFail(); break;
     case 'pk': W.fx.push({ k: 'ring', x: e[1], y: e[2], r: 120, t: 0, d: .5, c: '#5cc8ff' }, { k: 'spark', x: e[1], y: e[2], z: 30, t: 0, d: .4, c: '#bff0ff', s: 2.5 }); Snd.play('loot'); break;
+    case 'pt': W.fx.push({ k: 'spark', x: e[1], y: e[2], z: 20, t: 0, d: .4, c: '#ffd27a', s: 1.2 }); break;
+    case 'tl': UI.tick('偷寶鼠鑽進地洞溜走了…'); W.fx.push({ k: 'boom', x: e[1], y: e[2], r: 60, t: 0, d: .4, c: '#ffd27a' }); break;
     case 'hl': W.fx.push({ k: 'heal', x: e[1], y: e[2], t: 0, d: .7 }); break;
     case 'p2': UI.warn2(); Snd.play('warn'); shake(12); W.fx.push({ k: 'boom', x: e[1], y: e[2], r: 300, t: 0, d: .7, c: '#ff4a55' }); break;
   }
 }
 function hitMe(d) {
-  if (me.dead || me.inv > 0 || W.ph === 'over' || W.ph === 'clear') return; if (UI.hold) return; if (me.bar) { me.bar = 0; me.inv = .3; W.fx.push({ k: 'ring', x: me.x, y: me.y, r: 80, t: 0, d: .3, c: '#5cc8ff' }); Snd.play('hit'); return; } thornsFx(); d *= (1 - me.st.dr / 100) * (me.whirl > 0 ? .6 : 1); me.hp -= d; me.hurtT = .25; Snd.play('hurt');
+  if (me.dead || me.inv > 0 || W.ph === 'over' || W.ph === 'clear') return; if (UI.hold) return; if (me.bar) { me.bar = 0; me.inv = .3; W.fx.push({ k: 'ring', x: me.x, y: me.y, r: 80, t: 0, d: .3, c: '#5cc8ff' }); Snd.play('hit'); return; } thornsFx(); if (W.ph === 'hunt' && W.ms.k === 'seal' && W.ms.o.some(o => o.v < 1 && dist(o, me) < 125)) d *= .75; d *= (1 - me.st.dr / 100) * (me.whirl > 0 ? .6 : 1); me.hp -= d; me.hurtT = .25; Snd.play('hurt');
   W.nums.push({ x: me.x, y: me.y, z: 90, v: '-' + fmt(d), t: 0, c: '#ff6a6a', s: 17, vx: rnd(-20, 20), vz: 120 }); shake(4);
   if (me.hp <= 0) { me.hp = 0; me.dead = mates.size ? 6 : 3; W.myD++; me.whirl = 0; UI.tick('你倒下了，等待餘燼重燃…'); W.fx.push({ k: 'boom', x: me.x, y: me.y, r: 80, t: 0, d: .5, c: '#5cc8ff' }); }
 }
@@ -775,6 +783,7 @@ function onDeath(e) {
   if (big || Math.random() < (el ? .8 : .12)) drop('d', x, y, Math.ceil((big ? 14 : el ? 5 : 1) * (1 + f * .08) * co));
   if (big) drop('c', x, y, 2 + Math.floor(f / 10)); else if (el && Math.random() < .2) drop('c', x, y, 1);
   const lk = (1 + s.drop / 100) * (W.sp.mu === 'eclipse' ? 1.4 : 1), il = itLv(), dn = big ? 3 : el ? 1 : Math.random() < .055 * lk ? 1 : 0; // 每位玩家在自己的裝置上獨立擲骰
+  if (k === 'thief') { UI.tick('<b style="color:#ffd27a">偷寶鼠掉了一地寶物！</b>'); Snd.play('epic'); for (let q = 10; q--;) drop('g', x, y, g * .8); drop('d', x, y, 6 + f); drop('i', x, y, makeItem(il, rollRar(lk * 3, 2))); if (Math.random() < .5) drop('c', x, y, 1); }
   for (let q = 0; q < dn; q++) drop('i', x, y, makeItem(il, rollRar(lk * (big ? 3.5 : el ? 2 : 1), big && !q ? 2 : big || el ? 1 : 0)));
 }
 function drop(k, x, y, v) {
@@ -790,7 +799,7 @@ function spawn(k, x, y, el, mb) {
   e.mhp = e.hp = M.hp * mobHp(f) * (mb ? 34 * 90 / M.hp : el ? 5 : M.boss ? 4.6 : 1) * (e.af === 2 && !mb ? 1.7 : 1) * (mu === 'swarm' && !M.boss ? .75 : 1) * co * (f < 3 ? .8 : 1); e.dmg = M.dmg * mobDmg(f) * (el ? 1.5 : 1) * (mu === 'eclipse' ? 1.2 : 1); if (el) e.h *= 1.35; clampRoom(e, e.r); W.en.push(e); return e;
 }
 function updEnemies(dt) {
-  const ps = players().filter(p => !p.dead), D = W.en, ov = W.sp.mu === 'over' ? 1.25 : 1; if (W.ms && W.ms.k === 'defend' && W.ph === 'hunt') ps.push({ x: 0, y: 0, pid: -1, cls: 'core' });
+  const ps = players().filter(p => !p.dead), D = W.en, ov = W.sp.mu === 'over' ? 1.25 : 1; if (W.ms && W.ms.k === 'defend' && W.ph === 'hunt') ps.push({ x: W.ms.o[0].x, y: W.ms.o[0].y, pid: -1, cls: 'core' });
   for (const e of D) {
     const M = MON[e.k]; e.born += dt; e.vu = Math.max(0, e.vu - dt); if (e.pt > 0) { e.pt -= dt; e.x = lerp(e.x, e.px, Math.min(1, dt * 9)); e.y = lerp(e.y, e.py, Math.min(1, dt * 9)); }
     if (e.stn > 0) { e.stn -= dt; e.mv = 0; clampRoom(e, e.r); continue; } if (e.born < .5) continue;
@@ -808,12 +817,13 @@ function updEnemies(dt) {
       case 'snipe': mv = 0; if (d < 680 && e.at <= 0) { e.at = 3.4; ev(['l', e.x | 0, e.y | 0, +a.toFixed(2), 700, 17, 1.05, e.dmg]); } break;
       case 'blink': if (d < reach) { mv = 0; if (e.at <= 0) { e.at = 1.2; ev(['m', T.pid, e.dmg]); } } else if ((e.bl = (e.bl || rnd(1, 3)) - dt) <= 0 && d < 520) { e.bl = 3.4; const q = a + Math.PI + rnd(-1.4, 1.4); W.fx.push({ k: 'spark', x: e.x, y: e.y, z: 30, t: 0, d: .3, c: '#9fe4ff', s: 2 }); e.x = T.x - Math.cos(q) * 85; e.y = T.y - Math.sin(q) * 85; e.at = Math.max(e.at, .55); ev(['z', T.x | 0, T.y | 0, 74, .6, e.dmg * .9, 3]); } break;
       case 'nest': mv = 0; break;
+      case 'flee': { mv = 0; if (d < 430 || e.run) { e.run = (e.run || 0) + dt; mv = d < 620 ? 1 : 0; const A = curA(), G = W.ph === 'road' ? A.e : e.gx || A.e; if ((e.ft2 = (e.ft2 || 0) - dt) <= 0) { e.ft2 = .3; const n = nav(e, G); e.fa = Math.atan2(n.y - e.y, n.x - e.x); if (dist(e, G) < 90) e.gx = pick([A.w, A.e, A.c]); } if (Math.random() < dt * 5) ev(['pt', e.x | 0, e.y | 0]); if (e.run > 13) { e.dead = 1; ev(['tl', e.x | 0, e.y | 0]); } } break; }
       case 'dash': if (d < reach) { mv = 0; if (e.at <= 0) { e.at = 1.3; ev(['m', T.pid, e.dmg * .7]); } } else if (d < 250 && d > 90 && e.at <= 0) { e.at = 3; e.wind = .5; e.nx = 'dash'; e.da = a; ev(['l', e.x | 0, e.y | 0, +a.toFixed(2), 270, 38, .5, 0]); } break;
       case 'shoot': if (d < 320) { mv = d < 180 ? -.6 : 0; if (e.at <= 0) { e.at = 2.5; const n = e.el ? 3 : 1; for (let i = 0; i < n; i++) ev(['s', e.x | 0, e.y | 0, +(a + (i - (n - 1) / 2) * .28).toFixed(2), 190, e.dmg, 0]); } } break;
       case 'bomb': if (d < 66) { e.wind = .75; e.nx = 'die'; ev(['z', e.x | 0, e.y | 0, 105, .75, e.dmg, 1]); } break;
       case 'slam': if (d < reach + 26) { mv = 0; if (e.at <= 0) { e.at = 2.5; e.wind = .7; e.nx = ''; ev(['z', (e.x + Math.cos(a) * 45) | 0, (e.y + Math.sin(a) * 45) | 0, 92, .7, e.dmg, 0]); } } break;
     }
-    e.mv = mv; if (mv) { e.x += Math.cos(a) * sp * mv * dt; e.y += Math.sin(a) * sp * mv * dt; } clampRoom(e, e.r);
+    e.mv = mv; if (mv) { let q = a; if (mv > 0) { if ((e.nt = (e.nt || rnd(.3)) - dt) <= 0) { e.nt = .35; e.via = see(e, T) ? null : nav(e, T); } if (e.via) q = Math.atan2(e.via.y - e.y, e.via.x - e.x); } if (e.fa !== undefined) { q = e.fa; if (Math.abs(Math.cos(q)) > .1) e.face = Math.cos(q) > 0 ? 1 : -1; } e.x += Math.cos(q) * sp * mv * dt; e.y += Math.sin(q) * sp * mv * dt; } clampRoom(e, e.r);
   }
   for (let i = 0; i < D.length; i++) for (let j = i + 1; j < D.length; j++) { const a = D[i], b = D[j], dx = b.x - a.x, dy = b.y - a.y, q = (a.r + b.r) * .85, d2 = dx * dx + dy * dy; if (d2 < q * q && d2 > .01) { const d = Math.sqrt(d2), p = (q - d) * .25 / d, fx = q => MON[q.k].boss || q.k === 'nest' || q.k === 'sniper' ? 0 : 1, wa = fx(a), wb = fx(b); a.x -= dx * p * wa; a.y -= dy * p * wa; b.x += dx * p * wb; b.y += dy * p * wb; } }
   W.en = W.en.filter(e => !e.dead);
@@ -832,7 +842,7 @@ function bossAct(e, pt, ps, T, rage) {
 function step(dt) {
   W.t += dt; W.phT += dt; W.shake = Math.max(0, W.shake - dt * 30);
   for (const l of W.later.splice(0)) { l.t -= dt; if (l.t <= 0) l.f(); else W.later.push(l); }
-  tickFx(dt); updMe(dt); for (const m of mates.values()) updMate(m, dt); updPet(dt);
+  tickFx(dt); updMe(dt); updPoi(dt); for (const m of mates.values()) updMate(m, dt); updPet(dt);
   if (isAuth()) { director(dt); updEnemies(dt); } else for (const e of W.en) { e.x = lerp(e.x, e.tx, Math.min(1, dt * 12)); e.y = lerp(e.y, e.ty, Math.min(1, dt * 12)); e.vu -= dt; e.stn -= dt; }
   for (const e of W.en) { e.fl -= dt; if (e.mv) e.ph += dt * 9 * Math.abs(e.mv); else if (e.k === 'spore' || isB(e)) e.ph += dt * 3; }
   updShots(dt); updZones(dt); updLoot(dt);
@@ -843,13 +853,13 @@ function step(dt) {
 function updShots(dt) {
   for (const s of W.shots) {
     s.t += dt; if (s.home) { const e = W.en.find(q => q.id === s.home); if (e) { const a = Math.atan2(e.y - s.y, e.x - s.x), v = hyp(s.vx, s.vy), c = Math.atan2(s.vy, s.vx), n = c + clamp(angDiff(a, c), -7 * dt, 7 * dt); s.vx = Math.cos(n) * v; s.vy = Math.sin(n) * v; } }
-    s.x += s.vx * dt; s.y += s.vy * dt; if (Math.abs(s.x) + Math.abs(s.y) > ROOM) s.t = 9;
+    s.x += s.vx * dt; s.y += s.vy * dt; if (sdf(W.walk, s.x, s.y) > 190) s.t = 9;
     if (s.t < s.life) for (const e of W.en) if (!s.hit.has(e.id) && hyp(e.x - s.x, e.y - s.y) < e.r + 12) {
       s.hit.add(e.id); if (s.aoe) { W.fx.push({ k: 'ring', x: s.x, y: s.y, r: s.aoe, t: 0, d: .25, c: '#5cc8ff' }); if (s.own) for (const q of W.en) if (hyp(q.x - s.x, q.y - s.y) < s.aoe + q.r) hurt(q, s.m, s.o); } else if (s.own) hurt(e, s.m, s.o);
       W.fx.push({ k: 'spark', x: s.x, y: s.y, z: 30, t: 0, d: .16, c: s.c }); if (--s.pc <= 0) { s.t = 9; break; }
     }
   } W.shots = W.shots.filter(s => s.t < s.life);
-  for (const s of W.es) { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; if (hyp(s.x - me.x, s.y - me.y) < 24 && !me.dead) { if (me.inv <= 0) { hitMe(s.dmg); s.t = 9; } } if (Math.abs(s.x) + Math.abs(s.y) > ROOM) s.t = 9; } W.es = W.es.filter(s => s.t < 5);
+  for (const s of W.es) { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; if (hyp(s.x - me.x, s.y - me.y) < 24 && !me.dead) { if (me.inv <= 0) { hitMe(s.dmg); s.t = 9; } } if (sdf(W.walk, s.x, s.y) > 150) s.t = 9; } W.es = W.es.filter(s => s.t < 5);
 }
 const inZone = (z, p, m = 0) => { if (!z.line) return hyp(p.x - z.x, p.y - z.y) < z.r + m; const dx = p.x - z.x, dy = p.y - z.y, c = Math.cos(z.a), s = Math.sin(z.a), u = dx * c + dy * s, v = -dx * s + dy * c; return u > -30 && u < z.len + 30 && Math.abs(v) < z.w + m; };
 function updZones(dt) { for (const z of W.zones) { z.t += dt; if (z.t >= z.d) { if (z.dmg && !me.dead && inZone(z, me, 8)) hitMe(z.dmg); if (!z.line) { W.fx.push({ k: 'boom', x: z.x, y: z.y, r: z.r * 1.1, t: 0, d: .4, c: z.k ? '#ff6a3a' : '#d8b48a' }); if (dist(z, me) < 420) { shake(5); Snd.play('boom'); } } } } W.zones = W.zones.filter(z => z.t < z.d); }
@@ -862,55 +872,181 @@ function updLoot(dt) {
 }
 function updPet(dt) {
   if (!S.pets.on) return; let t = null, bd = 460; for (const l of W.loot) if (l.z <= 0 && l.t > .6) { const d = dist(l, pet); if (d < bd && dist(l, me) < 520) { bd = d; t = l; } }
-  const g = t || { x: me.x - me.face * 52, y: me.y + 26 }, d = dist(g, pet); if (d > (t ? 6 : 22)) { const a = Math.atan2(g.y - pet.y, g.x - pet.x), v = Math.min(d / dt, (t ? 330 + S.pets.capy * 6 : Math.min(460, 90 + d * 2.4))); pet.x += Math.cos(a) * v * dt; pet.y += Math.sin(a) * v * dt; if (Math.abs(Math.cos(a)) > .15) pet.face = Math.cos(a) > 0 ? 1 : -1; pet.ph += dt * 13; } if (d > 900) { pet.x = me.x; pet.y = me.y; }
+  const g = t || { x: me.x - me.face * 52, y: me.y + 26 }, d = dist(g, pet); if (d > (t ? 6 : 22)) { const a = Math.atan2(g.y - pet.y, g.x - pet.x), v = Math.min(d / dt, (t ? 330 + S.pets.capy * 6 : Math.min(460, 90 + d * 2.4))); pet.x += Math.cos(a) * v * dt; pet.y += Math.sin(a) * v * dt; if (Math.abs(Math.cos(a)) > .15) pet.face = Math.cos(a) > 0 ? 1 : -1; pet.ph += dt * 13; } if (d > 1000) { pet.x = me.x; pet.y = me.y; }
   pet.atkT -= dt; if (pet.atkT <= 0 && !me.dead) { const e = nearest(me, 420); if (e) { pet.atkT = .85 / (1 + PW.gunner); const a = Math.atan2(e.y - me.y, e.x - me.x); pet.aim = a; W.shots.push({ x: me.x + me.face * -28, y: me.y, vx: Math.cos(a) * 700, vy: Math.sin(a) * 700, t: 0, life: .7, own: true, m: .3 * (1 + S.pets.turret * .12) * (1 + .5 * PW.gunner), pc: 1, hit: new Set(), c: '#5cc8ff', k: 'orb', s: .5, o: { pet: 1 } }); } }
 }
 const hOf = k => MON[k].boss ? 170 : ({ golem: 88, shield: 78, nest: 80, slime: 62, sniper: 70, mender: 70, wraith: 72 })[k] || 48;
 const nearest = (p, r = 1e9, f) => { let b = null, bd = r; for (const e of W.en) { if (f && !f(e)) continue; const d = dist(e, p) - e.r; if (d < bd) { bd = d; b = e; } } return b; };
 function updMate(m, dt) { m.x = lerp(m.x, m.tx, Math.min(1, dt * 12)); m.y = lerp(m.y, m.ty, Math.min(1, dt * 12)); m.ph += m.mv ? dt * 11 : 0; m.swing -= dt; m.whirl -= dt; }
 
+// ===== 長地圖：起點 → 道路 → 目標區 → 岔路 → 下一區，全程用走的 =====
+// 地形由「膠囊」（線段＋半徑）拼成；所有裝置用同一個種子各自算出同一張圖
+const capD = (c, x, y) => { const dx = c.x2 - c.x, dy = c.y2 - c.y, L = dx * dx + dy * dy, u = L ? clamp(((x - c.x) * dx + (y - c.y) * dy) / L, 0, 1) : 0; return hyp(x - c.x - dx * u, y - c.y - dy * u) - c.r; };
+const sdf = (l, x, y) => { let b = 1e9; for (const c of l) { const d = capD(c, x, y); if (d < b) b = d; } return b; }; // < 0 在裡面
+const VERGE = 130; // 走道外側的草地／碎石寬度，擺景物用
+const cap = (x, y, x2, y2, r, k) => ({ x, y, x2, y2, r, k });
+// 目標區形狀：依任務挑，[膠囊…, 西側圓心, 東側圓心]
+const TPL = {
+  plaza: r => [[[0, 0, 0, 0, r]], [0, 0], [0, 0]], hall: () => [[[-760, 0, 760, 0, 430]], [-760, 0], [760, 0]], bend: () => [[[-520, -230, 180, -230, 370], [180, -230, 480, 280, 370]], [-520, -230], [480, 280]],
+  twin: () => [[[-430, -130, -430, -130, 500], [430, 130, 430, 130, 500]], [-430, -130], [430, 130]], clover: () => [[[0, 0, 0, 0, 500], [-520, 60, -520, 60, 370], [500, 80, 500, 80, 380], [30, -430, 30, -430, 340]], [-520, 60], [500, 80]],
+  ring: () => [[[-560, 0, 0, -400, 270], [0, -400, 560, 0, 270], [560, 0, 0, 400, 270], [0, 400, -560, 0, 270]], [-560, 0], [560, 0]]
+};
+const TK = { hunt: ['bend', 'twin', 'clover', 'ring'], collect: ['clover', 'twin', 'ring'], survive: ['p620', 'twin'], defend: ['p720'], escort: ['hall'], nest: ['clover', 'bend', 'ring'], seal: ['clover', 'bend', 'ring'], boss: ['p780'] };
+const PLACE = [['崩塌長廊', '舊城水道', '鐵匠街', '無燈市集', '守衛營房', '沉沒廣場', '齒輪吊橋'], ['孢子小徑', '藍光溪谷', '蛛絲棧道', '廢棄礦坑', '低語菌床', '蟲繭林', '夢遊者空地'], ['告解長廊', '黃銅迴廊', '鐘擺天井', '抄經室', '百輪階梯', '熔金禮堂', '沉默鐘樓'], ['結霜碼頭', '斷桅甲板', '貨艙殘骸', '冰錨灣', '霜霧棧橋', '水手墓園', '風帆廢墟'], ['黑曜裂谷', '金色血管', '倒懸迴廊', '星屑淺灘', '失重階梯', '寂靜之環', '記憶碎片']];
+const TABLET = [['「今日換班的人沒來。我再守一會兒。」落款日期是三百年前。', '「爐心運到工坊那天，全城的燈亮了整夜。」', '「給女兒：發條小狗會替爸爸陪妳，記得每天上發條。」', '「地底傳來哭聲。長老說那是風。」'], ['「孢子落在傷口上，傷口就好了。沒有人問代價。」', '「第三礦坑封閉。原因：礦工們同時做了同一個夢。」', '「蟲后每晚數一次孩子。今晚少了十七個。」', '「菌絲的紋路，和星圖一模一樣。」'], ['「經文第一條：鐘不可停。第二條被人刮掉了。」', '「主教把自己的心換成擺錘，因為擺錘不會害怕。」', '「我們挖出了光。光在流血。」', '「信徒名冊共四千人，最後一頁只寫著：都願意。」'], ['「第一日。船上載著第四塊碎片，它一直是溫的。」', '「第五日。大副說聽見碎片在唱歌。我也聽見了。」', '「第九日。引擎結冰。船長下令：貨物優先。」', '「如果有人找到這封信，請替我們把她送回家。」'], ['「我掉下來的時候，看見好多小小的燈。」', '「他們拿走第一塊時，我以為他們只是冷。」', '「疼痛是一種很吵的安靜。」', '「如果有人來，我想請他坐一會兒。只要一會兒。」']];
+const TBN = TABLET.flat().length, tabN = (s = S) => Object.keys(s.lore || {}).length;
+const BUFF = [['熾火神龕', '攻擊力 +30%', { atkp: 30 }, '#ff8a3a'], ['疾風神龕', '移動 +25%、攻速 +25%', { ms: 25, as: 25 }, '#7be0ff'], ['岩心神龕', '傷害減免 +18%', { dr: 18 }, '#ffd27a']];
+const inArea = (a, p) => sdf(a.caps, p.x, p.y);
+function march(l, x, y, a, lim) { let d = 0; while (sdf(l, x + Math.cos(a) * d, y + Math.sin(a) * d) < lim && d < 2500) d += 12; return { x: x + Math.cos(a) * d, y: y + Math.sin(a) * d }; }
+function genMap(ks, seed, ci, no = 9) {
+  const R = seeded(seed), r1 = (a, b) => a + (b - a) * R(), M = { key: ks.join() + seed, ks, ci, areas: [], roads: [], obs: [], deco: [], name: PLACE[ci].slice().sort(() => R() - .5) }, st = cap(0, 0, 0, 0, 230, 'start'); let X = 230, py = 0; const tbR = Math.floor(R() * ks.length), tbV = Math.floor(R() * 4);
+  ks.forEach((k, i) => {
+    const tn = TK[k][Math.floor(R() * TK[k].length)], t = tn[0] === 'p' && +tn.slice(1) ? TPL.plaza(+tn.slice(1)) : TPL[tn](), my = R() < .5 ? -1 : 1, mnx = Math.min(...t[0].map(c => Math.min(c[0], c[2]) - c[4])), ox = X + (i ? r1(1350, 1600) : 950) - mnx, oy = py + r1(-330, 330);
+    const A = { i, k, tn, caps: t[0].map(c => cap(ox + c[0], oy + c[1] * my, ox + c[2], oy + c[3] * my, c[4], 'area')), w: { x: ox + t[1][0], y: oy + t[1][1] * my }, e: { x: ox + t[2][0], y: oy + t[2][1] * my }, x: ox, y: oy };
+    A.c = tn === 'ring' ? { x: ox - 560, y: oy } : { x: ox, y: oy }; if (sdf(A.caps, A.c.x, A.c.y) > -150) A.c = A.w; A.poi = [];
+    A.in = i ? [-1, 1].map(s => march(A.caps, A.w.x, A.w.y, s * (Math.PI - .66), -8)) : [march(A.caps, A.w.x, A.w.y, Math.PI, -8)]; A.out = [-1, 1].map(s => march(A.caps, A.e.x, A.e.y, s * .66, -8)); X = Math.max(...A.caps.map(c => Math.max(c.x, c.x2) + c.r)); py = A.e.y;
+    M.areas.push(A);
+    // 道路（第一區只有一條，之後上下兩條岔路）
+    const P = M.areas[i - 1]; M.roads.push(A.in.map((p2, s) => {
+      const p0 = P ? P.out[s] : { x: 0, y: 0 }, dir = P ? (s ? 1 : -1) : R() < .5 ? -1 : 1, m = { x: (p0.x + p2.x) / 2, y: (p0.y + p2.y) / 2 + dir * r1(130, 290) }, at = (a, b, u, o) => { const L = dist(a, b) || 1; return { x: lerp(a.x, b.x, u) - (b.y - a.y) / L * o, y: lerp(a.y, b.y, u) + (b.x - a.x) / L * o }; };
+      const Q = { i, s, p0, p2, mid: m, caps: [cap(p0.x, p0.y, m.x, m.y, 125, 'road'), cap(m.x, m.y, m.x, m.y, 240, 'road'), cap(m.x, m.y, p2.x, p2.y, 125, 'road')], poi: [], packs: [], vents: [] }; if (!P) Q.caps.unshift(st); let n = 0; const poi = (t, p, v = 0) => Q.poi.push({ id: `${i}.${s}.${n++}`, t, x: p.x, y: p.y, v });
+      const tb = i === tbR; if (tb || R() < .78) { const e = { x: m.x + r1(-230, 230), y: m.y + dir * r1(500, 620) }; Q.nook = e; Q.caps.push(cap(m.x, m.y, e.x, e.y, 82, 'road'), cap(e.x, e.y, e.x, e.y, 165, 'road')); poi('chest', { x: e.x + 35, y: e.y + dir * 40 }); if (tb) poi('tablet', { x: e.x - 85, y: e.y + dir * 20 }, tbV); if (R() < .6) Q.packs.push({ ...e, n: 3 }); poi('crate', { x: e.x + 110, y: e.y - 50 }); }
+      if (R() < .5) poi('shrine', at(m, p2, .3, dir * 70), Math.floor(R() * 3)); for (let c = 3 + Math.floor(R() * 3); c--;) { const a = R() < .5; poi('crate', at(a ? p0 : m, a ? m : p2, r1(.25, .8), (R() < .5 ? -1 : 1) * 88)); }
+      Q.packs.push({ ...at(p0, m, .72, 0), n: 4 }, { ...at(m, p2, .55, 0), n: 4 }); if (no > 2) for (const [a, b, u] of [[p0, m, .5], [m, p2, .5], [m, p2, .72]]) if (R() < (no > 16 ? .75 : .5)) Q.vents.push(at(a, b, u, r1(-45, 45))); return Q;
+    }));
+    for (let c = 0, z = 0; c < 4 && z < 40; z++) { const q = A.caps[Math.floor(R() * A.caps.length)], a = R() * TAU, p = { x: q.x + Math.cos(a) * (q.r - 60), y: q.y + Math.sin(a) * (q.r - 60) }, d = inArea(A, p); if (d < -45 && d > -95 && [...A.in, ...A.out].every(o => dist(o, p) > 170)) { A.poi.push({ id: `a${i}.${c++}`, t: 'crate', x: p.x, y: p.y, v: 0 }); } }
+    for (let c = 0, z = 0; c < 6 && z < 60; z++) { const q = A.caps[Math.floor(R() * A.caps.length)], p = { x: q.x + r1(-1, 1) * q.r, y: q.y + r1(-1, 1) * q.r }; if (inArea(A, p) > -165 || dist(p, A.c) < 230 || dist(p, A) < 170 || tn === 'ring' || M.obs.some(o => dist(o, p) < 270) || A.caps.some(c => [0, .5, 1].some(u => hyp(lerp(c.x, c.x2, u) - p.x, lerp(c.y, c.y2, u) - p.y) < 125))) continue; M.obs.push({ x: p.x, y: p.y, r: 42, v: R() < .55 ? 0 : 1, a: i }); c++; }
+  });
+  M.caps = [...M.areas.length ? [] : []]; const all = M.caps = M.areas.flatMap(a => a.caps).concat(M.roads.flat().flatMap(r => r.caps.filter(c => c !== st)), [st]);
+  // 路邊景物
+  const D = M.deco, put = (x, y, up) => { if (sdf(all, x, y) < (up ? 34 : 60) || D.some(d => hyp(d.x - x, d.y - y) < 125)) return; const L = DECH[ci]; let v = Math.floor(R() * 6); for (let q = 0; q < 5 && D.some(d => d.v === v && hyp(d.x - x, d.y - y) < 560); q++) v = (v + 1) % 6; if (!up && L[v] > 100) return; D.push({ x, y, v, f: R() < .5 ? -1 : 1, s: r1(.85, 1.12) }); };
+  for (const c of all) { const L = hyp(c.x2 - c.x, c.y2 - c.y), a = Math.atan2(c.y2 - c.y, c.x2 - c.x); for (let u = 70; u < L; u += 150) for (const s of [-1, 1]) { const nx = -Math.sin(a) * s, ny = Math.cos(a) * s, o = c.r + r1(45, 95) + (ny > .2 ? 20 : 0); if (R() < .72) put(lerp(c.x, c.x2, u / L) + nx * o, lerp(c.y, c.y2, u / L) + ny * o, ny < .2); } for (const e of L ? [0, 1] : [0]) for (let q = 0, n = Math.round(c.r * TAU / 170); q < n; q++) { const b = q / n * TAU + r1(-.05, .05), o = c.r + r1(45, 100); if (R() < .72) put((e ? c.x2 : c.x) + Math.cos(b) * o, (e ? c.y2 : c.y) + Math.sin(b) * o, Math.sin(b) < .2); } }
+  D.push({ x: -70, y: -70, o: 'camp', h: 52, f: 1, s: 1 }); M.areas.forEach((a, i) => { if (i < ks.length - 1) { const p = march(a.caps, a.e.x, a.e.y, 0, 50); D.push({ ...p, o: 'sign', h: 92, f: 1, s: 1 }); } }); return M;
+}
+const DECH = [[190, 165, 95, 80, 130, 90], [215, 80, 90, 92, 150, 95], [190, 82, 80, 135, 112, 180], [225, 98, 120, 92, 200, 130], [170, 88, 190, 98, 125, 112]];
+
+// ----- 目前可以走的範圍與尋路 -----
+const curA = () => W.map.areas[W.sp.mi], curR = () => { const l = W.map.roads[W.sp.mi]; return l[W.sp.side] || l[0]; };
+function setWalk() {
+  const M = W.map, i = W.sp.mi, l = W.ph === 'road' ? [...(i ? M.areas[i - 1].caps : []), ...curR().caps, ...curA().caps] : curA().caps; W.walk = l; const N = []; for (const c of l) { N.push({ x: c.x, y: c.y }); if (c.x !== c.x2 || c.y !== c.y2) N.push({ x: c.x2, y: c.y2 }, { x: (c.x + c.x2) / 2, y: (c.y + c.y2) / 2 }); }
+  const n = N.length, D = N.map((a, p) => N.map((b, q) => p === q ? 0 : see(a, b) ? dist(a, b) : 1e9)); for (let k = 0; k < n; k++) for (let a = 0; a < n; a++) if (D[a][k] < 1e9) for (let b = 0; b < n; b++) if (D[a][k] + D[k][b] < D[a][b]) D[a][b] = D[a][k] + D[k][b]; W.nav = { N, D };
+}
+function see(a, b) { const L = dist(a, b), sb = clamp(sdf(W.walk, b.x, b.y) + 3, -36, -4); for (let d = 25; d < L - 8; d += 25) if (sdf(W.walk, lerp(b.x, a.x, d / L), lerp(b.y, a.y, d / L)) > (d < 110 ? sb : -34)) return false; return true; } // 從終點端取樣：往前走時結果不會跳來跳去
+function nav(a, b) { // 往路徑下一點走；正前方有柱子就從較近的一側繞過
+  const v = nav0(a, b), L = dist(a, v); if (L < 30) return v; const ux = (v.x - a.x) / L, uy = (v.y - a.y) / L; let h = null, hu = Math.min(L, 190);
+  for (const o of W.obs) { const u = (o.x - a.x) * ux + (o.y - a.y) * uy, s = (o.x - a.x) * -uy + (o.y - a.y) * ux; if (u > 0 && u < hu && Math.abs(s) < o.r + 28) { hu = u; h = { o, s }; } } if (!h) return v;
+  const pt = k => ({ x: h.o.x - uy * k * (h.o.r + 48), y: h.o.y + ux * k * (h.o.r + 48) }), k = h.s > 0 ? -1 : 1, p = pt(k); return sdf(W.walk, p.x, p.y) < -28 ? p : pt(-k);
+}
+function nav0(a, b) { // 直線走不到時，回傳下一個轉折點
+  if (!W.walk || !W.nav || see(a, b)) return b; const { N, D } = W.nav, A = [], B = []; N.forEach((n, i) => { if (see(a, n)) A.push(i); if (see(n, b)) B.push(i); }); const near = p => { let k = 0, d = 1e9; N.forEach((n, i) => { const q = dist(n, p); if (q < d) { d = q; k = i; } }); return [k]; }; if (!A.length) A.push(...near(a)); if (!B.length) B.push(...near(b));
+  let g = null, bd = 1e12; for (const i of A) for (const j of B) { const d = dist(a, N[i]) * 1.001 + D[i][j] + dist(N[j], b); if (d < bd) { bd = d; g = i === j && dist(a, N[i]) < 40 ? b : N[i]; if (dist(a, N[i]) < 40 && i !== j) { let q = b, m = 1e12; N.forEach((n, k) => { if (k !== i && see(a, n) && D[k][j] < m) { m = D[k][j] + dist(a, n) * .01; q = n; } }); g = q; } } } return g || b;
+}
+function stride(o, p, dt) { // 自動移動用：每 0.25 秒重算路徑，一秒多幾乎沒前進就換方向脫困
+  if ((o.nt = (o.nt || 0) - dt) <= 0 || o.nf !== p) { o.nt = .25; o.nf = p; o.via = nav(o, p); } if (!(W.t - o.wkN < .25)) { o.wkX = o.x; o.wkY = o.y; o.wkT = 1.1; } o.wkN = W.t;
+  if ((o.wkT -= dt) <= 0) { if (hyp(o.x - o.wkX, o.y - o.wkY) < 45) { o.nt = .7; for (let i = 0, a = Math.random() * TAU; i < 12; i++, a += 2.4) { o.via = { x: o.x + Math.cos(a) * 160, y: o.y + Math.sin(a) * 160 }; if (sdf(W.walk, o.via.x, o.via.y) < -30) break; } } o.wkX = o.x; o.wkY = o.y; o.wkT = 1.1; } return o.via;
+}
+function clampRoom(o, r = 30) {
+  const l = W.walk; if (l) { let b = null, bd = 1e9; for (const c of l) { const d = capD(c, o.x, o.y); if (d < bd) { bd = d; b = c; } } if (bd > -r) { const dx = b.x2 - b.x, dy = b.y2 - b.y, L = dx * dx + dy * dy, u = L ? clamp(((o.x - b.x) * dx + (o.y - b.y) * dy) / L, 0, 1) : 0, cx = b.x + dx * u, cy = b.y + dy * u, d = hyp(o.x - cx, o.y - cy) || 1, k = Math.max(0, b.r - r) / d; if (k < 1) { o.x = cx + (o.x - cx) * k; o.y = cy + (o.y - cy) * k; } } }
+  for (const b of W.obs) { const dx = o.x - b.x, dy = o.y - b.y, q = b.r + r * .7, d2 = dx * dx + dy * dy; if (d2 < q * q) { const d = Math.sqrt(d2) || 1, nx = dx / d, ny = dy / d; o.x = b.x + nx * q - ny * 3; o.y = b.y + ny * q + nx * 3; } }
+}
+
+// ----- 進入一段路 -----
+function enterRoad() {
+  const Q = curR(), sp = W.sp, b = sp.b; W.pk = Q.packs.map(p => ({ ...p, d: 0 })); W.vt = Q.vents.map(v => ({ ...v, t: rnd(1.5) })); W.poi = [...Q.poi, ...curA().poi].map(p => ({ ...p })); const m = Q.mid, F = { shop: 'merchant', event: 'altar', heal: 'fountain', boon: 'bless', chest: 'chest2' }[b];
+  if (F) W.poi.push({ id: 'b' + sp.mi, t: F, x: m.x + 10, y: m.y - 90, v: sp.sd % EVENTS.length }); if (b === 'elite') W.pk.push({ ...m, el: 3, d: 0 }); else if (F !== 'merchant' && F !== 'altar' && sp.m !== 'tut') W.pk.push({ ...m, n: b === 'chest' ? 6 : 4, d: 0 });
+  if (sp.m !== 'tut' && sp.f > 1 && sp.sd % 100 < 24) W.pk.push({ ...Q.p2, thief: 1, d: 0 }); W.exp[1] += W.poi.filter(p => EXPT[p.t]).length; W.guard = b === 'elite' ? 1 : 0; me.skip = {};
+}
+const EXPT = { chest: 1, tablet: 1, shrine: 1 }, POIR = { crate: 48, chest: 66, chest2: 72, shrine: 74, tablet: 74, merchant: 96, altar: 88, fountain: 92, bless: 84 };
+function updPoi(dt) { // 每台裝置各自撿自己的，互不影響
+  if (W.buf && (W.buf.t -= dt) <= 0) { W.buf = null; restat(); } if (me.dead || !W.poi || W.ph === 'over' || UI.hold) return;
+  for (const p of W.poi) { const d = dist(p, me); if (p.on) { if (p.t === 'merchant' && d > 190) p.on = 0; continue; } if (d < POIR[p.t]) { p.on = 1; openPoi(p); } }
+}
+function openPoi(p) {
+  const f = W.floor, gold = m => Math.ceil(SCALE * 9 * m * Math.pow(1.1, f - 1) * (1 + me.st.gold / 100)), spark = (c, r = 90) => W.fx.push({ k: 'ring', x: p.x, y: p.y, r, t: 0, d: .45, c }, { k: 'spark', x: p.x, y: p.y, z: 34, t: 0, d: .4, c, s: 2.4 }); if (EXPT[p.t]) { W.exp[0]++; cnt('poi'); }
+  switch (p.t) {
+    case 'crate': { const r = Math.random(); for (let n = 7; n--;) W.fx.push({ k: 'bit', x: p.x, y: p.y, z: 22, vx: rnd(-150, 150), vy: rnd(-150, 150), vz: rnd(80, 240), t: 0, d: rnd(.4, .8), c: pick(['#8a5a2e', '#c98a4a', '#5a3a1e']), s: rnd(3, 7) }); Snd.play('die'); if (r < .24) { me.hp = Math.min(me.st.hp, me.hp + me.st.hp * .1); W.fx.push({ k: 'heal', x: me.x, y: me.y, t: 0, d: .7 }); } else if (r < .42) drop('d', p.x, p.y, 1 + Math.ceil(f * .1)); else if (r < .45) drop('i', p.x, p.y, makeItem(itLv(), rollRar(1, 0))); else for (let q = 2; q--;) drop('g', p.x, p.y, gold(.6)); break; }
+    case 'chest': spark('#ffd27a'); Snd.play('loot'); cnt('chest'); drop('i', p.x, p.y + 30, makeItem(itLv(), rollRar(2 + me.st.drop / 100, 1))); for (let q = 4; q--;) drop('g', p.x, p.y + 20, gold(1)); drop('d', p.x, p.y + 20, 2 + Math.ceil(f * .3)); UI.tick('找到秘藏寶箱！'); break;
+    case 'chest2': spark('#ffd27a', 140); Snd.play('epic'); cnt('chest'); for (let i = 0; i < 3; i++) drop('i', p.x, p.y + 30, makeItem(itLv(), rollRar(3 + me.st.drop / 100, i ? 1 : 2))); drop('d', p.x, p.y + 20, 8 + f * 2); UI.tick('打開了大寶箱！'); break;
+    case 'shrine': { const b = BUFF[p.v]; W.buf = { t: 25, o: b[2], v: p.v }; restat(); spark(b[3], 150); Snd.play('level'); UI.tick(`<b style="color:${b[3]}">${b[0]}</b>：${b[1]}，25 秒`); break; }
+    case 'tablet': { const id = `${W.map.ci}-${p.v}`, nw = !S.lore[id]; S.lore[id] = 1; if (nw) { cnt('tablet'); S.core += 1; S.dust += 10 + f; } spark('#5cc8ff', 130); Snd.play('epic'); UI.lore(TABLET[W.map.ci][p.v], nw ? `星語石碑 ${tabN()} / ${TBN}　星核 +1` : '星語石碑（已收錄）'); UI.cur = 1; save(); break; }
+    case 'merchant': UI.shop(); break; case 'altar': UI.event(p.v); break;
+    case 'fountain': me.hp = me.st.hp; W.fx.push({ k: 'heal', x: me.x, y: me.y, t: 0, d: 1 }); Snd.play('level'); UI.tick('泉水治癒了你，生命全滿'); break;
+    case 'bless': W.nb = 2; spark('#ffd23a', 160); Snd.play('epic'); UI.tick('星紋共鳴：下一次祝福獲得 2 層'); break;
+  }
+}
+function roadDirector(dt, live) { // 房主：伏兵、機關、抵達判定
+  const near = (o, r) => live.some(p => dist(p, o) < r), sp = W.sp, tut = sp.m === 'tut';
+  for (const p of W.pk) if (!p.d && near(p, 620)) { p.d = 1; if (p.thief) spawn('thief', p.x, p.y); else if (p.el) { for (let i = 0; i < p.el; i++) spawn(pick(W.mons()), p.x + (i - 1) * 120, p.y + rnd(-60, 60), 1).grd = 1; W.guard = 2; } else pack(p.x, p.y, tut ? 2 : p.n + (sp.f > 8 ? 1 : 0) + mates.size); }
+  for (const v of W.vt) if ((v.t -= dt) <= 0 && near(v, 700)) { v.t = 2.7; ev(['z', v.x | 0, v.y | 0, 98, 1.15, mobDmg(sp.f) * 10, 1]); }
+  const gd = W.en.some(e => e.grd); if (W.guard === 2 && !gd) W.guard = 0; if (W.guard || gd) return; const A = curA(); if (live.some(p => inArea(A, p) < -140)) ev(['go']);
+}
+function onGo() { // 抵達目標區：入口關上，任務開始
+  const A = curA(), sp = W.sp; W.ph = sp.k === 'boss' ? 'boss' : 'hunt'; W.phT = 0; W.kills = 0; W.rt = 0; W.hz = 2; W.spawnT = .4; if (isAuth()) W.en = W.en.filter(e => inArea(A, e) < 260); setWalk();
+  if (inArea(A, me) > -40) { const p = curR().p2, a = Math.atan2(A.w.y - p.y, A.w.x - p.x); me.x = p.x + Math.cos(a) * 90; me.y = p.y + Math.sin(a) * 90; me.leap = null; me.z = 0; pet.x = me.x; pet.y = me.y; UI.tick('隊友已抵達目標區'); } clampRoom(me, 26);
+  if (sp.b === 'elite' && !sp.re) { drop('c', me.x, me.y, 1 + Math.floor(sp.f / 15)); drop('i', me.x, me.y, makeItem(itLv(), rollRar(3, 2))); }
+  misStart(); const mi = MIS[sp.k]; UI.banner(sp.k === 'boss' ? bossName() : mi[0], (sp.k === 'boss' ? '首領戰' : mi[1]) + (sp.mu ? `　環境：${MUT[sp.mu][0]}` : '')); Snd.play(sp.k === 'boss' ? 'warn' : 'level'); UI.dirty = 1;
+}
+
+// ----- 繪圖 -----
+const _pat = {}, capP = (c, o) => { const k = '_p' + o; if (c[k]) return c[k]; const r = c.r + o, p = new Path2D(), a = Math.atan2(c.y2 - c.y, c.x2 - c.x); if (c.x === c.x2 && c.y === c.y2) p.arc(c.x, c.y, r, 0, TAU); else { p.arc(c.x2, c.y2, r, a - Math.PI / 2, a + Math.PI / 2); p.arc(c.x, c.y, r, a + Math.PI / 2, a + Math.PI * 1.5); } p.closePath(); const q = new Path2D(); q.addPath(p, new DOMMatrix([1, 0, 0, YS, 0, 0])); return c[k] = q; };
+function pat(k, src) { const o = _pat[k]; if (o && o.s === src) return o.p; const p = g.createPattern(src, 'repeat'); _pat[k] = { s: src, p }; return p; }
+function drawWorld(ti, th, L, T, vw, vh) {
+  const M = W.map, vb = c => Math.max(c.x, c.x2) + c.r + 260 > L && Math.min(c.x, c.x2) - c.r - 260 < L + vw && (Math.max(c.y, c.y2) + c.r + 260) * YS > T - 60 && (Math.min(c.y, c.y2) - c.r - 260) * YS < T + vh + 60, vc = M.caps.filter(vb), un = (l, o) => { const p = new Path2D(); for (const c of l) p.addPath(capP(c, o)); return p; };
+  const out = un(vc, VERGE), all = un(vc, 0), rd = un(vc.filter(c => c.k !== 'area'), 0), ar = un(vc.filter(c => c.k === 'area'), 0);
+  g.fillStyle = th.w2; for (const d of [66, 44, 22]) { g.save(); g.translate(0, d); g.fill(out); g.restore(); } // 懸崖側面
+  const fl = pat('f' + ti, Art.floor[ti]), rk = im('road/' + (ti + 1)); g.strokeStyle = th.g; g.globalAlpha = .35; g.lineWidth = 5; g.stroke(out); g.globalAlpha = 1; g.fillStyle = fl; g.fill(out); g.fillStyle = 'rgba(3,9,14,.6)'; g.fill(out);
+  g.strokeStyle = 'rgba(2,7,10,.75)'; g.lineWidth = 16; g.stroke(all); g.strokeStyle = th.g; g.globalAlpha = .45; g.lineWidth = 5; g.stroke(all); g.globalAlpha = 1; g.fillStyle = rk ? pat('r' + ti, rk) : fl; g.fill(rd); if (!rk) { g.fillStyle = 'rgba(255,220,160,.07)'; g.fill(rd); } g.fillStyle = fl; g.fill(ar);
+}
+function gates() { // 能量柵門：[位置, 方向, 開]
+  const M = W.map, sp = W.sp, G = []; if (!sp || !M || scene !== 'play') return G; const i = sp.mi, dir = (r, end) => { const a = end ? r.mid : r.p0, b = end ? r.p2 : r.mid; return Math.atan2(b.y - a.y, b.x - a.x); }, at = (p, a, d) => ({ x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d });
+  for (const r of M.roads[i]) { const on = r === curR(), a = dir(r, 1); G.push([at(r.p2, a, -30), a, W.ph === 'road' && on]); if (i) { const b = dir(r, 0); G.push([at(r.p0, b, 40), b, W.ph === 'road' && on]); } } if (M.roads[i + 1]) for (const r of M.roads[i + 1]) { const b = dir(r, 0); G.push([at(r.p0, b, 40), b, W.ph === 'clear']); } return G;
+}
+function dGate(o) { const [p, a, open] = o, w = 128, x1 = p.x - Math.sin(a) * w, y1 = (p.y + Math.cos(a) * w) * YS, x2 = p.x + Math.sin(a) * w, y2 = (p.y - Math.cos(a) * w) * YS; if (!open) add(() => { for (let i = 0; i < 4; i++) { const h = 12 + i * 15, q = .5 + .3 * Math.sin(W.t * 5 + i * 1.7); g.strokeStyle = '#5cc8ff'; g.globalAlpha = q * .5; g.lineWidth = 9; g.beginPath(); g.moveTo(x1, y1 - h); g.lineTo(x2, y2 - h); g.stroke(); g.strokeStyle = '#dff6ff'; g.globalAlpha = q; g.lineWidth = 2.5; g.stroke(); } }); for (const [x, y] of [[x1, y1], [x2, y2]].sort((a, b) => a[1] - b[1])) { shadow(x, y, 24); g.fillStyle = '#0a1418'; g.fillRect(x - 13, y - 78, 26, 80); g.fillStyle = '#33505a'; g.fillRect(x - 10, y - 75, 20, 74); g.fillStyle = '#52747e'; g.fillRect(x - 10, y - 75, 7, 74); g.fillStyle = '#b9813f'; g.fillRect(x - 14, y - 82, 28, 9); g.fillRect(x - 14, y - 8, 28, 9); const c = open ? '#ffb52e' : '#5cc8ff'; g.fillStyle = c; g.beginPath(); g.arc(x, y - 90, 7, 0, TAU); g.fill(); add(() => g.drawImage(glow(c), x - 26, y - 116, 52, 52)); } }
+const im2 = d => d.o ? 'obj/' + d.o : `deco/${W.map.ci + 1}${'abcdef'[d.v]}`;
+function dDeco(d) { const k = im2(d), h = (d.h || DECH[W.map.ci][d.v]) * d.s; if (im(k)) { shadow(d.x, d.y * YS, h * .32); dimg(k, d.x, d.y * YS + 4, h, d.f); } else if (!d.o) { const p = `prop/p${W.map.ci + 1}${'ab'[d.v % 2]}`; if (im(p)) { g.globalAlpha = .8; dimg(p, d.x, d.y * YS + 6, h, d.f); g.globalAlpha = 1; } } }
+
 // ===== 關卡：區域、目標、岔路、祝福特效 =====
 let scene = 'title'; // title | hub | play
-const PAR = 60; // 每個區域的三星標準秒數
+const PAR = 80; // 每個區域的三星標準秒數
 const isB = e => !!(MON[e.k].boss || e.mb);
 const curCi = () => W.sp ? W.sp.ci : 0;
 const curTh = () => THEMES[curCi()];
 const inCamp = () => W.sp && W.sp.m === 'camp';
+const mapS = (ks, b) => ({ ks, mi: 0, ms: rint(1, 1e6), side: 0 }); // 整張長地圖：各區任務、目前第幾區、種子、走哪條岔路
 // ----- 產生區域規格（只有房主產生，整包送給隊友）-----
-function stageRoom(q, i, h, b) { return { m: 'camp', s: q.id, h: h ? 1 : 0, i, n: q.rooms.length, k: q.rooms[i], f: stageLv(q, h), ci: q.ci, b: b || '', mu: q.mu || (h ? ['', 'over', 'eclipse', 'swarm'][q.no % 4] : ''), af: h ? 5 : q.af || 0, sd: rint(1, 1e6) }; }
-function dailyRoom(i, b) { const d = dayNo(), R = seeded(d * 97 + 5), ks = Object.keys(MIS).slice(0, 7), r = []; while (r.length < 3) { const k = ks[Math.floor(R() * 7)]; if (k !== r[r.length - 1]) r.push(k); } r.push('boss'); const ci = Math.floor(R() * Math.min(5, hearts() + 1)), mu = Object.keys(MUT)[Math.floor(R() * 6)]; return { m: 'day', s: 'D', h: 0, i, n: 4, k: r[i], f: Math.max(4, campN()), ci, b: b || '', mu, af: 3, sd: rint(1, 1e6) }; }
-function endRoom(f, b) { const c = ['hunt', 'survive', 'seal', 'collect', 'nest', 'defend', 'escort']; return { m: 'end', s: 'E', h: 0, i: 0, n: 0, k: f % 3 === 0 ? 'boss' : c[(f - Math.floor(f / 3)) % 7], f, ci: Math.floor((f - 1) / 3) % 5, b: b || '', mu: f > 9 && f % 4 === 0 ? Object.keys(MUT)[f % 6] : '', af: Math.min(5, Math.floor(f / 4)), sd: rint(1, 1e6) }; }
-const tutRoom = () => ({ m: 'tut', s: 'T', h: 0, i: 0, n: 1, k: 'hunt', f: 1, ci: 0, b: '', mu: '', af: 0, sd: 7 });
-function nextSpec(b) { const p = W.sp; return p.m === 'end' ? endRoom(p.f + 1, b) : p.m === 'day' ? dailyRoom(p.i + 1, b) : stageRoom(STG[p.s], p.i + 1, p.h, b); }
-function sanSpec(o) { const I = (v, a, b, d) => Math.floor(num0(v, a, b, d)); return { m: ['camp', 'day', 'end', 'tut'].includes(o.m) ? o.m : 'end', s: own(STG, o.s) ? o.s : 'E', h: o.h ? 1 : 0, i: I(o.i, 0, 9, 0), n: I(o.n, 0, 9, 1), k: own(MIS, o.k) ? o.k : 'hunt', f: I(o.f, 1, 9999, 1), ci: I(o.ci, 0, 4, 0), b: own(DOORS, o.b) ? o.b : '', mu: own(MUT, o.mu) ? o.mu : '', af: I(o.af, 0, 5, 0), sd: I(o.sd, 1, 1e6, 1), re: o.re ? 1 : 0 }; }
+function stageRoom(q, i, h, b) { return { ...mapS(q.rooms), mi: i, m: 'camp', s: q.id, h: h ? 1 : 0, i, n: q.rooms.length, k: q.rooms[i], f: stageLv(q, h), ci: q.ci, b: b || '', mu: q.mu || (h ? ['', 'over', 'eclipse', 'swarm'][q.no % 4] : ''), af: h ? 5 : q.af || 0, sd: rint(1, 1e6) }; }
+function dailyRoom(i, b) { const d = dayNo(), R = seeded(d * 97 + 5), ks = Object.keys(MIS).slice(0, 7), r = []; while (r.length < 3) { const k = ks[Math.floor(R() * 7)]; if (k !== r[r.length - 1]) r.push(k); } r.push('boss'); const ci = Math.floor(R() * Math.min(5, hearts() + 1)), mu = Object.keys(MUT)[Math.floor(R() * 6)]; return { ...mapS(r), mi: i, m: 'day', s: 'D', h: 0, i, n: 4, k: r[i], f: Math.max(4, campN()), ci, b: b || '', mu, af: 3, sd: rint(1, 1e6) }; }
+function endRoom(f, b) { const c = ['hunt', 'survive', 'seal', 'collect', 'nest', 'defend', 'escort'], kd = f => f % 3 === 0 ? 'boss' : c[(f - Math.floor(f / 3)) % 7], ks = []; for (let q = f; ; q++) { ks.push(kd(q)); if (q % 3 === 0) break; } return { ...mapS(ks), m: 'end', s: 'E', h: 0, i: 0, n: 0, k: ks[0], f, ci: Math.floor((f - 1) / 3) % 5, b: b || '', mu: f > 9 && f % 4 === 0 ? Object.keys(MUT)[f % 6] : '', af: Math.min(5, Math.floor(f / 4)), sd: rint(1, 1e6) }; }
+const tutRoom = () => ({ ...mapS(['hunt']), ms: 7, m: 'tut', s: 'T', h: 0, i: 0, n: 1, k: 'hunt', f: 1, ci: 0, b: '', mu: '', af: 0, sd: 7 });
+function nextSpec(b, side = 0) { const p = W.sp, q = p.m === 'end' ? endRoom(p.f + 1, b) : p.m === 'day' ? dailyRoom(p.i + 1, b) : stageRoom(STG[p.s], p.i + 1, p.h, b); return p.mi < p.ks.length - 1 ? { ...q, ks: p.ks, ms: p.ms, mi: p.mi + 1, side, ci: p.ci } : q; }
+function sanSpec(o) { const I = (v, a, b, d) => Math.floor(num0(v, a, b, d)), ks = (Array.isArray(o.ks) ? o.ks : []).filter(k => own(MIS, k)).slice(0, 6), mi = I(o.mi, 0, Math.max(0, ks.length - 1), 0); ks[mi] = own(MIS, o.k) ? o.k : 'hunt'; return { ks, mi, ms: I(o.ms, 1, 1e6, 1), side: o.side ? 1 : 0, m: ['camp', 'day', 'end', 'tut'].includes(o.m) ? o.m : 'end', s: own(STG, o.s) ? o.s : 'E', h: o.h ? 1 : 0, i: I(o.i, 0, 9, 0), n: I(o.n, 0, 9, 1), k: own(MIS, o.k) ? o.k : 'hunt', f: I(o.f, 1, 9999, 1), ci: I(o.ci, 0, 4, 0), b: own(DOORS, o.b) ? o.b : '', mu: own(MUT, o.mu) ? o.mu : '', af: I(o.af, 0, 5, 0), sd: I(o.sd, 1, 1e6, 1), re: I(o.re, 0, 3, 0) }; }
 
 function loadRoom(sp) {
-  const fresh = !W.sp || sp.i === 0 && !sp.re && sp.m !== 'end' || W.sp.m !== sp.m || scene !== 'play'; W.sp = sp;
-  if (fresh) { W.boons = {}; W.tmp = { atkp: 0, hpp: 0 }; W.t0 = W.t; W.myD = 0; W.lives = 3; W.got = { gold: S.gold, dust: S.dust, core: S.core, it: 0, kill: S.stat.kill || 0 }; W.nb = 1; W.picks = 0; restat(); me.hp = me.st.hp; }
-  W.floor = sp.f; W.kills = 0; W.ph = sp.k === 'boss' ? 'boss' : 'hunt'; W.phT = 0; W.spawnT = .4; W.doors = null; W.chest = null; W.hz = 2; W.rt = 0;
-  for (const l of W.loot) takeLoot(l); W.en = []; W.shots = []; W.es = []; W.zones = []; W.loot = []; W.fx = []; W.dots = []; W.later = [];
-  const R = seeded(sp.sd), T = seeded(sp.sd + 9); W.obs = []; for (let i = 0, n = 0; i < 80 && n < 9; i++) { const x = (R() * 2 - 1) * ROOM, y = (R() * 2 - 1) * ROOM; if (Math.abs(x) + Math.abs(y) > ROOM - 170 || hyp(x, y) < 260 || W.obs.some(o => hyp(o.x - x, o.y - y) < 260)) continue; W.obs.push({ x, y, r: 42, v: R() < .55 ? 0 : 1 }); n++; }
-  const a = me.pid * TAU / 4; me.x = Math.cos(a) * 60; me.y = Math.sin(a) * 60 + 90; me.dead = 0; me.whirl = 0; me.dash = 0; me.leap = null; me.z = 0; me.bar = 0; me.barT = 3; me.comT = 3; me.orbT = 0; pet.x = me.x - 40; pet.y = me.y + 30; me.hp = sp.b === 'heal' ? me.st.hp : Math.max(me.hp, me.st.hp * .5); cam.x = me.x; cam.y = me.y * YS;
-  misInit(T); scene = 'play'; UI.play(); const q = STG[sp.s], mi = MIS[sp.k];
-  UI.banner(sp.k === 'boss' ? (bossName() || mi[0]) : mi[0], (sp.k === 'boss' ? '首領戰' : mi[1]) + (sp.mu ? `　環境：${MUT[sp.mu][0]}` : '')); if (sp.k === 'boss') Snd.play('warn');
-  if (sp.b === 'shop') UI.shop(); if (sp.b === 'event') UI.event(rint(0, EVENTS.length - 1)); if (sp.b === 'boon') W.nb = 2; UI.dirty = 1; save();
+  const P = W.sp, fresh = !P || sp.i === 0 && !sp.re && sp.m !== 'end' || P.m !== sp.m || scene !== 'play', key = sp.ks.join() + sp.ms, same = !fresh && W.map && W.map.key === key && (sp.re ? sp.mi === P.mi : sp.mi === P.mi + 1); W.sp = sp;
+  if (fresh) { W.boons = {}; W.tmp = { atkp: 0, hpp: 0 }; W.buf = null; W.t0 = W.t; W.myD = 0; W.lives = 3; W.got = { gold: S.gold, dust: S.dust, core: S.core, it: 0, kill: S.stat.kill || 0 }; W.nb = 1; W.picks = 0; W.exp = [0, 0]; restat(); me.hp = me.st.hp; }
+  W.floor = sp.f; W.kills = 0; W.ph = 'road'; W.phT = 0; W.doors = null; W.rt = 0; for (const l of W.loot) takeLoot(l); W.en = []; W.shots = []; W.es = []; W.zones = []; W.loot = []; W.dots = []; if (!same) { W.fx = []; W.later = []; }
+  if (!W.map || W.map.key !== key) W.map = genMap(sp.ks, sp.ms, sp.ci, sp.f); W.obs = W.map.obs.slice(); setWalk();
+  if (!same) { const a = me.pid * TAU / 4, q = sp.mi ? curR().mid : { x: 0, y: 0 }; me.x = q.x + Math.cos(a) * 60; me.y = q.y + Math.sin(a) * 60 + 20; me.dead = 0; me.whirl = 0; me.dash = 0; me.leap = null; me.z = 0; me.bar = 0; me.barT = 3; me.comT = 3; me.orbT = 0; pet.x = me.x - 40; pet.y = me.y + 30; cam.x = me.x; cam.y = me.y * YS; } if (!me.dead) me.hp = Math.max(me.hp, me.st.hp * .5);
+  misInit(seeded(sp.sd + 9)); scene = 'play'; UI.play(); needBg(sp.ci); if (sp.re) { onGo(); } else { enterRoad(); UI.banner(W.map.name[sp.mi % 7], sp.b ? `${DOORS[sp.b][0]}之路　前方：${MIS[sp.k][0]}` : `沿路前進　前方：${MIS[sp.k][0]}`); }
+  UI.dirty = 1; save();
 }
 const bossOf = () => { const p = W.sp, q = STG[p.s]; if (p.m === 'camp' && q && q.mini) return { k: q.mini, mb: 1, n: q.mc || 1, nm: q.mn }; const k = p.m === 'camp' && q && q.rb || CHAP[p.ci].boss; return { k, n: 1, nm: MON[k].n }; };
 const bossName = () => bossOf().nm;
 function misInit(T) {
-  const sp = W.sp, M = W.ms = { k: sp.k, p: 0, g: 1, o: [], hp: 1, mhp: 1 }, spot = (rmin, rmax) => { for (let i = 0; i < 60; i++) { const a = T() * TAU, r = lerp(rmin, rmax, T()), p = { x: Math.cos(a) * r, y: Math.sin(a) * r }; if (Math.abs(p.x) + Math.abs(p.y) < ROOM - 200 && !W.obs.some(o => dist(o, p) < 120) && !M.o.some(o => dist(o, p) < 300)) return p; } return { x: (T() - .5) * 500, y: (T() - .5) * 500 }; };
+  const sp = W.sp, A = curA(), C = A.c, M = W.ms = { k: sp.k, p: 0, g: 1, o: [], hp: 1, mhp: 1 }, spot = (rmin, gap = 300) => { for (let i = 0; i < 160; i++) { const c = A.caps[Math.floor(T() * A.caps.length)], u = T(), a = T() * TAU, r = Math.sqrt(T()) * c.r, p = { x: lerp(c.x, c.x2, u) + Math.cos(a) * r, y: lerp(c.y, c.y2, u) + Math.sin(a) * r }; if (inArea(A, p) < -95 && dist(p, A.w) > rmin * .5 && !W.obs.some(o => dist(o, p) < 120) && !M.o.some(o => dist(o, p) < gap * (1 - i / 220))) return p; } return { x: C.x + (T() - .5) * 200, y: C.y + (T() - .5) * 200 }; };
   const sw = sp.mu === 'swarm' ? 1.4 : 1;
   switch (sp.k) {
     case 'hunt': M.g = sp.m === 'tut' ? 14 : Math.round(Math.min(90, 38 + sp.f * 1.2) * sw); break;
-    case 'collect': M.g = 8; for (let i = 0; i < 8; i++) M.o.push({ ...spot(330, 900), v: 1 }); break;
-    case 'survive': M.g = 50; break; case 'defend': M.g = 55; M.o.push({ x: 0, y: 0, v: 1 }); M.mhp = M.hp = mobDmg(sp.f) * 13 * (100 + 30 * mates.size); break;
-    case 'escort': { M.g = 100; const y = (T() - .5) * 300; M.path = [{ x: -760, y }, { x: -300, y: y + 200 }, { x: 200, y: y - 200 }, { x: 740, y }]; for (const p of M.path) W.obs = W.obs.filter(o => dist(o, p) > 170); for (let i = 0; i < 3; i++) W.obs = W.obs.filter(o => { const a = M.path[i], b = M.path[i + 1], L = dist(a, b), u = clamp(((o.x - a.x) * (b.x - a.x) + (o.y - a.y) * (b.y - a.y)) / L / L, 0, 1); return hyp(o.x - lerp(a.x, b.x, u), o.y - lerp(a.y, b.y, u)) > 120; }); M.len = [0, 1, 2].reduce((a, i) => a + dist(M.path[i], M.path[i + 1]), 0); M.d = 0; M.o.push({ x: -760, y, v: 1 }); me.x = -700; me.y = y + 90 + me.pid * 20; pet.x = me.x; pet.y = me.y; cam.x = me.x; cam.y = me.y * YS; break; }
-    case 'nest': M.g = 5; break; case 'seal': M.g = 3; for (let i = 0; i < 3; i++) M.o.push({ ...spot(330, 780), v: 0 }); break;
+    case 'collect': M.g = 8; for (let i = 0; i < 8; i++) M.o.push({ ...spot(200, 290), v: 1 }); break;
+    case 'survive': M.g = 50; break; case 'defend': M.g = 55; M.o.push({ x: C.x, y: C.y, v: 1 }); M.mhp = M.hp = mobDmg(sp.f) * 13 * (100 + 30 * mates.size) * (1 + Math.max(0, sp.f - 20) * .02) * (1 + .5 * (sp.re || 0)); break;
+    case 'escort': { M.g = 100; const y = A.y + (T() - .5) * 200, X = A.x; M.path = [{ x: X - 800, y }, { x: X - 300, y: y + 170 }, { x: X + 250, y: y - 170 }, { x: X + 800, y }]; for (const p of M.path) W.obs = W.obs.filter(o => dist(o, p) > 170); for (let i = 0; i < 3; i++) W.obs = W.obs.filter(o => { const a = M.path[i], b = M.path[i + 1], L = dist(a, b), u = clamp(((o.x - a.x) * (b.x - a.x) + (o.y - a.y) * (b.y - a.y)) / L / L, 0, 1); return hyp(o.x - lerp(a.x, b.x, u), o.y - lerp(a.y, b.y, u)) > 120; }); M.len = [0, 1, 2].reduce((a, i) => a + dist(M.path[i], M.path[i + 1]), 0); M.d = 0; M.o.push({ x: X - 800, y, v: 1 }); break; }
+    case 'nest': M.g = 5; break; case 'seal': M.g = 3; for (let i = 0; i < 3; i++) M.o.push({ ...spot(260, 420), v: 0 }); break;
   }
-  if (!isAuth()) return;
-  if (sp.k === 'collect') M.o.forEach((o, i) => i % 2 === 0 && pack(o.x, o.y, 3)); if (sp.k === 'nest') for (let i = 0; i < 5; i++) { const p = spot(330, 800); M.o.push({ ...p, v: 0 }); spawn('nest', p.x, p.y, 0); }
-  if (sp.k === 'nest') M.o = []; if (sp.k === 'boss') { const b = bossOf(); for (let i = 0; i < b.n; i++) { const e = spawn(b.k, i ? 180 : -60, -230 + i * 60, b.mb ? 1 : 0, b.mb); e.at = 2.4; } }
-  if (sp.b === 'elite') for (let i = 0; i < 3; i++) { const p = spot(300, 460); spawn(pick(W.mons()), p.x, p.y, 1); }
+  M.nests = sp.k === 'nest' ? Array.from({ length: 5 }, () => { const p = { ...spot(260, 330), v: 0 }; M.o.push(p); return p; }) : null; if (M.nests) M.o = [];
+}
+function misStart() { // 房主：抵達後才放出目標怪
+  const sp = W.sp, M = W.ms, A = curA(); if (!isAuth()) return; if (sp.k === 'collect') M.o.forEach((o, i) => i % 2 === 0 && pack(o.x, o.y, 3)); if (M.nests) for (const p of M.nests) spawn('nest', p.x, p.y, 0);
+  if (sp.k === 'boss') { const b = bossOf(); for (let i = 0; i < b.n; i++) { const e = spawn(b.k, A.c.x + 260, A.c.y - 90 + i * 200, b.mb ? 1 : 0, b.mb); e.at = 2.4; } }
 }
 W.mons = () => { const p = W.sp, q = STG[p.s]; return p.m === 'tut' ? ['spider'] : p.m === 'camp' && q ? q.mons : THEMES[p.ci].mons; };
 function pack(x, y, n) { const ms = W.mons(), k = pick(ms), c = { x, y }; clampRoom(c, 80); const m = k === 'golem' || k === 'shield' || k === 'sniper' ? Math.ceil(n / 2) : n; for (let i = 0; i < m; i++) spawn(i > m - 2 && m > 3 ? pick(ms) : k, c.x + rnd(-80, 80), c.y + rnd(-80, 80)); if (W.sp.m !== 'tut' && Math.random() < .09 + Math.min(.12, W.floor * .004)) spawn(pick(ms), c.x, c.y, 1); }
@@ -920,37 +1056,35 @@ const doneP = () => { const M = W.ms; return M.k === 'hunt' ? W.kills : M.p; };
 function director(dt) {
   const M = W.ms, sp = W.sp; if (!M || W.ph === 'over') return; W.rt += dt;
   for (const p of players()) { if (p.dead && !p._d) { W.lives--; if (W.lives < 0) return ev(['x']); } p._d = p.dead; }
-  if (W.ph === 'clear') { if (W.doors && W.phT > 1.2 && !me.dead && !UI.hold) for (const d of W.doors) if (dist(me, d) < 52) return ev(['r', nextSpec(d.k)]); return; }
-  const live = players().filter(p => !p.dead), near = (o, r) => live.filter(p => dist(p, o) < r).length;
+  if (W.ph === 'clear') { if (W.doors && W.phT > 1.2 && !me.dead && !UI.hold) for (const d of W.doors) if (dist(me, d) < 78) return ev(['r', nextSpec(d.k, d.s)]); return; }
+  const live = players().filter(p => !p.dead); if (W.ph === 'road') return roadDirector(dt, live); const near = (o, r) => live.filter(p => dist(p, o) < r).length;
   if (sp.k === 'boss') { if (W.rt > 1 && !W.en.some(isB)) return roomClear(); }
   else {
-    const f = sp.f, sw = sp.mu === 'swarm' ? 1.5 : 1, cap = Math.min(36, (({ survive: 22, defend: 18, escort: 13, seal: 14, collect: 13, nest: 14 })[sp.k] || 17) * sw + f * .3 + mates.size * 4); W.spawnT -= dt; let c = null;
+    const f = sp.f, sw = sp.mu === 'swarm' ? 1.5 : 1, cap = Math.min(36, (({ survive: 22, defend: 18, escort: 13, seal: 12, collect: 13, nest: 14 })[sp.k] || 17) * sw + Math.min(f, 24) * .3 + Math.max(0, f - 24) * .1 + mates.size * 4); W.spawnT -= dt; let c = null;
     switch (sp.k) {
-      case 'hunt': M.p = W.kills; break; case 'survive': M.p += dt; break; case 'defend': M.p += dt; c = M.o[0]; if (M.hp <= 0) { W.lives--; UI.tick('爐心被摧毀了！'); if (W.lives < 0) return ev(['x']); ev(['r', { ...sp, b: '', re: 1, sd: rint(1, 1e6) }]); return; } break;
+      case 'hunt': M.p = W.kills; break; case 'survive': M.p += dt; break; case 'defend': M.p += dt; c = M.o[0]; if (M.hp <= 0) { W.lives--; UI.tick('爐心被摧毀了！重新點燃，這次更堅固'); if (W.lives < 0) return ev(['x']); ev(['r', { ...sp, b: '', re: Math.min(3, (sp.re || 0) + 1), sd: rint(1, 1e6) }]); return; } break;
       case 'collect': for (const o of M.o) if (o.v && near(o, 58)) { o.v = 0; M.p++; ev(['pk', o.x | 0, o.y | 0]); } break;
       case 'seal': for (const o of M.o) if (o.v < 1 && near(o, 125)) { o.v = Math.min(1, o.v + dt * (.085 + .04 * (near(o, 125) - 1))); c = o; if (o.v >= 1) { M.p++; ev(['pk', o.x | 0, o.y | 0]); } } break;
       case 'nest': M.p = 5 - W.en.filter(e => e.k === 'nest').length; for (const e of W.en) if (e.k === 'nest') { e.sp = (e.sp || rnd(2, 4)) - dt; if (e.sp <= 0) { e.sp = 5; if (W.en.length < cap) pack(e.x, e.y + 60, 3); } } break;
       case 'escort': { const o = c = M.o[0], blk = W.en.some(e => dist(e, o) < 105 + e.r); if (near(o, 230) && !blk) M.d += dt * 58; let d = M.d, i = 0; while (i < 2 && d > dist(M.path[i], M.path[i + 1])) d -= dist(M.path[i], M.path[++i - 1]); const a = M.path[i], b = M.path[i + 1], u = clamp(d / dist(a, b), 0, 1); o.x = lerp(a.x, b.x, u); o.y = lerp(a.y, b.y, u); o.v = blk ? 0 : 1; M.p = Math.min(100, M.d / M.len * 100); break; }
     }
     if ((M.k === 'hunt' ? W.kills : M.p) >= M.g - 1e-6) return roomClear();
-    if (W.spawnT <= 0 && W.en.length < cap) { W.spawnT = (W.en.length < cap / 2 ? .5 : 1.3) * (sp.m === 'tut' ? 2 : 1); const p = c || pick(live) || me, a = rnd(TAU), d = rnd(400, 580), q = { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d }; clampRoom(q, 80); if (dist(q, me) < 240) { q.x = -q.x * .5; q.y = -q.y * .5; } pack(q.x, q.y, sp.m === 'tut' ? 3 : rint(3, 5)); }
+    if (W.spawnT <= 0 && W.en.length < cap) { W.spawnT = (W.en.length < cap / 2 ? .5 : 1.3) * (sp.m === 'tut' ? 2 : 1); const p = c || pick(live) || me, a = rnd(TAU), d = rnd(400, 580), q = { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d }; clampRoom(q, 80); if (dist(q, me) < 240) { const A = curA(); q.x = A.x + (A.x - me.x) * .8; q.y = A.y + (A.y - me.y) * .8; clampRoom(q, 80); } pack(q.x, q.y, sp.m === 'tut' ? 3 : rint(3, 5)); }
   }
   // 環境機關
   const hz = sp.k === 'survive' || sp.mu === 'spore' || sp.mu === 'frost'; if (hz && (W.hz -= dt) <= 0) { W.hz = sp.k === 'survive' && sp.f > 2 ? 1.3 : 2; for (const p of live) for (let i = 0; i < 2; i++) ev(['z', (p.x + rnd(-190, 190) * (i ? 1.4 : .5)) | 0, (p.y + rnd(-190, 190) * (i ? 1.4 : .5)) | 0, 82, 1.15, mobDmg(sp.f) * 13, sp.mu === 'spore' ? 2 : sp.mu === 'frost' ? 3 : 1]); }
 }
 function roomClear() {
   const p = W.sp, last = p.m !== 'end' && p.i >= p.n - 1; let ks = Object.keys(DOORS).sort(() => Math.random() - .5); if (me.hp > me.st.hp * .8) ks = ks.filter(k => k !== 'heal'); if (p.i > 0 || p.m === 'end') { } if (p.b) ks = ks.filter(k => k !== p.b);
-  const c = { x: me.x, y: me.y }; if (hyp(c.x, c.y) > 700) { c.x *= .75; c.y *= .75; } ev(['rc', last ? 1 : 0, ks[0], ks[1], c.x | 0, c.y | 0]);
+  ev(['rc', last ? 1 : 0, ks[0], ks[1]]);
 }
 // ----- 事件（所有人）-----
-function onRoomClear(last, a, b, cx, cy) {
+function onRoomClear(last, a, b) {
   const p = W.sp; W.ph = 'clear'; W.phT = 0; W.es = []; W.zones = []; for (const e of W.en) W.fx.push({ k: 'boom', x: e.x, y: e.y, r: 60, t: 0, d: .4, c: '#5cc8ff' }); W.en = [];
   if (me.dead) { me.dead = 0; me.hp = me.st.hp * .5; me._d = 0; } me.hp = Math.min(me.st.hp, me.hp + me.st.hp * .2); if (p.k !== 'hunt') cnt('mis'); if (p.k === 'defend') cnt('defend'); if (mates.size) cnt('coop'); Snd.play('epic');
-  if (p.b === 'chest') { W.chest = { x: me.x + 70, y: me.y + 20 }; cnt('chest'); for (let i = 0; i < 3; i++) drop('i', W.chest.x, W.chest.y, makeItem(itLv(), rollRar(3 + me.st.drop / 100, i ? 1 : 2))); drop('d', W.chest.x, W.chest.y, 8 + p.f * 2); }
-  if (p.b === 'elite') { drop('c', me.x, me.y, 1 + Math.floor(p.f / 15)); drop('i', me.x, me.y, makeItem(itLv(), rollRar(3, 2))); }
   if (p.m === 'end') { S.floor = p.f; if (p.f > S.maxF) S.maxF++; if (Net.role !== 'client') S.floor = Math.min(p.f + 1, S.maxF + 1); }
   if (last) { UI.banner('裂隙淨化', p.m === 'tut' ? '教學完成' : '關卡完成'); W.later.push({ t: 2.2, f: () => { for (const l of W.loot) takeLoot(l); W.loot = []; stageClear(); } }); }
-  else { UI.banner('區域完成', p.m === 'end' ? `第 ${p.f} 層突破` : `${p.i + 1} / ${p.n}`); W.doors = [a, b].filter(k => own(DOORS, k)).map((k, i) => ({ k, x: clamp(cx + (i ? 150 : -150), -600, 600), y: clamp(cy - 110, -500, 500) })); for (const d of W.doors) W.obs = W.obs.filter(o => dist(o, d) > 110); W.later.push({ t: .9, f: () => UI.boon() }); }
+  else { UI.banner('區域完成', p.m === 'end' ? `第 ${p.f} 層突破` : `${p.i + 1} / ${p.n}`); const A = curA(), fork = p.mi < p.ks.length - 1; W.doors = [a, b].filter(k => own(DOORS, k)).map((k, s) => { const q = march(A.caps, A.e.x, A.e.y, (s ? 1 : -1) * .66, -58); return { k, s, x: q.x, y: q.y, pt: !fork }; }); W.later.push({ t: .9, f: () => UI.boon() }); }
   UI.dirty = 1; save();
 }
 const itLv = () => Math.max(1, Math.min(W.floor, maxLv() + 8));
@@ -959,11 +1093,11 @@ function stageClear() {
   const st = [1, W.myD === 0 ? 1 : 0, sec <= PAR * p.n ? 1 : 0], n = st[0] + st[1] + st[2]; cnt('stage'); if (!W.myD) cnt('flawless'); const rw = { gold: Math.ceil(SCALE * 45 * Math.pow(1.1, p.f - 1)), dust: 6 + p.f }; let first = false, un = null;
   if (p.m === 'day') { const d = daily(); cnt('daily'); if (!d.run) { d.run = 1; rw.core = 4 + hearts() * 2; rw.dust += 60; } }
   else { const q = STG[p.s], id = (p.h ? 'h' : '') + p.s; if (stageOpen(q, p.h)) { const old = S.camp[id] || 0; first = !old; const b = campN(); S.camp[id] = Math.max(old, n); if (first) { rw.core = 1 + (q.i === 7 ? 4 : q.i === 3 ? 2 : 0) + (p.h ? 2 : 0); rw.gold *= 3; rw.dust *= 2; } if (n === 3 && old < 3) rw.core = (rw.core || 0) + 1; const a = campN(); un = Object.keys(UN_N).filter(k => S.maxF === 0 && UNLOCK[k] > b && UNLOCK[k] <= a); } }
-  for (const k in rw) S[k] += rw[k]; if (first) { const it = makeItem(itLv(), rollRar(3, STG[p.s] && STG[p.s].i === 7 ? 3 : 2)); if (S.bag.length < BAG_MAX) S.bag.push(it); rw.it = it; } restat(); save();
+  if (W.exp[1] && W.exp[0] >= W.exp[1]) { rw.dust = Math.ceil(rw.dust * 1.5); } for (const k in rw) S[k] += rw[k]; if (first) { const it = makeItem(itLv(), rollRar(3, STG[p.s] && STG[p.s].i === 7 ? 3 : 2)); if (S.bag.length < BAG_MAX) S.bag.push(it); rw.it = it; } restat(); save();
   UI.result(true, { st, sec, rw, first, un }); Snd.play('level');
 }
 function onFail() { W.ph = 'over'; W.en = []; W.es = []; W.zones = []; for (const l of W.loot) takeLoot(l); W.loot = []; cnt('fail'); save(); UI.result(false, {}); }
-function goHub() { scene = 'hub'; W.sp = null; W.boons = {}; W.tmp = null; W.en = []; W.es = []; W.zones = []; W.loot = []; W.shots = []; W.later = []; W.doors = null; me.dead = 0; restat(); me.hp = me.st.hp; UI.hub(); save(); }
+function goHub() { scene = 'hub'; W.sp = null; W.buf = null; W.poi = null; W.boons = {}; W.tmp = null; W.en = []; W.es = []; W.zones = []; W.loot = []; W.shots = []; W.later = []; W.doors = null; me.dead = 0; restat(); me.hp = me.st.hp; UI.hub(); save(); }
 function startSpec(sp) { if (!isAuth()) return UI.toast('由房主選擇關卡'); ev(['r', sp]); }
 function startStage(id, h) { const q = STG[id], go = () => startSpec(stageRoom(q, 0, h)); if (!h && !S.seenT[id] && TALK[id]) { S.seenT[id] = 1; UI.talk(id, go); } else go(); }
 
@@ -991,7 +1125,7 @@ const EVF = { no() { }, blood() { me.hp = Math.max(1, me.hp - me.st.hp * .35); W
 const shopCost = m => Math.ceil(SCALE * 28 * m * Math.pow(1.1, W.floor - 1));
 // 目標指引：回傳要前往的點
 function misGoal() {
-  if (W.ph === 'clear') return W.doors ? W.doors[0] : null; const M = W.ms; if (!M || W.ph === 'over') return null; let b = null, bd = 1e9; const c = l => { for (const o of l) { const d = dist(o, me); if (d < bd) { bd = d; b = o; } } return b; };
+  if (W.ph === 'clear') return W.doors ? W.doors[0] : null; if (W.ph === 'road') { const A = curA(); return W.guard ? curR().mid : { x: lerp(A.w.x, A.c.x, .3), y: lerp(A.w.y, A.c.y, .3) }; } const M = W.ms; if (!M || W.ph === 'over') return null; let b = null, bd = 1e9; const c = l => { for (const o of l) { const d = dist(o, me); if (d < bd) { bd = d; b = o; } } return b; };
   switch (M.k) { case 'collect': return c(M.o.filter(o => o.v)); case 'seal': return c(M.o.filter(o => o.v < 1)); case 'escort': case 'defend': return M.o[0]; case 'nest': return c(W.en.filter(e => e.k === 'nest')); case 'boss': return c(W.en.filter(isB)); } return null;
 }
 
@@ -1015,19 +1149,23 @@ function updMe(dt) {
   me.atkT -= dt * (1 + s.as / 100); if (me.atkT <= 0 && T && me.whirl <= 0 && !me.leap) { me.atkT = 1 / C.rate; act('atk', { a: me.aim, id: T.id }); }
   if (S.set.auto) autoCast(T);
 }
-function autoMove() {
+function autoMove(dt) {
   for (const z of W.zones) if (z.dmg && z.t > .28 && inZone(z, me, 14)) { let a = z.line ? z.a + ((-(me.x - z.x) * Math.sin(z.a) + (me.y - z.y) * Math.cos(z.a)) >= 0 ? 1 : -1) * Math.PI / 2 : Math.atan2(me.y - z.y, me.x - z.x); return [Math.cos(a), Math.sin(a)]; }
-  const to = (p, stop) => { const d = dist(p, me); return d > stop ? [(p.x - me.x) / d, (p.y - me.y) / d] : [0, 0]; };
+  const to = (p, stop) => { const d = dist(p, me); if (d <= stop) return [0, 0]; const q = stride(me, p, dt), e = dist(q, me) || 1; return [(q.x - me.x) / e, (q.y - me.y) / e]; };
   const L = W.loot.filter(l => l.k === 'i' && l.z <= 0), T = nearest(me);
-  if (W.ph === 'clear') { if (L.length && W.phT < 12) return to(L[0], 20); if (W.phT < 2.4 || !W.doors) return [0, 0]; const d = W.doors[W.doorI || 0] || W.doors[0]; return Net.role === 'client' ? to({ x: d.x, y: d.y + 90 }, 40) : to(d, 5); }
-  const G = misGoal(), mk = W.ms && W.ms.k; if (G && me.hp > me.st.hp * .3) { if (mk === 'collect') return to(G, 5); if (mk === 'seal') { if (dist(G, me) > 70) return to(G, 5); if (S.cls !== 'breaker' || !T) return [0, 0]; if (dist(T, G) > 110) return [0, 0]; } if (mk === 'nest' && (!T || dist(T, me) > 150 || T === G)) return to(G, S.cls === 'breaker' ? 70 : CLS[S.cls].range * .6); if ((mk === 'escort' && dist(G, me) > 150) || (mk === 'defend' && dist(G, me) > 280)) return to(G, 40); }
-  if (!T) return hyp(me.x, me.y) > 200 ? to({ x: 0, y: 0 }, 100) : [0, 0];
+  if (W.ph === 'clear') { if (L.length && W.phT < 12) return to(L[0], 20); if (W.phT < 2.4 || !W.doors) return [0, 0]; const d = W.doors[W.doorI || 0] || W.doors[0]; return Net.role === 'client' ? to(d, 90) : to(d, 5); }
+  if (W.ph === 'road' && (!T || dist(T, me) - T.r > 440 || T.k === 'thief' || !see(me, T))) { // 沿路前進，順便撿路邊的東西
+    if (L.length && dist(L[0], me) < 420) return to(L[0], 20); let b = null, bd = 1e9; for (const p of W.poi || []) { if (p.on || me.skip[p.id] > 9 || (p.t === 'shrine' && W.buf)) continue; const d = dist(p, me); if (d < (p.t === 'crate' ? 260 : 680) && d < bd) { bd = d; b = p; } } if (b) { me.skip[b.id] = (me.skip[b.id] || 0) + dt; return to(b, 5); } return to(misGoalC(), 5);
+  }
+  const G = misGoal(), mk = W.ms && W.ms.k; if (G && me.hp > me.st.hp * .3) { if (mk === 'collect') return to(G, 5); if (mk === 'seal') { if (dist(G, me) > 108) return to(G, 5); if (S.cls !== 'breaker' || !T || dist(T, G) > 110) { const a = Math.atan2(me.y - G.y, me.x - G.x) + (Math.sin(W.t * .45) > 0 ? .7 : -.7); return to({ x: G.x + Math.cos(a) * 88, y: G.y + Math.sin(a) * 88 }, 8); } } if (mk === 'nest' && (!T || dist(T, me) > 150 || T === G)) return to(G, S.cls === 'breaker' ? 70 : CLS[S.cls].range * .6); if ((mk === 'escort' && dist(G, me) > 150) || (mk === 'defend' && dist(G, me) > 280)) return to(G, 40); }
+  if (!T) return to(curA().c, 160);
   const C = CLS[S.cls], d = dist(T, me) - T.r, a = Math.atan2(T.y - me.y, T.x - me.x);
-  if (S.cls === 'breaker') return d > 62 ? [Math.cos(a), Math.sin(a)] : [0, 0];
+  if (d > 60 && !see(me, T)) return to(T, 5); if (S.cls === 'breaker') return d > 62 ? [Math.cos(a), Math.sin(a)] : [0, 0];
   if (d > C.range * .72) return [Math.cos(a), Math.sin(a)];
-  if (d < 130) { let r = a + Math.PI; const q = Math.abs(me.x + Math.cos(r) * 160) + Math.abs(me.y + Math.sin(r) * 160); if (q > ROOM - 80) r = Math.atan2(-me.y, -me.x) + .9; return [Math.cos(r) * .8, Math.sin(r) * .8]; }
+  if (d < 130) { let r = a + Math.PI; if (sdf(W.walk, me.x + Math.cos(r) * 150, me.y + Math.sin(r) * 150) > -34) { let m = 1e9; for (let i = 0; i < 8; i++) { const c = i * TAU / 8, q = sdf(W.walk, me.x + Math.cos(c) * 150, me.y + Math.sin(c) * 150) + 60 * Math.cos(c - a); if (q < m) { m = q; r = c; } } } return [Math.cos(r) * .8, Math.sin(r) * .8]; }
   const st = Math.sin(W.t * .7) > 0 ? 1 : -1; return [Math.cos(a + 1.5 * st) * .4, Math.sin(a + 1.5 * st) * .4];
 }
+const _gc = {}; function misGoalC() { const k = W.map.key + W.sp.mi + W.guard; return _gc.k === k ? _gc.p : (_gc.k = k, _gc.p = misGoal()); } // 固定同一個物件，尋路快取才有效
 function autoCast(T) {
   if (!T || me.whirl > 0 || me.leap) return; const h = hero(), big = T.el || MON[T.k].boss, cnt = r => W.en.reduce((n, e) => n + (dist(e, me) < r + e.r ? 1 : 0), 0);
   const R = { hunter: [420, 250], breaker: [150, 260], arcanist: [390, 390] }[S.cls];
@@ -1064,7 +1202,7 @@ function slam(a, w) { slamFx(me.x, me.y, a, w); shake(11); const tx = me.x + Mat
 
 // ===== 連線（PeerJS，Host-Client）=====
 const PEER_CDN = ['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
-const PFX = 'emberworkshop-v2-', CODE_AB = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const PFX = 'emberworkshop-v3-', CODE_AB = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const PCOL = ['#ffb52e', '#5cc8ff', '#5be08a', '#d58bff'];
 const Net = {
   role: 'solo', peer: null, conns: new Map(), link: null, code: '', out: [], dq: [], dn: [], acts: [], tS: 0, tP: 0, lastRx: 0, busy: false, tok: 0,
@@ -1092,14 +1230,14 @@ const Net = {
   },
   mate(pid, o) { return { pid, x: 0, y: 0, tx: 0, ty: 0, hp: 1, mhp: 1, lv: 1, cls: 'hunter', nm: '隊友', face: 1, aim: 0, mv: 0, ph: 0, dead: 0, swing: 0, whirl: 0, pow: 0, ...o }; },
   setP(m, d) { // [x,y,face,mv,hp%,lv,cls,name,dead,aim,pow]
-    m.tx = num0(d[0], -2e3, 2e3, 0); m.ty = num0(d[1], -2e3, 2e3, 0); if (!m.init) { m.x = m.tx; m.y = m.ty; m.init = 1; } m.face = d[2] < 0 ? -1 : 1; m.mv = d[3] ? 1 : 0; m.hp = num0(d[4], 0, 1, 1); m.lv = Math.floor(num0(d[5], 1, 999, 1)); m.cls = CK[d[6]] || 'hunter'; const nn = String(d[7] || '').slice(0, 8) || '隊友'; if (m.nm !== nn) { m.nm = nn; UI.dirty = 1; } m.dead = d[8] ? 1 : 0; m.aim = num0(d[9], -9, 9, 0); m.pow = num0(d[10], 0, 1e30, 0);
+    m.tx = num0(d[0], -4e4, 4e4, 0); m.ty = num0(d[1], -4e4, 4e4, 0); if (!m.init) { m.x = m.tx; m.y = m.ty; m.init = 1; } m.face = d[2] < 0 ? -1 : 1; m.mv = d[3] ? 1 : 0; m.hp = num0(d[4], 0, 1, 1); m.lv = Math.floor(num0(d[5], 1, 999, 1)); m.cls = CK[d[6]] || 'hunter'; const nn = String(d[7] || '').slice(0, 8) || '隊友'; if (m.nm !== nn) { m.nm = nn; UI.dirty = 1; } m.dead = d[8] ? 1 : 0; m.aim = num0(d[9], -9, 9, 0); m.pow = num0(d[10], 0, 1e30, 0);
   },
   myP() { return [me.x | 0, me.y | 0, me.face, me.mv, +(me.hp / me.st.hp).toFixed(3), hero().lv, CK.indexOf(S.cls), S.name || CLS[S.cls].n, me.dead ? 1 : 0, +me.aim.toFixed(2), me.st.pow]; },
-  okAct(m, k, d) { if (!d || typeof d !== 'object') return; if (k !== 'atk' && !['h1', 'h2', 'b1', 'b2', 'a1', 'a2'].includes(k)) return; const o = { a: num0(d.a, -9, 9, 0), m: 1, w: num0(d.w, .5, 4, 1), x: num0(d.x, -2e3, 2e3, m.x), y: num0(d.y, -2e3, 2e3, m.y), id: d.id }; if (k[0] === 'a' && k !== 'atk') o.p = (Array.isArray(d.p) ? d.p : []).slice(0, 24).map(q => [num0(q[0], -2e3, 2e3, 0), num0(q[1], -2e3, 2e3, 0)]); perform(m, k, o); },
+  okAct(m, k, d) { if (!d || typeof d !== 'object') return; if (k !== 'atk' && !['h1', 'h2', 'b1', 'b2', 'a1', 'a2'].includes(k)) return; const o = { a: num0(d.a, -9, 9, 0), m: 1, w: num0(d.w, .5, 4, 1), x: num0(d.x, -4e4, 4e4, m.x), y: num0(d.y, -4e4, 4e4, m.y), id: d.id }; if (k[0] === 'a' && k !== 'atk') o.p = (Array.isArray(d.p) ? d.p : []).slice(0, 24).map(q => [num0(q[0], -4e4, 4e4, 0), num0(q[1], -4e4, 4e4, 0)]); perform(m, k, o); },
   fromClient(pid, d) {
     const m = mates.get(pid); if (!m || !d) return;
     if (d.p) this.setP(m, d.p);
-    if (Array.isArray(d.h)) for (const h of d.h.slice(0, 400)) { const e = W.en.find(q => q.id === h[0]); const v = num0(h[1], 1, 1e60, 0); if (e && v) { dmgNum(e, v, h[2], false); dmgE(e, [h[0], v, h[2] ? 1 : 0, num0(h[3], 0, 3, 0), num0(h[4], 0, 6, 0), h[5] == null ? null : num0(h[5], -2e3, 2e3, 0), h[6] == null ? null : num0(h[6], -2e3, 2e3, 0)], pid); } }
+    if (Array.isArray(d.h)) for (const h of d.h.slice(0, 400)) { const e = W.en.find(q => q.id === h[0]); const v = num0(h[1], 1, 1e60, 0); if (e && v) { dmgNum(e, v, h[2], false); dmgE(e, [h[0], v, h[2] ? 1 : 0, num0(h[3], 0, 3, 0), num0(h[4], 0, 6, 0), h[5] == null ? null : num0(h[5], -4e4, 4e4, 0), h[6] == null ? null : num0(h[6], -4e4, 4e4, 0)], pid); } }
     if (Array.isArray(d.a)) for (const a of d.a.slice(0, 30)) { this.okAct(m, a[0], a[1]); this.acts.push([pid, a[0], a[1]]); }
   },
   async join(code) {
@@ -1107,7 +1245,7 @@ const Net = {
     this.stop(true); this.busy = true; const tok = ++this.tok; UI.team();
     try {
       await this.lib(); await this.open(); if (tok !== this.tok) return;
-      await new Promise((ok, no) => { const c = this.link = this.peer.connect(PFX + code, { reliable: true, serialization: 'json', metadata: { v: VER } }); const t = setTimeout(() => no({ type: 'webrtc' }), 20000); this.onErr = e => { clearTimeout(t); no(e); }; c.on('data', d => { this.lastRx = performance.now(); if (d.t === 'wel') { clearTimeout(t); this.role = 'client'; this.code = code; me.pid = num0(d.pid, 1, 3, 1); mates.clear(); if (d.sp) { loadRoom(sanSpec(d.sp)); if (d.ph === 'clear') W.ph = 'clear'; } else goHub(); ok(); } else if (d.t === 'no') { clearTimeout(t); no({ message: String(d.r) }); } else if (this.role === 'client') try { this.fromHost(d); } catch (e) { } }); c.on('close', () => { if (this.link === c && this.role === 'client') this.lost('房主已離開，回到單人模式'); }); });
+      await new Promise((ok, no) => { const c = this.link = this.peer.connect(PFX + code, { reliable: true, serialization: 'json', metadata: { v: VER } }); const t = setTimeout(() => no({ type: 'webrtc' }), 20000); this.onErr = e => { clearTimeout(t); no(e); }; c.on('data', d => { this.lastRx = performance.now(); if (d.t === 'wel') { clearTimeout(t); this.role = 'client'; this.code = code; me.pid = num0(d.pid, 1, 3, 1); mates.clear(); if (d.sp) { loadRoom(sanSpec(d.sp)); if (d.ph !== 'road' && ['hunt', 'boss', 'clear'].includes(d.ph)) { onGo(); W.ph = d.ph; } } else goHub(); ok(); } else if (d.t === 'no') { clearTimeout(t); no({ message: String(d.r) }); } else if (this.role === 'client') try { this.fromHost(d); } catch (e) { } }); c.on('close', () => { if (this.link === c && this.role === 'client') this.lost('房主已離開，回到單人模式'); }); });
       UI.toast('已加入房間 ' + code); UI.close(); if (scene === 'hub') UI.hub();
     } catch (e) { if (tok === this.tok) { this.stop(true); UI.toast(this.err(e)); } } this.onErr = null; this.busy = false; UI.team(); UI.dirty = 1;
   },
@@ -1116,9 +1254,9 @@ const Net = {
     if (Array.isArray(d.a)) for (const [pid, k, v] of d.a) { const m = mates.get(pid); if (m) this.okAct(m, k, v); }
     if (Array.isArray(d.dn)) for (const n of d.dn) if (n[3] !== me.pid) { const e = W.en.find(q => q.id === n[0]); if (e) { dmgNum(e, num0(n[1], 0, 1e60, 0), n[2], false); if (!isB(e)) e.fl = .08; } }
     if (d.s) {
-      const s = d.s; W.kills = num0(s.k, 0, 9999, 0); W.lives = num0(s.lv, -1, 9, 3); if (s.m && W.ms && scene === 'play') { const M = W.ms; M.p = num0(s.m[0], 0, 1e4, 0); M.g = num0(s.m[1], .1, 1e4, 1); M.hp = num0(s.m[2], 0, 1, 1); M.mhp = 1; if (Array.isArray(s.m[3])) M.o = s.m[3].slice(0, 12).map(o => ({ x: num0(o[0], -2e3, 2e3, 0), y: num0(o[1], -2e3, 2e3, 0), v: num0(o[2], 0, 1, 0) })); }
+      const s = d.s; W.kills = num0(s.k, 0, 9999, 0); W.lives = num0(s.lv, -1, 9, 3); if (s.m && W.ms && scene === 'play') { const M = W.ms; M.p = num0(s.m[0], 0, 1e4, 0); M.g = num0(s.m[1], .1, 1e4, 1); M.hp = num0(s.m[2], 0, 1, 1); M.mhp = 1; if (Array.isArray(s.m[3])) M.o = s.m[3].slice(0, 12).map(o => ({ x: num0(o[0], -4e4, 4e4, 0), y: num0(o[1], -4e4, 4e4, 0), v: num0(o[2], 0, 1, 0) })); }
       const seen = new Set(); for (const p of s.p) { const id = p[0]; if (id === me.pid) continue; seen.add(id); if (!mates.has(id)) { mates.set(id, this.mate(id, {})); UI.dirty = 1; } this.setP(mates.get(id), p[1]); } for (const id of [...mates.keys()]) if (!seen.has(id)) { mates.delete(id); UI.dirty = 1; }
-      const old = new Map(W.en.map(e => [e.id, e])), nx = []; for (const q of s.n) { const k = MK[q[1]]; if (!k) continue; let e = old.get(q[0]); if (!e) { const M = MON[k]; e = { id: q[0], k, x: q[2], y: q[3], mhp: 1, el: q[5] & 1, mb: q[5] >> 8 & 1, af: q[5] >> 5 & 7, r: M.r * (q[5] & 1 ? 1.35 : 1), h: hOf(k) * (q[5] & 1 ? 1.35 : 1), fl: 0, ph: rnd(6), face: 1, born: W.t < 1 ? 1 : 0, vu: 0, stn: 0 }; } e.tx = num0(q[2], -2e3, 2e3, 0); e.ty = num0(q[3], -2e3, 2e3, 0); e.hp = num0(q[4], 0, 1, 1); e.mv = q[5] & 2 ? 1 : 0; e.vu = q[5] & 4 ? .3 : 0; e.stn = q[5] & 8 ? .3 : 0; e.face = q[5] & 16 ? 1 : -1; e.born += .1; nx.push(e); } W.en = nx;
+      const old = new Map(W.en.map(e => [e.id, e])), nx = []; for (const q of s.n) { const k = MK[q[1]]; if (!k) continue; let e = old.get(q[0]); if (!e) { const M = MON[k]; e = { id: q[0], k, x: q[2], y: q[3], mhp: 1, el: q[5] & 1, mb: q[5] >> 8 & 1, af: q[5] >> 5 & 7, r: M.r * (q[5] & 1 ? 1.35 : 1), h: hOf(k) * (q[5] & 1 ? 1.35 : 1), fl: 0, ph: rnd(6), face: 1, born: W.t < 1 ? 1 : 0, vu: 0, stn: 0 }; } e.tx = num0(q[2], -4e4, 4e4, 0); e.ty = num0(q[3], -4e4, 4e4, 0); e.hp = num0(q[4], 0, 1, 1); e.mv = q[5] & 2 ? 1 : 0; e.vu = q[5] & 4 ? .3 : 0; e.stn = q[5] & 8 ? .3 : 0; e.face = q[5] & 16 ? 1 : -1; e.born += .1; nx.push(e); } W.en = nx;
     }
   },
   cast(k, d) { if (this.role === 'solo') return; const o = { a: d.a }; if (d.w) o.w = d.w; if (d.p) o.p = d.p; if (d.x !== undefined) { o.x = d.x; o.y = d.y; } if (d.id) o.id = d.id; this.acts.push([me.pid, k, o]); },
@@ -1145,8 +1283,8 @@ function resize() {
   const ae = document.activeElement; if (V.w && ae && /INPUT|TEXTAREA/.test(ae.tagName)) return; // 鍵盤彈出時不重排
   const iw = window.innerWidth, ih = window.innerHeight, app = $('#app'); V.rot = ih > iw; V.w = V.rot ? ih : iw; V.h = V.rot ? iw : ih;
   app.classList.toggle('rot', V.rot); app.style.width = V.w + 'px'; app.style.height = V.h + 'px'; app.style.transform = V.rot ? `translateX(${iw}px) rotate(90deg)` : ''; // 直拿手機時整個畫面轉 90 度，方向鎖定也能橫玩
-  document.documentElement.style.fontSize = clamp(Math.min(V.h / 375, V.w / 667), .8, 1.7) * 16 + 'px';
-  V.dpr = Math.min(window.devicePixelRatio || 1, V.q); cv.width = Math.round(V.w * V.dpr); cv.height = Math.round(V.h * V.dpr); V.z = V.h / 500;
+  document.documentElement.style.fontSize = clamp(Math.min(V.h / 375, V.w / 667), .8, 1.7) * 16 * ((S && S.set.ui || 90) / 100) + 'px';
+  V.dpr = Math.min(window.devicePixelRatio || 1, V.q); cv.width = Math.round(V.w * V.dpr); cv.height = Math.round(V.h * V.dpr); V.z = V.h / 500 * ((S && S.set.view || 90) / 100);
   vig = mk(256, 128, c => { c.scale(1, .5); const q = c.createRadialGradient(128, 128, 50, 128, 128, 178); q.addColorStop(0, 'rgba(3,8,12,0)'); q.addColorStop(.6, 'rgba(3,8,12,.32)'); q.addColorStop(1, 'rgba(2,5,9,.86)'); c.fillStyle = q; c.fillRect(0, 0, 256, 256); }, 1);
 }
 function local(cx, cy) { return V.rot ? [cy, window.innerWidth - cx] : [cx, cy]; }
@@ -1157,16 +1295,12 @@ function render(dt) {
   const Z = V.z * V.dpr, vw = V.w / V.z, vh = V.h / V.z, tx = me.x + (me.vx || 0) * 40, ty = me.y * YS - 26 + (me.vy || 0) * 18; cam.x = lerp(cam.x, tx, Math.min(1, dt * 6)); cam.y = lerp(cam.y, ty, Math.min(1, dt * 6));
   const sx = rnd(-1, 1) * W.shake * .7, sy = rnd(-1, 1) * W.shake * .7, L = cam.x - vw / 2, T = cam.y - vh / 2, ti = curCi(), th = THEMES[ti], vis = (x, y, m = 120) => x > L - m && x < L + vw + m && y > T - m && y < T + vh + m + 80;
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#04080c'; g.fillRect(0, 0, cv.width, cv.height); g.setTransform(Z, 0, 0, Z, (-L + sx) * Z, (-T + sy) * Z); g.globalAlpha = 1;
-  // 深淵星塵
+  // 遠景（隨鏡頭微微移動）與深淵星塵
+  const bg = im('bg/ch' + (ti + 1)); if (bg) { const s = Math.max(vw / bg.width, vh / bg.height) * 1.35, w = bg.width * s, h = bg.height * s, u = clamp(.5 + Math.sin(cam.x * .00035) * .5, 0, 1), v = clamp(.5 + cam.y * .0004, 0, 1); g.globalAlpha = .42; g.drawImage(bg, L - (w - vw) * u, T - (h - vh) * v, w, h); g.globalAlpha = 1; }
   g.fillStyle = th.g; for (let i = 0; i < 40; i++) { const x = L + ((i * 137.5 - L * .4 + W.t * 4) % vw + vw) % vw, y = T + ((i * 71.3 - T * .4 - W.t * 9) % vh + vh) % vh; g.globalAlpha = .15 + (i % 5) * .08; g.fillRect(x, y, 2, 2); } g.globalAlpha = 1;
-  const R = ROOM, H = ROOM * YS, dia = () => { g.beginPath(); g.moveTo(0, -H); g.lineTo(R, 0); g.lineTo(0, H); g.lineTo(-R, 0); g.closePath(); };
-  // 地台側面
-  g.fillStyle = th.w2; g.beginPath(); g.moveTo(-R, 0); g.lineTo(0, H); g.lineTo(R, 0); g.lineTo(R, 70); g.lineTo(0, H + 70); g.lineTo(-R, 70); g.fill();
-  g.save(); dia(); g.clip(); for (let x = Math.floor(L / 1024) * 1024; x < L + vw + 20; x += 1024) for (let y = Math.floor(T / 512) * 512; y < T + vh + 20; y += 512) g.drawImage(Art.floor[ti], x - .5, y - .5, 1025, 513); g.restore();
-  g.strokeStyle = th.g; g.globalAlpha = .5; g.lineWidth = 3; g.beginPath(); g.moveTo(-R, 0); g.lineTo(0, H); g.lineTo(R, 0); g.stroke(); g.globalAlpha = 1;
-  for (let i = 9; i >= 0; i--) { const x = -R + i * 128, y = -(i + 1) * 64; if (vis(x + 64, y - 40, 260)) g.drawImage(Art.wall[ti][i % 2], x, y - 172, 128.6, 240); if (vis(-x - 64, y - 40, 260)) { g.save(); g.translate(-x, y - 172); g.scale(-1, 1); g.drawImage(Art.wall[ti][i % 2], 0, 0, 128.6, 240); g.restore(); } }
+  if (!W.map) { W.map = genMap(['hunt'], 7, 0); W.walk = W.map.caps; } drawWorld(ti, th, L, T, vw, vh);
   // 傳送門
-  dGround(); if (W.ph === 'clear' && W.doors) for (const d of W.doors) { const k = Math.min(1, W.phT); g.save(); g.translate(d.x, d.y * YS); g.scale(1, YS); add(() => { g.drawImage(glow('#5cc8ff'), -130 * k, -130 * k, 260 * k, 260 * k); g.strokeStyle = '#bff0ff'; g.lineWidth = 4; for (let i = 0; i < 3; i++) { g.globalAlpha = .8 - i * .2; g.beginPath(); g.arc(0, 0, (38 + i * 17) * k, W.t * (i % 2 ? -2 : 2), W.t * (i % 2 ? -2 : 2) + 4.6); g.stroke(); } }); g.restore(); }
+  dGround(); if (W.ph === 'clear' && W.doors) for (const d of W.doors) if (d.pt) { const k = Math.min(1, W.phT); g.save(); g.translate(d.x, d.y * YS); g.scale(1, YS); add(() => { g.drawImage(glow('#5cc8ff'), -130 * k, -130 * k, 260 * k, 260 * k); g.strokeStyle = '#bff0ff'; g.lineWidth = 4; for (let i = 0; i < 3; i++) { g.globalAlpha = .8 - i * .2; g.beginPath(); g.arc(0, 0, (38 + i * 17) * k, W.t * (i % 2 ? -2 : 2), W.t * (i % 2 ? -2 : 2) + 4.6); g.stroke(); } }); g.restore(); }
   // 地面特效
   for (const f of W.fx) if (f.k === 'scor') { g.globalAlpha = .55 * (1 - f.t / f.d); g.drawImage(Art.shadow, f.x - f.r, f.y * YS - f.r * .5, f.r * 2, f.r); add(() => { g.globalAlpha = .3 * (1 - f.t / f.d); g.drawImage(glow('#ff6a1e'), f.x - f.r, f.y * YS - f.r * .5, f.r * 2, f.r); }); g.globalAlpha = 1; }
   for (const z of W.zones) { const u = z.t / z.d; g.save(); g.translate(z.x, z.y * YS); g.scale(1, YS); g.lineWidth = 3; g.strokeStyle = z.k === 2 ? '#7dff6a' : z.k === 3 ? '#8fe0ff' : '#ff5a4a'; if (z.line) { g.rotate(z.a); g.fillStyle = 'rgba(255,60,50,.16)'; g.fillRect(0, -z.w, z.len, z.w * 2); g.fillStyle = 'rgba(255,70,50,.3)'; g.fillRect(0, -z.w, z.len * u, z.w * 2); g.strokeRect(0, -z.w, z.len, z.w * 2); } else { g.fillStyle = 'rgba(255,60,50,.16)'; g.beginPath(); g.arc(0, 0, z.r, 0, TAU); g.fill(); g.stroke(); g.fillStyle = z.k === 2 ? 'rgba(110,230,90,.34)' : z.k === 3 ? 'rgba(120,210,255,.36)' : 'rgba(255,80,50,.32)'; g.beginPath(); g.arc(0, 0, z.r * u, 0, TAU); g.fill(); } g.restore(); }
@@ -1174,11 +1308,11 @@ function render(dt) {
   add(() => { g.globalAlpha = .4; g.drawImage(glow('#d98a2e'), me.x - 210, me.y * YS - 105, 420, 210); });
   for (const p of players()) { if (!vis(p.x, p.y * YS)) continue; shadow(p.x, p.y * YS, 26 - (p.z || 0) * .1); g.save(); g.translate(p.x, p.y * YS); g.scale(1, YS); g.strokeStyle = PCOL[p === me ? 0 : p.pid === 0 ? me.pid || 1 : p.pid]; g.globalAlpha = p === me ? .95 : .75; g.lineWidth = p === me ? 4.5 : 3.5; g.beginPath(); g.arc(0, 0, 28, 0, TAU); g.stroke(); if (p === me) { g.rotate(me.aim); g.fillStyle = PCOL[0]; g.beginPath(); g.moveTo(46, 0); g.lineTo(34, -8); g.lineTo(34, 8); g.fill(); } g.restore(); g.globalAlpha = 1; }
   // 依深度排序的物件
-  const Q = []; for (const e of W.en) if (vis(e.x, e.y * YS, 160)) Q.push([e.y, 0, e]); for (const p of players()) if (vis(p.x, p.y * YS)) Q.push([p.y, 1, p]); for (const o of W.obs) if (vis(o.x, o.y * YS, 180)) Q.push([o.y, 2, o]); for (const l of W.loot) if (vis(l.x, l.y * YS)) Q.push([l.y, 3, l]); if (S.pets.on) Q.push([pet.y, 4, pet]); Q.push(...misObjs());
-  Q.sort((a, b) => a[0] - b[0]); for (const [, t, o] of Q) [dEnemy, dHero, dPil, dLoot, dPet, dObj][t](o, ti);
+  const Q = []; for (const e of W.en) if (vis(e.x, e.y * YS, 160)) Q.push([e.y, 0, e]); for (const p of players()) if (vis(p.x, p.y * YS)) Q.push([p.y, 1, p]); for (const o of W.obs) if (vis(o.x, o.y * YS, 180)) Q.push([o.y, 2, o]); for (const l of W.loot) if (vis(l.x, l.y * YS)) Q.push([l.y, 3, l]); if (S.pets.on) Q.push([pet.y, 4, pet]); Q.push(...misObjs()); for (const d of W.map.deco) if (vis(d.x, d.y * YS, 150)) Q.push([d.y, 6, d]); for (const o of gates()) if (vis(o[0].x, o[0].y * YS, 180)) Q.push([o[0].y, 7, o]);
+  Q.sort((a, b) => a[0] - b[0]); for (const [, t, o] of Q) [dEnemy, dHero, dPil, dLoot, dPet, dObj, dDeco, dGate][t](o, ti);
   if (!me.dead && W.en.some(e => e.y > me.y && e.r > 30 && Math.abs(e.x - me.x) < e.r * 1.1 && (e.y - me.y) * YS < e.h)) { g.globalAlpha = .45; heroImg(me) || frame(Art.hero[me.cls], me.mv ? me.ph : 0, 0, me.x, me.y * YS - (me.z || 0), me.face, .92); g.globalAlpha = 1; }
   dBoons(); dGuide(); dShots(); add(() => { for (const f of W.fx) dFx(f); }); for (const f of W.fx) if (f.k === 'bit') { g.globalAlpha = 1 - f.t / f.d; g.fillStyle = f.c; g.fillRect(f.x - f.s / 2, f.y * YS - f.z - f.s / 2, f.s, f.s); } g.globalAlpha = 1;
-  if (W.sp && W.sp.mu === 'dark' && scene === 'play') { const px = me.x, py = me.y * YS - 30, r = 330, q = g.createRadialGradient(0, 0, 110, 0, 0, r); q.addColorStop(0, 'rgba(2,4,8,0)'); q.addColorStop(1, 'rgba(2,4,8,.93)'); g.save(); g.translate(px, py); g.scale(1, .72); g.fillStyle = q; g.fillRect(-1600, -1600, 3200, 3200); g.restore(); }
+  if (W.sp && W.sp.mu === 'dark' && scene === 'play') { const px = me.x, py = me.y * YS - 30, r = 330, q = g.createRadialGradient(0, 0, 110, 0, 0, r); q.addColorStop(0, 'rgba(2,4,8,0)'); q.addColorStop(1, 'rgba(2,4,8,.93)'); g.save(); g.translate(px, py); g.scale(1, .72); g.fillStyle = q; g.fillRect(-3000, -3000, 6000, 6000); g.restore(); }
   dNums(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(vig, 0, 0, cv.width, cv.height); if (me.hurtT > 0 || (me.st && me.hp < me.st.hp * .25)) { g.globalAlpha = me.hurtT > 0 ? me.hurtT * 1.2 : .12 + .08 * Math.sin(W.t * 6); g.fillStyle = '#c01818'; const b = 14 * V.dpr; g.fillRect(0, 0, cv.width, b); g.fillRect(0, cv.height - b, cv.width, b); g.fillRect(0, 0, b, cv.height); g.fillRect(cv.width - b, 0, b, cv.height); g.globalAlpha = 1; }
 }
 function frame(sh, ph, flash, x, y, face, s, sq = 1) { const n = sh.f.length, i = ((Math.floor(ph / TAU * n) % n) + n) % n, c = (flash ? sh.w : sh.f)[i]; g.save(); g.translate(x, y); g.scale(face * s / sq, s * sq); g.drawImage(c, -sh.ox, -sh.oy, c.w, c.h); g.restore(); }
@@ -1239,36 +1373,43 @@ function dFx(f) {
 function dNums() {
   g.textAlign = 'center'; g.lineJoin = 'round'; for (const n of W.nums) { const u = n.t / (n.crit ? .95 : .7), pop = n.crit && n.own ? 1 + Math.max(0, .5 - n.t * 4) : 1; g.globalAlpha = (n.own === false ? .5 : 1) * Math.min(1, (1 - u) * 2.5); const s = Math.round(n.s * pop); g.font = `900 ${s}px "Arial Black",system-ui,sans-serif`; const y = n.y * YS - n.z; g.lineWidth = s * .2; g.strokeStyle = n.crit && n.own ? '#5a1503' : 'rgba(4,10,14,.85)'; g.strokeText(n.v, n.x, y); g.fillStyle = n.c; g.fillText(n.v, n.x, y); } g.globalAlpha = 1;
 }
-function miniMap() {
-  const c = $('#mini'), x = c.getContext('2d'), w = c.width, h = c.height; x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(12,34,40,.85)'; x.strokeStyle = curTh().g; x.lineWidth = 2; x.beginPath(); x.moveTo(w / 2, 2); x.lineTo(w - 2, h / 2); x.lineTo(w / 2, h - 2); x.lineTo(2, h / 2); x.closePath(); x.fill(); x.stroke();
-  const p = (o, col, s) => { x.fillStyle = col; x.fillRect(w / 2 + o.x / ROOM * w / 2 - s / 2, h / 2 + o.y / ROOM * h / 2 - s / 2, s, s); }; for (const e of W.en) p(e, isB(e) ? '#ff4a55' : e.k === 'nest' ? '#d58bff' : e.el ? '#ff9a2e' : '#d8625c', isB(e) || e.k === 'nest' ? 12 : e.el ? 8 : 5); for (const l of W.loot) if (l.k === 'i') p(l, RAR[l.v.r].c, 5); if (W.ph === 'clear') for (const d of W.doors || []) p(d, '#5cc8ff', 12); else if (W.ms) for (const o of W.ms.o) if (W.ms.k !== 'collect' || o.v) p(o, '#8fe0ff', 10); for (const m of mates.values()) p(m, PCOL[m.pid === 0 ? me.pid || 1 : m.pid], 9); p(me, '#ffd27a', 10);
+function miniMap() { // 以自己為中心的路線圖
+  const c = $('#mini'), x = c.getContext('2d'), w = c.width, h = c.height, M = W.map, k = w / 3600; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); if (!M || !W.sp) return; const X = v => w / 2 + (v - me.x) * k, Y = v => h / 2 + (v - me.y) * k * .62; x.fillStyle = 'rgba(8,24,29,.72)'; x.fillRect(0, 0, w, h); x.lineCap = 'round';
+  const on = new Set(W.walk); for (const q of [0, 1]) for (const p of M.caps) { if (on.has(p) !== !!q) continue; x.strokeStyle = q ? '#4f8790' : '#24434a'; x.lineWidth = p.r * 2 * k * .8; x.beginPath(); x.moveTo(X(p.x), Y(p.y)); x.lineTo(X(p.x2) + .01, Y(p.y2)); x.stroke(); }
+  const p = (o, col, s) => { x.fillStyle = col; x.fillRect(X(o.x) - s / 2, Y(o.y) - s / 2, s, s); }; for (const o of W.poi || []) if (!o.on && o.t !== 'crate' && dist(o, me) < 1100) p(o, '#ffe27a', 7); for (const e of W.en) p(e, isB(e) ? '#ff4a55' : e.k === 'nest' ? '#d58bff' : e.k === 'thief' ? '#ffe27a' : e.el ? '#ff9a2e' : '#e0685f', isB(e) || e.k === 'nest' ? 11 : e.el || e.k === 'thief' ? 8 : 5); for (const l of W.loot) if (l.k === 'i') p(l, RAR[l.v.r].c, 5);
+  if (W.ph === 'clear') for (const d of W.doors || []) p(d, '#5cc8ff', 10); else if (W.ms) for (const o of W.ms.o) if (W.ms.k !== 'collect' || o.v) p(o, '#8fe0ff', 8); for (const m of mates.values()) p(m, PCOL[m.pid === 0 ? me.pid || 1 : m.pid], 9); p(me, '#ffd27a', 9);
 }
 
 // ===== 任務物件、門、寶箱的繪圖 =====
-const MOBFB = { mender: 'spore', shield: 'golem', sniper: 'bomber', wraith: 'hound', slime: 'spore', slimelet: 'spore', nest: 'golem', captain: 'colossus', aether: 'bishop' };
-const MOBH = { spider: 58, hound: 74, golem: 104, spore: 80, bomber: 66, mender: 84, shield: 96, sniper: 84, wraith: 92, slime: 72, slimelet: 42, nest: 104, colossus: 215, queen: 205, bishop: 225, captain: 225, aether: 235 };
+const MOBFB = { mender: 'spore', shield: 'golem', sniper: 'bomber', wraith: 'hound', slime: 'spore', slimelet: 'spore', nest: 'golem', captain: 'colossus', aether: 'bishop', thief: 'hound' };
+const MOBH = { spider: 58, hound: 74, golem: 104, spore: 80, bomber: 66, mender: 84, shield: 96, sniper: 84, wraith: 92, slime: 72, slimelet: 42, nest: 104, thief: 66, colossus: 215, queen: 205, bishop: 225, captain: 225, aether: 235 };
 const label = (t, x, y, c = '#ffe2a0', s = 14) => { g.font = `800 ${s}px system-ui,"PingFang TC",sans-serif`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = 'rgba(3,9,12,.9)'; g.strokeText(t, x, y); g.fillStyle = c; g.fillText(t, x, y); };
 const barAt = (x, y, w, u, c) => { g.fillStyle = 'rgba(0,0,0,.7)'; g.fillRect(x - w / 2 - 1, y - 1, w + 2, 8); g.fillStyle = c; g.fillRect(x - w / 2, y, w * clamp(u, 0, 1), 6); };
 function misObjs() {
   const Q = [], M = W.ms; if (scene !== 'play' || !M) return Q; if (W.ph !== 'over') for (const o of M.o) { if (M.k === 'collect' && !o.v) continue; Q.push([o.y, 5, { t: { collect: 'shard', seal: 'seal', escort: 'cart', defend: 'core' }[M.k], x: o.x, y: o.y, v: o.v }]); }
-  if (W.doors) W.doors.forEach((d, i) => Q.push([d.y, 5, { t: 'portal', x: d.x, y: d.y, d, i }])); if (W.chest) Q.push([W.chest.y, 5, { t: 'chest-open', ...W.chest }]); return Q;
+  if (W.doors) W.doors.forEach((d, i) => Q.push([d.y, 5, { t: d.pt ? 'portal' : 'way', x: d.x, y: d.y, d, i }])); if (W.ph !== 'over') for (const p of W.poi || []) { if (p.on && p.t === 'crate') continue; const t = { chest2: p.on ? 'chest-open' : 'chest', chest: p.on ? 'chest-open' : 'chest', shrine: p.on ? 'shrine-off' : 'shrine', bless: p.on ? 'shrine-off' : 'shrine', crate: p.x % 2 < 1 ? 'crate' : 'barrel' }[p.t] || p.t; Q.push([p.y, 5, { t, x: p.x, y: p.y, big: p.t === 'chest2' || p.t === 'bless', on: p.on, p }]); } return Q;
 }
 function dObj(o) {
-  const x = o.x, y = o.y * YS, M = W.ms, k = 'obj/' + o.t, H = { shard: 46, seal: 120, cart: 84, core: 128, portal: 150, 'chest-open': 66 }[o.t], b = o.t === 'shard' ? Math.sin(W.t * 3 + x) * 5 + 12 : 0; shadow(x, y, H * .42);
+  if (o.t === 'way') return dWay(o); const x = o.x, y = o.y * YS, M = W.ms, k = 'obj/' + (o.t === 'barrel' && !im('obj/barrel') ? 'crate' : o.t), H = (o.big ? 1.35 : 1) * { chest: 58, crate: 46, barrel: 48, shrine: 104, 'shrine-off': 104, tablet: 100, merchant: 118, altar: 104, fountain: 104, shard: 46, seal: 120, cart: 84, core: 128, portal: 150, 'chest-open': 60 }[o.t], b = o.t === 'shard' ? Math.sin(W.t * 3 + x) * 5 + 12 : 0; shadow(x, y, H * .42);
   if (o.t === 'shard' || o.t === 'core') add(() => { g.globalAlpha = .6 + .15 * Math.sin(W.t * 4); const q = o.t === 'core' ? 110 : 50; g.drawImage(glow(o.t === 'core' ? '#ff8a2e' : '#5cc8ff'), x - q, y - H / 2 - q * .7, q * 2, q * 1.4); });
   if (o.t === 'portal') add(() => { g.globalAlpha = .55; g.drawImage(glow('#5cc8ff'), x - 95, y - 140, 190, 170); });
-  if (im(k)) dimg(k, x, y - b, H); else { g.fillStyle = { shard: '#8fe0ff', seal: '#5c7a80', cart: '#a87432', core: '#ff8a2e', portal: '#2a6fa0', 'chest-open': '#c98a2e' }[o.t]; g.strokeStyle = '#081114'; g.lineWidth = 3; g.beginPath(); if (o.t === 'shard') { g.moveTo(x, y - 46); g.lineTo(x + 13, y - 24); g.lineTo(x, y); g.lineTo(x - 13, y - 24); } else if (o.t === 'portal') g.ellipse(x, y - 68, 40, 66, 0, 0, TAU); else if (o.t === 'core') g.arc(x, y - 60, 40, 0, TAU); else g.rect(x - H * .3, y - H * .9, H * .6, H * .9); g.closePath(); g.fill(); g.stroke(); }
+  if (o.p && !o.on && !/crate|barrel/.test(o.t)) add(() => { g.globalAlpha = .4 + .15 * Math.sin(W.t * 3); const c = { tablet: '#5cc8ff', fountain: '#5be0a0', altar: '#d58bff' }[o.t] || '#ffb52e'; g.drawImage(glow(o.p.t === 'shrine' ? BUFF[o.p.v][3] : c), x - 90, y - H * .5 - 75, 180, 150); });
+  if (im(k)) dimg(k, x, y - b, H); else { g.fillStyle = { shard: '#8fe0ff', seal: '#5c7a80', cart: '#a87432', core: '#ff8a2e', portal: '#2a6fa0', 'chest-open': '#7a5a2e', chest: '#c98a2e' }[o.t] || '#5c7a80'; g.strokeStyle = '#081114'; g.lineWidth = 3; g.beginPath(); if (o.t === 'shard') { g.moveTo(x, y - 46); g.lineTo(x + 13, y - 24); g.lineTo(x, y); g.lineTo(x - 13, y - 24); } else if (o.t === 'portal') g.ellipse(x, y - 68, 40, 66, 0, 0, TAU); else if (o.t === 'core') g.arc(x, y - 60, 40, 0, TAU); else g.rect(x - H * .3, y - H * .9, H * .6, H * .9); g.closePath(); g.fill(); g.stroke(); }
   if (o.t === 'seal') { if (o.v < 1) barAt(x, y - H - 14, 60, o.v, '#5cc8ff'); else add(() => { g.globalAlpha = .7; g.drawImage(Art.beam[1], x - 24, y - 240, 48, 240); }); }
   if (o.t === 'core') barAt(x, y - H - 16, 90, M.hp / M.mhp, '#ff9a2e'); if (o.t === 'cart') { barAt(x, y - H - 14, 80, M.p / 100, '#ffb52e'); if (!o.v) label('前方受阻', x, y - H - 22, '#ff8a80', 13); }
   if (o.t === 'portal') { const d = DOORS[o.d.k], q = im('mission/' + o.d.k); label(d[0], x, y - H - 14); }
 }
+function dWay(o) { // 岔路口：浮在路口的獎勵圖示
+  const d = o.d, x = o.x, y = o.y * YS - 118 + Math.sin(W.t * 3 + o.i) * 4, q = im(d.k === 'boon' ? 'obj/shrine' : 'mission/' + d.k), k = Math.min(1, W.phT); g.globalAlpha = k; add(() => g.drawImage(glow('#ffb52e'), x - 62, y - 62, 124, 124)); g.globalAlpha = k; g.fillStyle = 'rgba(8,24,29,.92)'; g.strokeStyle = '#ffd27a'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 31, 0, TAU); g.fill(); g.stroke(); if (q) g.drawImage(q, x - 25, y - 25, 50, 50); label(DOORS[d.k][0], x, y + 52, '#ffe2a0', 15); g.globalAlpha = 1;
+}
 function dGround() { // 地面標示：軌道、解封圈、守護圈
   const M = W.ms; if (scene !== 'play' || !M || W.ph === 'over') return; const circ = (o, r, c, u) => { g.save(); g.translate(o.x, o.y * YS); g.scale(1, YS); if (im('fx/rune')) { g.globalAlpha = .4; g.globalCompositeOperation = 'lighter'; g.rotate(W.t * .3); g.drawImage(im('fx/rune'), -r, -r, r * 2, r * 2); g.rotate(-W.t * .3); g.globalCompositeOperation = 'source-over'; } g.globalAlpha = .75; g.strokeStyle = c; g.lineWidth = 4; g.setLineDash([16, 12]); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); g.setLineDash([]); if (u > 0) { g.lineWidth = 9; g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + TAU * u); g.stroke(); } g.restore(); g.globalAlpha = 1; };
-  if (W.ph !== 'clear') { if (M.k === 'seal') for (const o of M.o) if (o.v < 1) circ(o, 125, '#5cc8ff', o.v); if (M.k === 'escort' && M.o[0]) circ(M.o[0], 230, M.o[0].v ? '#ffb52e' : '#ff6a62', 0); if (M.k === 'defend') circ({ x: 0, y: 0 }, 150, '#ffb52e', 0); }
+  if (W.ph === 'hunt') { if (M.k === 'seal') for (const o of M.o) if (o.v < 1) circ(o, 125, '#5cc8ff', o.v); if (M.k === 'escort' && M.o[0]) circ(M.o[0], 230, M.o[0].v ? '#ffb52e' : '#ff6a62', 0); if (M.k === 'defend') circ(M.o[0], 150, '#ffb52e', 0); }
+  for (const v of W.map.roads.flat().flatMap(r => r.vents)) { if (Math.abs(v.x - me.x) > 1300) continue; const y = v.y * YS; if (im('obj/vent')) g.drawImage(im('obj/vent'), v.x - 52, y - 27, 104, 54); else { g.fillStyle = '#1a0f0a'; g.strokeStyle = '#b9813f'; g.lineWidth = 4; g.beginPath(); g.ellipse(v.x, y, 48, 24, 0, 0, TAU); g.fill(); g.stroke(); } add(() => { g.globalAlpha = .35 + .2 * Math.sin(W.t * 4 + v.x); g.drawImage(glow('#ff6a1e'), v.x - 60, y - 34, 120, 68); }); }
   if (M.path) for (const [w, c, d] of [[26, 'rgba(30,20,12,.8)', [8, 14]], [5, '#b98a48', []]]) { g.lineWidth = w; g.strokeStyle = c; g.setLineDash(d); g.beginPath(); M.path.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](p.x, p.y * YS)); g.stroke(); g.setLineDash([]); }
 }
 function dGuide() { // 目標方向箭頭
-  const o = !me.dead && misGoal(); if (!o || dist(o, me) < 230) return; const a = Math.atan2((o.y - me.y) * YS, o.x - me.x), x = me.x + Math.cos(a) * 92, y = me.y * YS - 34 + Math.sin(a) * 74 + Math.sin(W.t * 6) * 2; g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#ffd27a'; g.strokeStyle = '#241200'; g.lineWidth = 3; g.beginPath(); g.moveTo(17, 0); g.lineTo(-9, -12); g.lineTo(-3, 0); g.lineTo(-9, 12); g.closePath(); g.stroke(); g.fill(); g.restore();
+  const go = !me.dead && misGoal(); if (!go || dist(go, me) < 230) return; if (W.t - (dGuide.t || 0) > .25 || W.t < dGuide.t) { dGuide.t = W.t; dGuide.o = nav(me, go); } const o = dGuide.o, a = Math.atan2((o.y - me.y) * YS, o.x - me.x), x = me.x + Math.cos(a) * 92, y = me.y * YS - 34 + Math.sin(a) * 74 + Math.sin(W.t * 6) * 2; g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#ffd27a'; g.strokeStyle = '#241200'; g.lineWidth = 3; g.beginPath(); g.moveTo(17, 0); g.lineTo(-9, -12); g.lineTo(-3, 0); g.lineTo(-9, 12); g.closePath(); g.stroke(); g.fill(); g.restore();
 }
 function dBoons() { // 自己身上的祝福外觀
   if (me.dead || scene !== 'play') return; const x = me.x, y = me.y * YS; if (PW.orbit) add(() => { for (let i = 0, n = 1 + PW.orbit; i < n; i++) { const a = W.t * 3.4 + i * TAU / n, px = x + Math.cos(a) * 95, py = y + Math.sin(a) * 95 * YS - 26; g.drawImage(glow('#5cc8ff'), px - 26, py - 26, 52, 52); if (im('fx/slash')) dfx('fx/slash', px, py, 54, 54, W.t * 9 + i); else { g.fillStyle = '#eafcff'; g.fillRect(px - 9, py - 3, 18, 6); } } });
@@ -1287,6 +1428,7 @@ const UI = {
   tick(h) { const d = document.createElement('div'); d.innerHTML = h; const b = $('#ticks'); b.append(d); while (b.children.length > 4) b.firstChild.remove(); setTimeout(() => d.remove(), 3200); },
   banner(a, b) { const e = $('#banner'); e.className = ''; e.innerHTML = `<b>${a}</b><span>${b}</span>`; void e.offsetWidth; e.className = 'go'; },
   warn(n) { const e = $('#banner'); e.className = ''; e.innerHTML = `<b>首領現身</b><span>${n}</span>`; void e.offsetWidth; e.className = 'go warn'; },
+  lore(t, s) { const e = $('#lore'); e.className = ''; e.innerHTML = `<p>${t}</p><small>${s}</small>`; void e.offsetWidth; e.className = 'go'; },
   skill(n) { const e = $('#cast'); e.className = ''; e.textContent = n; void e.offsetWidth; e.className = 'go'; },
   gotItem(it) {
     const d = powDiff(it), n = `<b style="color:${RAR[it.r].c}">${itName(it)}</b>`; if (d <= 0 && it.r < 2) return this.tick('獲得 ' + n);
@@ -1299,7 +1441,7 @@ const UI = {
     this.tT += dt; if (this.tT < .1 && !this.dirty) return; this.tT = 0; const s = me.st, h = hero();
     $('#hpf').style.transform = `scaleX(${clamp(me.hp / s.hp, 0, 1)})`; $('#hpt').textContent = fmt(me.hp) + ' / ' + fmt(s.hp); $('#enf').style.transform = `scaleX(${me.en / 100})`; $('#xpf').style.transform = `scaleX(${clamp(h.xp / xpNeed(h.lv), 0, 1)})`;
     $('#cg').textContent = fmt(S.gold); $('#cd').textContent = fmt(S.dust); $('#cc').textContent = fmt(S.core);
-    if (scene === 'play' && W.sp && W.ms) { const M = W.ms, sp = W.sp, bs = W.ph === 'boss' ? W.en.filter(isB) : [], boss = bs[0], q = STG[sp.s], P = doneP(), u = M.k === 'defend' ? M.hp / M.mhp : P / M.g; $('#prog').className = boss ? 'boss' : ''; $('#pt').textContent = boss ? bossName() : `${sp.m === 'end' ? `第 ${sp.f} 層` : sp.m === 'day' ? '每日裂隙' : sp.m === 'tut' ? '教學' : (sp.h ? '惡夢 ' : '') + q.id}　${MIS[sp.k][0]}${sp.n > 1 ? `（${sp.i + 1}/${sp.n}）` : ''}`; const hp = boss ? bs.reduce((a, e) => a + e.hp / e.mhp, 0) / bossOf().n : 0; $('#pf').style.transform = `scaleX(${W.ph === 'clear' ? 1 : boss ? clamp(hp, 0, 1) : clamp(u, 0, 1)})`; $('#pn').textContent = W.ph === 'clear' ? '已完成' : boss ? Math.ceil(hp * 100) + '%' : ({ survive: () => Math.max(0, Math.ceil(M.g - P)) + ' 秒', defend: () => `剩 ${Math.max(0, Math.ceil(M.g - P))} 秒`, escort: () => Math.floor(P) + '%' }[M.k] || (() => `${Math.min(Math.floor(P), M.g)} / ${M.g}`))(); }
+    if (scene === 'play' && W.sp && W.ms) { const M = W.ms, sp = W.sp, bs = W.ph === 'boss' ? W.en.filter(isB) : [], boss = bs[0], q = STG[sp.s], P = doneP(), u = M.k === 'defend' ? M.hp / M.mhp : P / M.g; $('#prog').className = boss ? 'boss' : ''; $('#pt').textContent = boss ? bossName() : `${sp.m === 'end' ? `第 ${sp.f} 層` : sp.m === 'day' ? '每日裂隙' : sp.m === 'tut' ? '教學' : (sp.h ? '惡夢 ' : '') + q.id}　${MIS[sp.k][0]}`; const rt = sp.ks.map((k, i) => `<i class="${i < sp.mi || i === sp.mi && W.ph === 'clear' ? 'ok' : i === sp.mi ? 'on' : ''}"></i>`).join('<u></u>'); if (this._rt !== rt) { this._rt = rt; $('#rt').innerHTML = rt; } const road = W.ph === 'road', rq = road && curR(), rx = road ? clamp((me.x - rq.p0.x) / (rq.p2.x - rq.p0.x), 0, 1) : 0; if (road) $('#pt').textContent = '前往　' + MIS[sp.k][0]; const hp = boss ? bs.reduce((a, e) => a + e.hp / e.mhp, 0) / bossOf().n : 0; $('#pf').style.transform = `scaleX(${W.ph === 'clear' ? 1 : road ? rx : boss ? clamp(hp, 0, 1) : clamp(u, 0, 1)})`; $('#pn').textContent = W.ph === 'clear' ? '已完成' : road ? (W.exp[1] ? `秘密 ${W.exp[0]} / ${W.exp[1]}` : '') : boss ? Math.ceil(hp * 100) + '%' : ({ survive: () => Math.max(0, Math.ceil(M.g - P)) + ' 秒', defend: () => `剩 ${Math.max(0, Math.ceil(M.g - P))} 秒`, escort: () => Math.floor(P) + '%' }[M.k] || (() => `${Math.min(Math.floor(P), M.g)} / ${M.g}`))(); }
     CLS[S.cls].sk.forEach((k, i) => this.cdv(i, me.cd[i], k.cd * (1 - s.cdr / 100), me.en < k.en)); this.cdv(2, me.cd[2], 3, false);
     if (scene === 'play') miniMap(); for (const m of mates.values()) { const r = $('#mt' + m.pid); if (r) { r.querySelector('i').style.transform = `scaleX(${m.hp})`; r.classList.toggle('dead', !!m.dead); r.querySelector('small').textContent = 'Lv.' + m.lv; } }
     if (this.dirty) { this.dirty = 0; this.hud(); }
@@ -1358,7 +1500,7 @@ const UI = {
     else b = `<div class="two"><div class="card v"><small>房間代碼</small><b class="code">${Net.code}</b><div class="row"><button class="btn sm" data-a="copy" data-v="${Net.code}">複製代碼</button><button class="btn sm ghost" data-a="copy" data-v="${esc(link)}">複製連結</button></div></div><div class="card v"><small>隊伍 ${nP()} / 4　加成 +${mates.size * 20}%</small><div>${[['你', PCOL[0]], ...[...mates.values()].map(m => [m.nm, PCOL[m.pid === 0 ? me.pid || 1 : m.pid]])].map(([n, c]) => `<div class="mem"><i style="background:${c}"></i>${esc(n)}</div>`).join('')}</div></div></div><p class="mut">${Net.role === 'host' ? '你是房主：請保持遊戲在前景，切到其他 App 會讓隊友暫停。' : '跟著房主前進，由房主選關與走進門，祝福各自挑選。'}</p><div class="row end"><button class="btn ghost" data-a="leave">離開房間</button></div>`;
     this.modal(`<div class="row sb"><h3>組隊連線</h3><button class="cx" data-a="x" aria-label="關閉">${ic('x')}</button></div>${b}`);
   },
-  settings() { const t = (k, n) => `<button class="tog ${S.set[k] ? 'on' : ''}" data-a="set" data-v="${k}">${n}</button>`; this.modal(`<div class="row sb"><h3>設定</h3><button class="cx" data-a="x" aria-label="關閉">${ic('x')}</button></div><div class="row wrap">${t('snd', '音效')}${t('shake', '畫面震動')}${t('num', '一般傷害數字')}<button class="btn sm ghost" data-a="full">全螢幕</button></div><p class="mut">iPhone 要全螢幕：用 Safari 的分享鈕選「加入主畫面」，再從桌面圖示開啟。</p><label class="fld">存檔碼（換手機時使用）<textarea id="sv" rows="2" spellcheck="false"></textarea></label><div class="row end"><button class="btn sm ghost" data-a="exp">產生並複製</button><button class="btn sm" data-a="imp">匯入存檔碼</button></div>`); },
+  settings() { const t = (k, n) => `<button class="tog ${S.set[k] ? 'on' : ''}" data-a="set" data-v="${k}">${n}</button>`; this.modal(`<div class="row sb"><h3>設定</h3><button class="cx" data-a="x" aria-label="關閉">${ic('x')}</button></div><div class="row wrap">${t('snd', '音效')}${t('shake', '畫面震動')}${t('num', '一般傷害數字')}<button class="btn sm ghost" data-a="full">全螢幕</button></div>${[['view', '視野', '數字越小，看得越廣', 60, 120], ['ui', '介面大小', '按鈕與文字', 75, 115]].map(([k, n, d, a, b]) => `<div class="row stp">${gi(k === 'view' ? 'ui/view' : 'ui/gearset')}<b>${n}</b><small class="mut">${d}</small><button class="btn sq ghost" data-a="zoom" data-v="${k}:-5" ${S.set[k] <= a ? 'disabled' : ''} aria-label="${n}縮小">−</button><em>${S.set[k]}%</em><button class="btn sq ghost" data-a="zoom" data-v="${k}:5" ${S.set[k] >= b ? 'disabled' : ''} aria-label="${n}放大">＋</button></div>`).join('')}<p class="mut">iPhone 要全螢幕：用 Safari 的分享鈕選「加入主畫面」，再從桌面圖示開啟。</p><label class="fld">存檔碼（換手機時使用）<textarea id="sv" rows="2" spellcheck="false"></textarea></label><div class="row end"><button class="btn sm ghost" data-a="exp">產生並複製</button><button class="btn sm" data-a="imp">匯入存檔碼</button></div>`); },
   floors() { if (Net.role === 'client') return this.toast('由房主決定前往哪一層');  const m = S.maxF + 1, a = []; for (let i = m; i > Math.max(0, m - 30); i--) a.push(i); this.modal(`<div class="row sb"><h3>無盡裂隙 <small>每 3 層一位首領，祝福會一路累積</small></h3><button class="cx" data-a="x" aria-label="關閉">${ic('x')}</button></div><div class="scroll fl">${a.map(i => `<button class="btn ${i === m ? '' : 'ghost'}" data-a="go" data-v="${i}">${i}<small>${themeOf(i).n}</small></button>`).join('')}</div>`); },
   classes(first) { this.modal(`<div class="row sb"><h3>${first ? '選擇你的職業' : '切換職業'}</h3>${first ? '<span class="mut">之後隨時可以切換，各職業等級分開保存</span>' : `<button class="cx" data-a="x" aria-label="關閉">${ic('x')}</button>`}</div><div class="cls">${CK.map(k => { const C = CLS[k]; return `<button data-a="cls" data-v="${k}" class="${S.cls === k ? 'on' : ''}" style="--k:${C.c}"><canvas width="300" height="300" data-c="${k}"></canvas><div><b>${C.n}</b><small>${C.role}</small><p>${C.desc}</p><p class="mut">${C.sk[0].n}／${C.sk[1].n}</p><div class="bars">${['攻擊', '生存', '範圍'].map((n, i) => `<span>${n}<i><b style="width:${C.bars[i] * 20}%"></b></i></span>`).join('')}</div><em>${first ? '選擇' : `Lv.${S.heroes[k].lv}`}</em></div></button>`; }).join('')}</div>`, 'wide' + (first ? ' first' : '')); $('#modal').querySelectorAll('canvas').forEach(c => figure(c, c.dataset.c)); }
 };
@@ -1382,7 +1524,7 @@ const ACT = {
   star(v) { UI.star = v; UI.panel(); }, light() { const s = STARMAP[UI.star]; if (starPts() > 0 && (S.stars[s.id] || 0) < (s.max || 1) && (!s.p || S.stars[s.p])) { S.stars[s.id] = (S.stars[s.id] || 0) + 1; restat(); Snd.play('loot'); } UI.panel(); }, starreset() { S.stars = {}; restat(); UI.panel(); },
   class() { UI.classes(); }, cls(v) { const first = !S.cls; S.cls = v; UI._cls = 0; UI.raf = null; me.cls = v; me.whirl = 0; me.leap = null; me.z = 0; restat(); UI.unmodal(); UI.pc = null; UI.panel(); save(); if (first) begin(); else UI.toast('已切換為 ' + CLS[v].n); },
   team() { UI.team(1); }, host() { nameIn(); Net.host(); }, join() { nameIn(); const c = $('#tcode').value; UI.pre = c; Net.join(c); }, leave() { Net.stop(); UI.toast('已離開房間'); UI.team(); }, copy(v) { copy(v); },
-  gear() { UI.settings(); }, set(v) { S.set[v] = !S.set[v]; Snd.vol(); UI.settings(); save(); }, full() { goFull(true); }, exp() { save(); const t = 'EMBER1.' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); $('#sv').value = t; copy(t); },
+  gear() { UI.settings(); }, set(v) { S.set[v] = !S.set[v]; Snd.vol(); UI.settings(); save(); }, full() { goFull(true); }, zoom(v) { const [k, d] = v.split(':'), [a, b] = { view: [60, 120], ui: [75, 115] }[k] || [90, 90]; if (!own(S.set, k)) return; S.set[k] = clamp(S.set[k] + +d, a, b); resize(); UI.settings(); save(); }, exp() { save(); const t = 'EMBER1.' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); $('#sv').value = t; copy(t); },
   imp() { const t = $('#sv').value.trim(); let d; try { if (!t.startsWith('EMBER1.')) throw 0; d = JSON.parse(decodeURIComponent(escape(atob(t.slice(7))))); if (d.v !== 1 || !own(CLS, d.cls)) throw 0; } catch (e) { return UI.toast('存檔碼不正確'); } UI.confirm('匯入存檔？', '目前這台裝置的進度會被覆蓋，無法復原。', () => { Net.stop(true); S = sanSave(d); UI.pc = null; restat(); goHub(); UI.toast('匯入完成'); }); },
   floors() { UI.floors(); }, go(v) { UI.unmodal(); if (isAuth()) { v = clamp(+v, 1, S.maxF + 1); W.sp = null; startSpec(endRoom(v, '')); } }, auto() { S.set.auto = !S.set.auto; UI.dirty = 1; UI.toast(S.set.auto ? '自動戰鬥：開' : '自動戰鬥：關（左側拖曳移動）'); }, start() { startGame(); }
 };
@@ -1407,7 +1549,7 @@ Object.assign(UI, {
   talkEnd() { const t = this._tk; this._tk = null; this.unover(); t && t.cb && t.cb(); },
   // ----- 祝福 -----
   boon() { const p = boonPool().slice(0, 3); this.pool = p; if (!p.length) { S.gold += shopCost(2); UI.tick('祝福已滿，獲得金幣'); return this.pickDoor(); } this.pend = 1; this.over('boon', `<h2>選擇星紋祝福</h2><p class="mut">離開裂隙後消失，同一種可疊到 3 層${W.nb > 1 ? '。<b class="hl">這次一次獲得 2 層</b>' : ''}</p><div class="bns">${p.map((k, i) => { const n = W.boons[k] || 0; return `<button data-a="boon" data-v="${i}">${gi('boon/' + k, 'big')}<b>${BOON[k][0]}</b><p>${BOON[k][1]}</p><small>${n ? `目前 ${n} 層 → ${Math.min(3, n + W.nb)} 層` : '新的祝福'}</small></button>`; }).join('')}</div><small id="cdn"></small>`, 1); this.cdT = autoT(); this._cd = () => ACT.boon(0); },
-  pickDoor() { const d = W.doors || [], low = me.hp < me.st.hp * .5; W.doorI = Math.max(0, d.findIndex(x => low ? x.k === 'heal' : x.k !== 'elite' && x.k !== 'shop')); if (d.length && Net.role !== 'client') this.tick('走進一扇門，前往下一區'); this.dirty = 1; },
+  pickDoor() { const d = W.doors || [], low = me.hp < me.st.hp * .5; W.doorI = Math.max(0, d.findIndex(x => low ? x.k === 'heal' : x.k !== 'elite' && x.k !== 'shop')); if (d.length && Net.role !== 'client') this.tick('柵門開了，選一條路往前走'); this.dirty = 1; },
   shop() { const c = [shopCost(1), shopCost(2.2), shopCost(2.6)]; this._sh = this._sh && this._shs === W.sp.sd ? this._sh : [0, 0, 0]; this._shs = W.sp.sd; const r = (i, icn, n, d) => `<button data-a="buy" data-v="${i}" ${this._sh[i] || S.gold < c[i] ? 'disabled' : ''}>${gi(icn, 'big')}<b>${n}</b><p>${d}</p><small>${this._sh[i] ? '已售出' : cost1('gold', c[i])}</small></button>`; const keep = this.ok === 'shop' ? this.cdT : autoT() * 1.5; this.over('shop', `<h2>旅行商人</h2><p class="mut">持有 ${cost1('gold', S.gold)}</p>${hasArt('obj/merchant') ? `<img class="npc" src="${artUrl('obj/merchant')}" alt="">` : ''}<div class="bns">${r(0, 'mission/heal', '蒸氣藥劑', '回復 60% 生命')}${r(1, 'ui/star', '星紋拓本', '隨機一種祝福 1 層')}${r(2, 'mission/chest', '神祕箱子', '史詩以上裝備一件')}</div><button class="btn" data-a="oclose">離開商店</button><small id="cdn"></small>`, 1); this.cdT = keep; this._cd = () => ACT.oclose(); },
   event(i) { const E = EVENTS[i]; cnt('event'); this._ev = E; this.over('event', `<div class="evb">${gi('mission/event', 'big')}<p>${E[0]}</p></div><div class="evo">${E.slice(1).map((o, j) => `<button class="btn ghost" data-a="event" data-v="${j + 1}"><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div><small id="cdn"></small>`, 1); this.cdT = autoT(); this._cd = () => ACT.event(['blood', 'cat', 'mirror'].includes(E[1][2]) ? 2 : 1); },
   // ----- 結算 -----
@@ -1415,7 +1557,7 @@ Object.assign(UI, {
     const p = W.sp || {}, q = STG[p.s], host = Net.role !== 'client', id = p.s; this._after = win && d.first && !p.h && TALK[id + 'e'] ? id + 'e' : null; let nx = null; if (win && q) { const n = STAGES[q.no]; if (n && stageOpen(n, p.h)) nx = n.id; }
     const nw = win && nx && !d.un ? '' : ''; const kills = (S.stat.kill || 0) - ((W.got && W.got.kill) || 0);
     this.over('res ' + (win ? 'win' : 'lose'), win ? `<h2>${q ? `${p.h ? '惡夢 ' : ''}${q.id}　${q.n}` : '每日裂隙'}　通關</h2><div class="rs">${stars3(d.st[0] + d.st[1] + d.st[2])}</div><div class="rc"><span class="${d.st[0] ? 'ok' : ''}">完成所有目標</span><span class="${d.st[1] ? 'ok' : ''}">沒有倒下（${W.myD} 次）</span><span class="${d.st[2] ? 'ok' : ''}">${Math.floor(PAR * p.n / 60)}:${String(PAR * p.n % 60).padStart(2, '0')} 內完成（${Math.floor(d.sec / 60)}:${String(d.sec % 60).padStart(2, '0')}）</span></div>
-      <div class="rw">${['gold', 'dust', 'core'].filter(k => d.rw[k]).map(k => `<span>${gi('ui/' + k)}${fmt(d.rw[k])}</span>`).join('')}${d.rw.it ? tile(d.rw.it, { a: 'item' }) : ''}<span class="mut">擊敗 ${kills}　撿到裝備 ${W.got ? W.got.it : 0}</span></div>
+      <div class="rw">${['gold', 'dust', 'core'].filter(k => d.rw[k]).map(k => `<span>${gi('ui/' + k)}${fmt(d.rw[k])}</span>`).join('')}${d.rw.it ? tile(d.rw.it, { a: 'item' }) : ''}<span class="mut">擊敗 ${kills}　裝備 ${W.got ? W.got.it : 0}${W.exp && W.exp[1] ? `　<b class="${W.exp[0] >= W.exp[1] ? 'hl' : ''}">秘密 ${W.exp[0]} / ${W.exp[1]}${W.exp[0] >= W.exp[1] ? '，星塵 +50%' : ''}</b>` : ''}</span></div>
       ${q && q.i === 7 && d.first && !p.h ? `<p class="big hl">帶回${CHAP[q.ci].heart}！全隊攻擊與生命永久 +5%</p>` : ''}${d.un && d.un.length ? `<p class="big up">解鎖：${d.un.map(k => UN_N[k]).join('、')}</p>` : ''}<div class="row cen">${host ? `<button class="btn ghost" data-a="rhub">回工坊</button><button class="btn ghost" data-a="ragain">再打一次</button>${nx ? `<button class="btn" data-a="rnext" data-v="${nx}">下一關 ${nx}</button>` : ''}` : `<p class="mut">等待房主選擇下一步…</p>`}</div>`
       : `<h2>爐火熄滅</h2><p>${p.m === 'end' ? `停在無盡裂隙第 ${p.f} 層` : `${q ? q.id + ' ' + q.n : '每日裂隙'}　第 ${p.i + 1} 區`}。撿到的裝備與材料都會保留。</p><div class="hints">${[skPts() > 0 && ['skill', '有技藝點還沒用'], S.bag.some(b => powDiff(b) > 0) && ['bag', '行囊裡有更好的裝備'], open('forge') && S.gold >= forgeCost('weapon').gold && ['forge', '熔爐可以強化'], open('star') && starPts() > 0 && ['star', '星圖有未用點數']].filter(Boolean).slice(0, 3).map(([k, t]) => `<button class="btn sm ghost" data-a="nav" data-v="${k}">${gi('ui/' + k)}${t}</button>`).join('') || '<span class="mut">回頭刷三星或打每日裂隙，可以拿到更多材料</span>'}</div><div class="row cen">${host ? '<button class="btn ghost" data-a="rhub">回工坊</button><button class="btn" data-a="ragain">重新挑戰</button>' : '<p class="mut">等待房主選擇下一步…</p>'}</div>`, 0);
   },
@@ -1443,9 +1585,10 @@ Object.assign(UI, {
     if (T === 2) b = ACH.map((a, i) => { const t = achNext(i), l = S.ach[i] || 0; return row(a[0] + ' ' + ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ'][Math.min(l, a[2].length - 1)] + `<small class="mut">　${ACHD[a[1]]}</small>`, S.stat[a[1]] || 0, t || a[2][a[2].length - 1], { core: 2 + l * 3 }, 'a' + i, !t); }).join('');
     this.modal(`<div class="row sb"><div class="row">${['冒險手冊', '每日委託', '成就'].map((n, i) => `<button class="tog ${i === T ? 'on' : ''}" data-a="qtab" data-v="${i}">${n}</button>`).join('')}</div><button class="cx" data-a="x" aria-label="關閉">${ic('x')}</button></div><div class="scroll ql">${b}</div>`, 'wide');
   },
-  codex() { const ks = Object.keys(LORE), c = this.cx || 'spider', M = MON[c], n = S.cod[c] || 0, t = codTiers(c), bs = M.boss ? 20 : 1; this.modal(`<div class="row sb"><h3>怪物圖鑑 <small>里程碑 ${codAll()} / ${ks.length * 4}　攻擊與生命 +${(codAll() * .4).toFixed(1)}%</small></h3><button class="cx" data-a="x" aria-label="關閉">${ic('x')}</button></div><div class="cdx"><div class="scroll cg">${ks.map(k => `<button data-a="cx" data-v="${k}" class="${k === c ? 'sel' : ''} ${S.cod[k] ? '' : 'un'}">${mobPic(k)}<i class="rk">${[0, 1, 2, 3].map(i => `<b class="${i < codTiers(k) ? 'on' : ''}"></b>`).join('')}</i></button>`).join('')}</div><div class="ci">${n ? `${mobPic(c)}<b>${M.n}</b><p>${LORE[c]}</p><p class="mut">擊敗 ${fmt(n)}　${t < 4 ? `下一階段 ${Math.ceil(CODT[t] / bs)}` : '已完成'}</p>` : '<p class="mut">還沒遇過這種怪物。</p>'}</div></div>`, 'wide'); $('#modal').querySelectorAll('canvas[data-m]').forEach(mobFig); }
+  tablets() { this.modal(`<div class="row sb"><h3>星語石碑 <button class="tog" data-a="codex">怪物圖鑑</button> <small>${tabN()} / ${TBN}　長路上的死路盡頭，有時立著石碑</small></h3><button class="cx" data-a="x" aria-label="關閉">${ic('x')}</button></div><div class="scroll tbs">${TABLET.map((l, c) => `<div><b>${CHAP[c].n}</b>${l.map((t, i) => S.lore[`${c}-${i}`] ? `<p>${t}</p>` : '<p class="mut">尚未找到</p>').join('')}</div>`).join('')}</div>`, 'wide'); },
+  codex() { const ks = Object.keys(LORE), c = this.cx || 'spider', M = MON[c], n = S.cod[c] || 0, t = codTiers(c), bs = M.boss ? 20 : 1; this.modal(`<div class="row sb"><h3>怪物圖鑑 <button class="tog" data-a="tabs2">石碑 ${tabN()} / ${TBN}</button> <small>里程碑 ${codAll()} / ${ks.length * 4}　攻擊與生命 +${(codAll() * .4).toFixed(1)}%</small></h3><button class="cx" data-a="x" aria-label="關閉">${ic('x')}</button></div><div class="cdx"><div class="scroll cg">${ks.map(k => `<button data-a="cx" data-v="${k}" class="${k === c ? 'sel' : ''} ${S.cod[k] ? '' : 'un'}">${mobPic(k)}<i class="rk">${[0, 1, 2, 3].map(i => `<b class="${i < codTiers(k) ? 'on' : ''}"></b>`).join('')}</i></button>`).join('')}</div><div class="ci">${n ? `${mobPic(c)}<b>${M.n}</b><p>${LORE[c]}</p><p class="mut">擊敗 ${fmt(n)}　${t < 4 ? `下一階段 ${Math.ceil(CODT[t] / bs)}` : '已完成'}</p>` : '<p class="mut">還沒遇過這種怪物。</p>'}</div></div>`, 'wide'); $('#modal').querySelectorAll('canvas[data-m]').forEach(mobFig); }
 });
-const ACHD = { kill: '擊敗怪物', elite: '擊敗菁英', boss: '擊敗首領', stage: '通過關卡', flawless: '沒有倒下通關', boon: '吸收祝福', chest: '打開寶箱', forge: '強化槽位', leg: '獲得傳說以上裝備', event: '遇見奇遇', coop: '組隊完成區域', defend: '完成守護目標', nest: '摧毀巢穴', reroll: '重鑄詞條' };
+const ACHD = { kill: '擊敗怪物', elite: '擊敗菁英', boss: '擊敗首領', stage: '通過關卡', flawless: '沒有倒下通關', boon: '吸收祝福', chest: '打開寶箱', forge: '強化槽位', leg: '獲得傳說以上裝備', event: '遇見奇遇', coop: '組隊完成區域', defend: '完成守護目標', nest: '摧毀巢穴', reroll: '重鑄詞條', poi: '找到寶箱、神龕、石碑', tablet: '收錄星語石碑' };
 const MPOS = [[9, 74], [20, 46], [31, 70], [43, 36], [56, 66], [67, 34], [79, 62], [91, 32]];
 const mobPic = k => { const a = (MON[k].boss ? 'boss/' : 'mob/') + k; return hasArt(a) ? `<img src="${artUrl(a)}" alt="" draggable="false">` : `<canvas data-m="${k}" width="120" height="120"></canvas>`; };
 function mobFig(c) { const x = c.getContext('2d'), s = Art.mob[c.dataset.m] || Art.mob[MOBFB[c.dataset.m]], f = s.f[0], q = 110 / Math.max(f.w, f.h); x.drawImage(f, 60 - f.w * q / 2, 116 - f.h * q, f.w * q, f.h * q); }
@@ -1463,7 +1606,7 @@ Object.assign(ACT, {
   mgo() { if (Net.role === 'client') return UI.toast('由房主選擇關卡'); const q = UI.mst, h = UI.mh && campN() >= 40 ? 1 : 0; UI.unover(); W.sp = null; startStage(q, h); },
   dayui() { if (!open('daily')) return UI.toast('通過 1-5 後開啟每日裂隙'); if (!isAuth()) return UI.toast('由房主選擇關卡'); const s = dailyRoom(0, ''); UI.confirm('每日裂隙', `今天的裂隙：${CHAP[s.ci].n}，四個區域，環境「${MUT[s.mu][0]}」：${MUT[s.mu][1]}。<br>每天第一次通關獲得 ${4 + hearts() * 2} 星核與星塵。`, () => { W.sp = null; startSpec(s); }); },
   endui() { if (!open('endless')) return UI.toast('通過 1-8 後開啟無盡裂隙'); UI.floors(); },
-  quest() { UI.quest(); }, qtab(v) { UI.qt = +v; UI.quest(); }, codex() { UI.codex(); }, cx(v) { UI.cx = v; UI.codex(); }, tip(v) { const t = pick(TIPS.filter(q => q[0] === v)); UI.toast(t[1]); }, mis() { if (W.sp) UI.toast(MIS[W.sp.k][0] + '：' + MIS[W.sp.k][1]); },
+  quest() { UI.quest(); }, qtab(v) { UI.qt = +v; UI.quest(); }, codex() { UI.codex(); }, tabs2() { UI.tablets(); }, cx(v) { UI.cx = v; UI.codex(); }, tip(v) { const t = pick(TIPS.filter(q => q[0] === v)); UI.toast(t[1]); }, mis() { if (W.sp) UI.toast(MIS[W.sp.k][0] + '：' + MIS[W.sp.k][1]); },
   claim(v) {
     const i = +v.slice(1); if (v[0] === 'g') { if (S.guide[i] || GUIDE[i][1](S) < GUIDE[i][2]) return; S.guide[i] = 1; grant(GUIDE[i][3]); } else if (v[0] === 'a') { const t = achNext(i); if (!t || (S.stat[ACH[i][1]] || 0) < t) return; const l = S.ach[i] || 0; S.ach[i] = l + 1; grant({ core: 2 + l * 3 }); } else if (v[0] === 'd') { const q = daily().q[i]; if (!q || q[2] || dProg(q) < DAILY[q[0]][2]) return; q[2] = 1; grant({ dust: 25 + maxLv() * 3, core: 1 }); } else if (v === 'b') { const d = daily(); if (d.box || d.q.some(q => !q[2])) return; d.box = 1; grant({ core: 5 }); }
     Snd.play('loot'); save(); UI.dirty = 1; if (UI.mod) UI.quest();
@@ -1488,7 +1631,7 @@ function loop(t) {
   try { tick(dt); if (scene === 'play') render(dt); UI.frame(dt); } catch (e) { console.error(e); if (!loop.er) { loop.er = 1; UI.toast('畫面發生錯誤，已嘗試繼續'); } }
   if (raw < .2) { slow = lerp(slow, raw, .03); if (slow > .026 && V.q > 1 && W.t > 6) { V.q = V.q > 1.5 ? 1.5 : 1; slow = .016; resize(); } } // 掉幀時自動降解析度
 }
-function titleDraw(dt) { me.x = Math.cos(W.t * .12) * 420; me.y = Math.sin(W.t * .12) * 420 - 380; me.vx = me.vy = 0; const pl = S.pets.on; S.pets.on = false; const h = Art.hero[me.cls]; me.dead = 0; me.inv = 0; W.hide = 1; render(dt); W.hide = 0; S.pets.on = pl; }
+function titleDraw(dt) { if (W.map) return; me.x = Math.cos(W.t * .12) * 420; me.y = Math.sin(W.t * .12) * 420 - 380; me.vx = me.vy = 0; const pl = S.pets.on; S.pets.on = false; const h = Art.hero[me.cls]; me.dead = 0; me.inv = 0; W.hide = 1; render(dt); W.hide = 0; S.pets.on = pl; }
 // 房主切到背景時用 Worker 計時，桌機上隊友不會卡住
 try { const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),50)'], { type: 'text/javascript' }))); let lt = 0; w.onmessage = () => { const n = performance.now(); if (document.hidden && running && Net.role !== 'solo') { const d = Math.min(.1, (n - lt) / 1000); try { tick(d / 2); tick(d / 2); } catch (e) { } } lt = n; }; } catch (e) { }
 
@@ -1517,7 +1660,7 @@ $('#team').insertAdjacentHTML('afterbegin', ic('team')); $('#gear').innerHTML = 
 load(); me.cls = S.cls || 'hunter'; me.st = calc(me.cls); me.hp = me.st.hp; W.decal = []; resize();
 requestAnimationFrame(() => setTimeout(() => { buildArt(); loadArt(); if (hasArt('bg/title')) $('#tbg').style.backgroundImage = `url(${artUrl('bg/title')})`; $('#go').textContent = S.cls ? '繼續冒險' : '進入裂隙'; $('#go').disabled = false; if (S.cls) $('#tinfo').textContent = `${CLS[S.cls].n}　Lv.${hero().lv}　${campN() >= 40 ? '主線完成' : '進度 ' + STAGES[campN()].id}`; }, 30)); requestAnimationFrame(loop);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
-if (new URLSearchParams(location.search).get('dev') === 'ember') window.__g = { W, me, mates, Net, UI, ACT, step, get S() { return S; }, set S(v) { S = v; }, calc, restat, best, spawn, STAGES, STG, BOON, BK, PW, giveBoon, stageRoom, dailyRoom, endRoom, tutRoom, startSpec, startStage, stageClear, campN, goals, claimable, nextSpec, W0: () => scene, misGoal, hurt, onHitFx, codAll, ART, Im, goHub, ev, daily, refreshPw, mates, MIS, TALK, onDeath, tick, hitMe, novaFx, makeItem, gainXp, cast, input, V, pay, forgeCost, skPts, starPts, STARS, skillKeys, petCost, save, sanSave, drop };
+if (new URLSearchParams(location.search).get('dev') === 'ember') window.__g = { W, me, mates, Net, UI, ACT, step, get S() { return S; }, set S(v) { S = v; }, calc, restat, best, spawn, STAGES, STG, BOON, BK, PW, giveBoon, stageRoom, dailyRoom, endRoom, tutRoom, startSpec, startStage, stageClear, campN, goals, claimable, nextSpec, W0: () => scene, misGoal, hurt, onHitFx, codAll, ART, Im, goHub, ev, daily, refreshPw, mates, MIS, TALK, onDeath, tick, hitMe, novaFx, makeItem, gainXp, cast, input, V, sdf, nav, see, genMap, onGo, setWalk, stride, clampRoom, misInit, seeded, pay, forgeCost, skPts, starPts, STARS, skillKeys, petCost, save, sanSave, drop };
 })();</script>
 </body>
 </html>
