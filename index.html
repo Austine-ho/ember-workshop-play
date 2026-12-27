@@ -139,8 +139,10 @@ h3{font-size:1.05rem;line-height:1.3}h3 small{color:var(--mu);font-weight:500}h4
 .sg6{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem}.sg6 div{display:grid;justify-items:center;align-content:center;gap:.2rem;min-height:6.4rem;border-radius:.6rem;border:1px solid var(--ln);background:rgba(6,18,22,.7)}.sg6 small{font-size:.68rem}.sg6 .rw6{flex-direction:column;gap:0}.sg6 .gi{width:2.2rem;height:2.2rem}.sg6 .ok{opacity:.4}.sg6 .nw{border-color:var(--amb);box-shadow:0 0 0 1px var(--amb)}
 .st6 span{display:block;color:var(--mu);font-size:.66rem}.st6 .ok{color:#7ff0b0}
 .box .btn.sm,.mt6 button{min-height:2.5rem}
-.hh.h8 .gi{width:1.75rem;height:1.75rem}.hh.h8>small:first-child{display:none}.mt b{font-size:clamp(.6rem,1.45vw,.8rem);white-space:nowrap;letter-spacing:-.02em}
+.hh.h8 .gi{width:1.75rem;height:1.75rem}.hh.h8>small:first-child{display:none}.mt b{font-size:clamp(.6rem,1.25vw,.8rem);white-space:nowrap;letter-spacing:-.02em}
 .mt small{white-space:nowrap}@media(max-width:700px){.hh.h8{left:58%;gap:.1rem}.hh.h8 .gi{width:1.4rem;height:1.4rem}.say{left:calc(15.5rem + var(--sl))}.mt{gap:.2rem}.mt button:not(.cx){padding:.25rem .2rem}}
+.sbr{padding-right:.55rem}#phead{position:relative;z-index:2;pointer-events:none}#phead>*{pointer-events:auto}#panel.t-star #pcur{pointer-events:none}
+.cx{flex:none}.mt button:not(.cx){min-width:0;overflow:hidden;padding:.25rem .15rem}
 </style>
 </head>
 <body>
@@ -498,8 +500,10 @@ const codTiers = (k, s = S) => { const n = s.cod[k] || 0, b = MON[k].boss ? 20 :
 const codAll = (s = S) => Object.keys(LORE).reduce((a, k) => a + codTiers(k, s), 0);
 const cnt = (k, n = 1) => { S.stat[k] = (S.stat[k] || 0) + n; };
 const dayNo = () => { const d = new Date(); return Math.floor((Date.now() - d.getTimezoneOffset() * 6e4) / 864e5); };
-function daily() { // 每日委託：時鐘只往前走
-  const d = dayNo(); if (!S.day || d > S.day.d) { const R = seeded(d * 31 + 7), p = DAILY.map((_, i) => i).sort(() => R() - .5).slice(0, 5); S.day = { d, q: p.map(i => [i, S.stat[DAILY[i][1]] || 0, 0]), box: 0, run: 0 }; save(); } return S.day;
+// 記錄的日期 a 比今天 d 早＝新的一天；超前超過一天＝手機時間曾經調錯，也要重新開始，不然會一直鎖到那天
+const newDay = (a, d) => !(a >= d && a <= d + 1);
+function daily() { // 每日委託
+  const d = dayNo(); if (!S.day || newDay(S.day.d, d)) { const R = seeded(d * 31 + 7), p = DAILY.map((_, i) => i).sort(() => R() - .5).slice(0, 5); S.day = { d, q: p.map(i => [i, S.stat[DAILY[i][1]] || 0, 0]), box: 0, run: 0 }; save(); } return S.day;
 }
 const dProg = q => Math.min(DAILY[q[0]][2], (S.stat[DAILY[q[0]][1]] || 0) - q[1]);
 const achNext = i => { const t = S.ach[i] || 0; return t < ACH[i][2].length ? ACH[i][2][t] : 0; };
@@ -737,7 +741,8 @@ function sanSave(d) {
   san6(o, d); return o;
 }
 const skillKeys = k => [...CLS[k].sk.map(s => s.k), 'p1', 'p2', 'p3', 'p4'];
-function load() { let d = null; try { d = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { } S = sanSave(d); }
+// 存檔讀不出來時，先把壞掉的原文留著，再改用上次成功開啟時的備份，不可以直接從零開始蓋掉
+function load() { const rd = k => { let t = null; try { t = localStorage.getItem(k); const d = JSON.parse(t); return d && typeof d === 'object' && own(CLS, d.cls) ? [d, t] : [null, t]; } catch (e) { return [null, t]; } }; let [d, t] = rd(SAVE_KEY); try { if (d) localStorage.setItem(SAVE_KEY + '_bak', t); else { d = rd(SAVE_KEY + '_bak')[0]; if (d && t) localStorage.setItem(SAVE_KEY + '_bad', t); } } catch (e) { } S = sanSave(d); }
 let saveWarn = 0;
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { if (!saveWarn++) UI.toast('無法存檔：瀏覽器空間不足或處於無痕模式'); } }
 const hero = () => S.heroes[S.cls];
@@ -1438,12 +1443,13 @@ const Net = {
   async host() {
     if (this.busy) return; this.busy = true; this.stop(true); this.busy = true; const tok = ++this.tok; UI.team();
     try {
-      await this.lib(); for (let k = 0; ; k++) {
+      await this.lib(); if (tok !== this.tok) return; for (let k = 0; ; k++) {
         const code = Array.from({ length: 6 }, () => pick([...CODE_AB])).join('');
-        try { await this.open(PFX + code); this.code = code; break; } catch (e) { if (e.type !== 'unavailable-id' || k > 3) throw e; }
+        try { await this.open(PFX + code); this.code = code; break; } catch (e) { if (tok !== this.tok || e.type !== 'unavailable-id' || k > 3) throw e; }
       } if (tok !== this.tok) return;
       this.role = 'host'; me.pid = 0; const p = this.peer; p.on('connection', c => this.accept(c)); p.on('disconnected', () => { if (!p.destroyed && this.peer === p) setTimeout(() => { if (!p.destroyed && p.disconnected) p.reconnect(); }, 1500); }); UI.toast('房間已建立：' + this.code);
-    } catch (e) { if (tok === this.tok) { this.stop(true); UI.toast(this.err(e)); } } this.busy = false; UI.team(); UI.dirty = 1;
+    } catch (e) { if (tok !== this.tok) return; this.stop(true); UI.toast(this.err(e)); } this.busy = false; // 已經取消的舊嘗試不可以動到新的連線狀態
+    UI.team(); UI.dirty = 1;
   },
   open(id) { return new Promise((ok, no) => { const p = this.peer = id ? new Peer(id, { debug: 0 }) : new Peer({ debug: 0 }); const t = setTimeout(() => { p.destroy(); no({ type: 'network' }); }, 15000); p.once('open', () => { clearTimeout(t); ok(p); }); p.on('error', e => { clearTimeout(t); no(e); if (this.onErr) this.onErr(e); }); }); },
   accept(c) {
@@ -1472,10 +1478,10 @@ const Net = {
     code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 6) return UI.toast('請輸入 6 碼房間代碼'); if (this.busy) return;
     this.stop(true); this.busy = true; const tok = ++this.tok; UI.team();
     try {
-      await this.lib(); await this.open(); if (tok !== this.tok) return;
+      await this.lib(); if (tok !== this.tok) return; await this.open(); if (tok !== this.tok) return;
       await new Promise((ok, no) => { const c = this.link = this.peer.connect(PFX + code, { reliable: true, serialization: 'json', metadata: { v: VER } }); const t = setTimeout(() => no({ type: 'webrtc' }), 20000); this.onErr = e => { clearTimeout(t); no(e); }; c.on('data', d => { this.lastRx = performance.now(); if (d.t === 'wel') { clearTimeout(t); this.role = 'client'; this.code = code; me.pid = num0(d.pid, 1, 3, 1); mates.clear(); if (d.sp) { loadRoom(sanSpec(d.sp)); if (d.ph !== 'road' && ['hunt', 'boss', 'clear'].includes(d.ph)) { onGo(); W.ph = d.ph; } } else goHub(); ok(); } else if (d.t === 'no') { clearTimeout(t); no({ message: String(d.r) }); } else if (this.role === 'client') try { this.fromHost(d); } catch (e) { } }); c.on('close', () => { if (this.link === c && this.role === 'client') this.lost('房主已離開，回到單人模式'); }); });
       UI.toast('已加入房間 ' + code); UI.close(); if (scene === 'hub') UI.hub();
-    } catch (e) { if (tok === this.tok) { this.stop(true); UI.toast(this.err(e)); } } this.onErr = null; this.busy = false; UI.team(); UI.dirty = 1;
+    } catch (e) { if (tok !== this.tok) return; this.stop(true); UI.toast(this.err(e)); } this.onErr = null; this.busy = false; UI.team(); UI.dirty = 1;
   },
   fromHost(d) {
     if (Array.isArray(d.e)) for (const e of d.e) if (Array.isArray(e)) applyEv(e);
@@ -2150,7 +2156,7 @@ function idlePay(h) { // 依時數發放，回傳內容
 // ----- 派遣 -----
 const DJOB = [['送信到邊境哨站', 'gold', 'swift'], ['採集發光菌菇', 'dust', 'wise'], ['護送商隊過沙漠', 'gold', 'guard'], ['打撈沉船貨艙', 'frag', 'lucky'], ['修理風車塔', 'core', 'wise'], ['尋找走失的礦工', 'pick', 'swift'], ['鎮守爐心礦脈', 'core', 'guard'], ['調查夜裡的歌聲', 'frag', 'wise'], ['替夜市點燈', 'dust', 'fire'], ['拾回掉落的蛋', 'egg', 'lucky'], ['驅趕偷寶鼠', 'gold', 'fire'], ['繪製雲海航線', 'dust', 'swift']];
 const DHR = [1, 2, 4, 8, 4, 8], DMAX = 3;
-function jobs() { const d = dayNo(); if (S.dsp.d < d) { S.dsp.d = d; S.dsp.ok = [0, 0, 0, 0, 0, 0]; } const R = seeded(S.dsp.d * 53 + 11), l = DJOB.map((_, i) => i).sort(() => R() - .5).slice(0, 6); return l.map((j, i) => ({ i, j, h: DHR[i] })); }
+function jobs() { const d = dayNo(); for (const r of S.dsp.r) r.e = Math.min(r.e, now() + r.h * H1); if (newDay(S.dsp.d, d)) { S.dsp.d = d; S.dsp.ok = [0, 0, 0, 0, 0, 0]; } const R = seeded(S.dsp.d * 53 + 11), l = DJOB.map((_, i) => i).sort(() => R() - .5).slice(0, 6); return l.map((j, i) => ({ i, j, h: DHR[i] })); }
 const jobRw = (j, h, m = 1) => { const r = idleRate(), k = DJOB[j][1], f = v => Math.max(1, Math.round(v * m)); return { gold: { gold: f(r.gold * h * .5) }, dust: { dust: f(r.dust * h * .7) }, core: { core: f(.6 + h * .55) }, frag: { frag: f(1 + h * .7) }, pick: { pick: f(3 + h * 1.5) }, egg: { ['e' + (h > 3 ? 1 : 0)]: 1 } }[k]; };
 const RWN = { gold: ['ui/gold', '金幣'], dust: ['ui/dust', '星塵'], core: ['ui/core', '星核'], frag: ['ui/frag', '遺物碎片'], pick: ['ui/pick', '十字鎬'], e0: ['egg/egg0', '齒輪蛋'], e1: ['egg/egg1', '星紋蛋'], e2: ['egg/egg2', '星輝蛋'] };
 const rwT = r => Object.entries(r).map(([k, v]) => `<span class="rw6">${gi(RWN[k][0])}${fmt(v)}</span>`).join('');
@@ -2158,7 +2164,7 @@ function give(r, m = '獲得') { for (const k in r) { if (k === 'pick') { mine()
 
 // ----- 資源副本 -----
 const DUN = [{ n: '齒輪金庫', ks: ['collect', 'bounty'], ci: 0, bi: 5, d: '大量金幣', ic: 'gold' }, { n: '星塵花園', ks: ['survive', 'seal'], ci: 1, bi: 6, d: '大量星塵', ic: 'dust' }, { n: '爐心礦脈', ks: ['defend', 'nest'], ci: 3, bi: 8, d: '星核與遺物碎片', ic: 'core' }, { n: '試煉兵器庫', ks: ['hunt', 'boss'], ci: 2, bi: 7, d: '三件史詩以上裝備', ic: 'sets' }], DUNX = 2;
-const dun = () => { const d = dayNo(); if (S.dun.d < d) S.dun = { d, c: [0, 0, 0, 0] }; return S.dun; };
+const dun = () => { const d = dayNo(); if (newDay(S.dun.d, d)) S.dun = { d, c: [0, 0, 0, 0] }; return S.dun; };
 function dunRoom(k, i, b) { const D = DUN[k]; return { ...mapS(D.ks), mi: i, m: 'dun', s: 'E', dg: k, h: 0, i, n: D.ks.length, k: D.ks[i], f: Math.max(4, campN()), ci: D.ci, bi: D.bi, b: b || '', mu: '', af: Math.min(5, Math.floor(campN() / 6)), df: S.set.df || 0, sd: rint(1, 1e6) }; }
 function dunReward(p, rw) { // 每日前兩次給完整獎勵
   const d = dun(), full = d.c[p.dg] < DUNX, r = idleRate(), m = (full ? 1 : .15) * dfOf().rw; if (full) d.c[p.dg]++; cnt('dun');
@@ -2167,7 +2173,7 @@ function dunReward(p, rw) { // 每日前兩次給完整獎勵
 
 // ----- 世界首領：每週一位，90 秒打出最高傷害 -----
 const WB_T = 90, WBT = [.3, .7, 1.2, 2, 3, 4.5, 7], WBR = [{ core: 3 }, { dust: 150, e0: 1 }, { core: 5, frag: 3 }, { core: 8, e1: 1 }, { core: 10, frag: 6 }, { core: 14, e1: 1 }, { core: 20, frag: 10, e2: 1 }], WBN = ['銅', '銀', '金', '白金', '星鑽', '蒼穹', '傳奇'];
-const wb = () => { const w = wkNo(); if (S.wb.w < w) S.wb = { w, best: 0, c: 0 }; return S.wb; }, wbCi = () => wkNo() % NCH;
+const wb = () => { const w = wkNo(); if (newDay(S.wb.w, w)) S.wb = { w, best: 0, c: 0 }; return S.wb; }, wbCi = () => wkNo() % NCH;
 function wbRoom() { const ci = wbCi(); return { ...mapS(['boss']), mi: 0, m: 'wb', s: 'E', h: 0, i: 0, n: 1, k: 'boss', f: Math.max(8, campN()), ci, bi: mapBi(ci, 7), b: '', mu: '', af: 0, df: 0, sd: rint(1, 1e6) }; }
 function wbEnd(d, base) { // 以「同等級首領的血量倍數」計段位，等級提升也不會失準
   if (W.ph === 'over' || !W.sp || W.sp.m !== 'wb') return; W.ph = 'over'; W.en = []; W.es = []; W.zones = []; for (const l of W.loot) takeLoot(l); W.loot = []; const o = wb(), s = d / base, nb = s > o.best, t = WBT.filter(x => s >= x).length, got = {}; o.best = Math.max(o.best, s); cnt('wb');
@@ -2190,9 +2196,9 @@ function dig(i, got = {}) { // 回傳是否有敲到
 }
 
 // ----- 簽到、每週挑戰 -----
-const SIGN = [{ e0: 1 }, { dust: 80 }, { core: 5 }, { pick: 15 }, { frag: 5 }, { e1: 1 }, { e2: 1, core: 10 }], signed = () => S.sign.d >= dayNo();
+const SIGN = [{ e0: 1 }, { dust: 80 }, { core: 5 }, { pick: 15 }, { frag: 5 }, { e1: 1 }, { e2: 1, core: 10 }], signed = () => !newDay(S.sign.d, dayNo());
 const WEEKQ = [['擊敗 2500 隻怪物', 'kill', 2500, { core: 8 }], ['通過 20 個關卡', 'stage', 20, { core: 8 }], ['完成 8 次派遣', 'disp', 8, { dust: 300 }], ['挖開 150 格礦坑', 'dig', 150, { frag: 8 }], ['通過 8 次資源副本', 'dun', 8, { core: 8 }], ['打斷 20 次破綻', 'break', 20, { frag: 6 }], ['擊敗 15 隻首領', 'boss', 15, { core: 8 }], ['救出 5 位旅人', 'rescue', 5, { dust: 300 }], ['完美閃避 20 次', 'dodge', 20, { frag: 6 }]];
-function weekly() { const w = wkNo(); if (!S.wq || S.wq.w < w) { const R = seeded(w * 77 + 3), p = WEEKQ.map((_, i) => i).sort(() => R() - .5).slice(0, 5); S.wq = { w, q: p.map(i => [i, S.stat[WEEKQ[i][1]] || 0, 0]), box: 0 }; } return S.wq; }
+function weekly() { const w = wkNo(); if (!S.wq || newDay(S.wq.w, w)) { const R = seeded(w * 77 + 3), p = WEEKQ.map((_, i) => i).sort(() => R() - .5).slice(0, 5); S.wq = { w, q: p.map(i => [i, S.stat[WEEKQ[i][1]] || 0, 0]), box: 0 }; } return S.wq; }
 const wProg = q => Math.min(WEEKQ[q[0]][2], (S.stat[WEEKQ[q[0]][1]] || 0) - q[1]);
 const claimW = () => weekly().q.map((q, i) => !q[2] && wProg(q) >= WEEKQ[q[0]][2] ? 'w' + i : 0).filter(Boolean);
 function claimWk(i, m) { const o = weekly(), q = o.q[i]; if (!q || q[2] || wProg(q) < WEEKQ[q[0]][2]) return 0; q[2] = 1; give(WEEKQ[q[0]][3], m === 0 ? '' : '獲得'); if (!o.box && o.q.every(q => q[2])) { o.box = 1; S.egg[2]++; UI.toast('每週挑戰全部完成，獲得星輝蛋！'); } return 1; }
@@ -2225,7 +2231,7 @@ Object.assign(UI, {
     return `<div class="col pl6"><div class="row sb"><h3>夥伴 <small>${own1} / ${PLK.length}　圖鑑加成 攻擊與生命 +${Object.values(S.pals).reduce((a, p) => a + p.s, 0)}%</small></h3></div><div class="scroll pg6">${cell('capy', `<img src="${artUrl('obj/capy')}" alt="">`, 1, S.pets.capy, 0)}${cell('turret', `<img src="${artUrl('obj/turret')}" alt="">`, 1, S.pets.turret, 0)}${PLK.map(k => cell(k, palPic(k), S.pals[k], S.pals[k] && S.pals[k].l, PALS[k].q)).join('')}</div><div class="eg6">${EGG.map((e, i) => `<button data-a="hatch" data-v="${i}" ${S.egg[i] ? '' : 'disabled'}>${gi('egg/egg' + i)}<b>${e[0]} ×${S.egg[i]}</b><small>${e[1].map((w, q) => w ? `${PQ[q][0]} ${w}%` : '').filter(Boolean).join('・')}</small></button>`).join('')}</div></div><div class="col pd6">${r}</div>`;
   },
   hatched(r, e) { const P = PALS[r.k]; this.modal(`<div class="ht6"><div class="ray" style="--k:${PQ[P.q][1]}"></div><div class="eg">${gi('egg/egg' + e)}</div><div class="pp">${palPic(r.k)}</div><b style="color:${PQ[P.q][1]}">${PQ[P.q][0]}・${P.n}</b><p>${r.nw ? '新夥伴加入！' + P.d : `已經有${P.n}了，升星進度 +1`}</p><div class="row cen">${S.egg[e] ? `<button class="btn ghost" data-a="hatch" data-v="${e}">再孵一顆（剩 ${S.egg[e]}）</button>` : ''}<button class="btn" data-a="x">收下</button></div></div>`, 'small'); Snd.play(P.q > 1 ? 'epic' : 'loot'); },
-  idle(first) { const h = idleMs() / H1, r = idleRate(), fq = S.fq < dayNo(); this.modal(`${hd6(first ? '歡迎回來' : '掛機寶箱', `最多累積 ${IDLE_H} 小時`)}<div class="id6">${gi('ui/idle')}<div><p>工坊的夥伴們替你守著爐火 <b class="hl">${clk(h * H1)}</b></p><div class="rwl">${rwT({ gold: Math.floor(r.gold * h), dust: Math.floor(r.dust * h), ...(h >= 4 ? { core: Math.floor(h / 4) } : {}), ...(h >= 8 ? { e0: 1 } : {}) })}<span class="rw6">經驗 ${fmt(r.xp * h)}</span>${h >= 2 ? `<span class="rw6">裝備 ×${Math.floor(h / 2)}</span>` : ''}</div><p class="mut">每小時：金幣 ${fmt(r.gold)}、星塵 ${fmt(r.dust)}、經驗 ${fmt(r.xp)}。每 2 小時 1 件裝備、4 小時 1 星核、8 小時 1 顆蛋。通過越多關卡，收益越高。</p></div></div><div class="row end"><button class="btn ghost" data-a="idfast" ${fq ? '' : 'disabled'}>${fq ? '每日免費快轉 2 小時' : '今日已快轉'}</button><button class="btn" data-a="idget" ${h >= .05 ? '' : 'disabled'}>領取</button></div>`, '', 'idle'); },
+  idle(first) { const h = idleMs() / H1, r = idleRate(), fq = newDay(S.fq, dayNo()); this.modal(`${hd6(first ? '歡迎回來' : '掛機寶箱', `最多累積 ${IDLE_H} 小時`)}<div class="id6">${gi('ui/idle')}<div><p>工坊的夥伴們替你守著爐火 <b class="hl">${clk(h * H1)}</b></p><div class="rwl">${rwT({ gold: Math.floor(r.gold * h), dust: Math.floor(r.dust * h), ...(h >= 4 ? { core: Math.floor(h / 4) } : {}), ...(h >= 8 ? { e0: 1 } : {}) })}<span class="rw6">經驗 ${fmt(r.xp * h)}</span>${h >= 2 ? `<span class="rw6">裝備 ×${Math.floor(h / 2)}</span>` : ''}</div><p class="mut">每小時：金幣 ${fmt(r.gold)}、星塵 ${fmt(r.dust)}、經驗 ${fmt(r.xp)}。每 2 小時 1 件裝備、4 小時 1 星核、8 小時 1 顆蛋。通過越多關卡，收益越高。</p></div></div><div class="row end"><button class="btn ghost" data-a="idfast" ${fq ? '' : 'disabled'}>${fq ? '每日免費快轉 2 小時' : '今日已快轉'}</button><button class="btn" data-a="idget" ${h >= .05 ? '' : 'disabled'}>領取</button></div>`, '', 'idle'); },
   idGot(o, h) { this.modal(`${hd6('獲得掛機獎勵')}<div class="rwl big6">${rwT({ gold: o.gold, dust: o.dust, ...(o.core ? { core: o.core } : {}), ...(o.egg ? { e0: o.egg } : {}) })}<span class="rw6">經驗 ${fmt(o.xp)}</span></div>${o.its.length ? `<div class="row wrap">${o.its.map(i => tile(i, { a: 'none' })).join('')}</div>` : ''}<div class="row end"><button class="btn" data-a="x">收下</button></div>`, 'small'); },
   dsp() {
     const J = jobs(), run = S.dsp.r, free = Object.keys(S.pals).filter(k => !S.team.includes(k) && !run.some(r => r.p === k)); if (this.dj == null || S.dsp.ok[this.dj]) { const q = J.find(q => !S.dsp.ok[q.i]); this.dj = q ? q.i : null; } const c = this.dj == null ? null : J[this.dj];
@@ -2241,7 +2247,7 @@ Object.assign(ACT, {
   plsel(v) { UI.pl = v; UI.panel(); }, plteam(v) { const t = S.team; if (t.includes(v)) S.team = t.filter(k => k !== v); else { if (S.dsp.r.some(r => r.p === v)) return; if (t.length > 1) t.shift(); t.push(v); } restat(); UI.panel(); save(); },
   plup(v) { const p = S.pals[v]; if (p && p.l < 100 && pay(palCost(p))) { p.l++; restat(); Snd.play('forge'); save(); } UI.panel(); }, plstar(v) { const p = S.pals[v], n = STARN[p.s - 1]; if (!n || p.f < n) return; p.f -= n; p.s++; restat(); Snd.play('epic'); UI.toast(`${PALS[v].n} 升到 ${p.s} 星！`); UI.panel(); save(); },
   hatch(e) { e = +e; const r = hatch(e); if (!r) return UI.toast('沒有這種蛋了'); UI.pl = r.k; if (UI.tab) UI.panel(); UI.hatched(r, e); },
-  idle() { if (lock6('idle')) return; UI.idle(); }, idget() { const h = idleMs() / H1; if (h < .05) return; S.idt = now(); UI.idGot(idlePay(h)); UI.dirty = 1; Snd.play('epic'); }, idfast() { if (S.fq >= dayNo()) return; S.fq = dayNo(); UI.idGot(idlePay(2)); UI.dirty = 1; Snd.play('epic'); },
+  idle() { if (lock6('idle')) return; UI.idle(); }, idget() { const h = idleMs() / H1; if (h < .05) return; S.idt = now(); UI.idGot(idlePay(h)); UI.dirty = 1; Snd.play('epic'); }, idfast() { if (!newDay(S.fq, dayNo())) return; S.fq = dayNo(); UI.idGot(idlePay(2)); UI.dirty = 1; Snd.play('epic'); },
   dspui() { if (lock6('disp')) return; UI.dj = null; UI.dsp(); }, dssel(v) { UI.dj = +v; UI.dsp(); },
   dsgo(k) { const q = jobs()[UI.dj]; if (!q || S.dsp.ok[q.i] || S.dsp.r.length >= DMAX || S.team.includes(k) || !S.pals[k] || S.dsp.r.some(r => r.p === k)) return; S.dsp.ok[q.i] = 1; S.dsp.r.push({ j: q.j, h: q.h, p: k, e: now() + q.h * H1 }); UI.toast(`${PALS[k].n} 出發了，${q.h} 小時後回來`); save(); UI.dsp(); },
   dsget(i) { const r = S.dsp.r[+i]; if (!r || r.e > now()) return; S.dsp.r.splice(+i, 1); const p = S.pals[r.p], m = (PALS[r.p].t === DJOB[r.j][2] ? 1.5 : 1) * (1 + .1 * (p.s - 1)); cnt('disp'); give(jobRw(r.j, r.h, m), PALS[r.p].n + ' 帶回'); Snd.play('loot'); save(); UI.dsp(); },
