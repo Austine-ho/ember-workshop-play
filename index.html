@@ -280,7 +280,7 @@ const CAP = { cr: 100, as: 150, cdr: 50, dr: 65, ls: 6, ms: 50 };
 const CLS = {
   hunter: {
     n: '星骸獵人', en: 'HUNTER', c: '#f0a63a', role: '靈活遠程・多重彈道', desc: '高攻速雙槍連射貫穿怪群，天生掉寶率更高。', team: '持續輸出、掉寶加成', bars: [4, 2, 4],
-    atk: 21, hp: 400, rate: 2.3, range: 400, spd: 230, base: { cr: 12, cd: 80, drop: 15, dr: 12 },
+    atk: 21, hp: 400, rate: 2.3, range: 400, spd: 230, base: { cr: 12, cd: 80, drop: 15 },
     sk: [{ k: 'h1', n: '浮游砲齊射', d: '構裝體發出扇形光束，貫穿整排怪物。', m: 2.1, cd: 5, en: 25 }, { k: 'h2', n: '超載熔焰環', d: '向四周擴散琥珀火環並使敵人持續燃燒。', m: 4.6, cd: 10, en: 40 }],
     ps: [{ k: 'p1', n: '拾荒者直覺', s: 'drop', v: 6 }, { k: 'p2', n: '多重彈道', s: 'bas', v: 7 }, { k: 'p3', n: '弱點瞄準', s: 'cr', v: 1.5 }, { k: 'p4', n: '過載彈匣', s: 'as', v: 3 }]
   },
@@ -776,7 +776,8 @@ function calc(cls = S.cls, swap) {
   if (C.fury) { t.fury = Math.max(0, t.dr - C.base.dr) * C.fury[0] + t.hpp * C.fury[1]; t.skd += t.fury; t.bas += t.fury; } // 熔爐之怒：防禦詞條轉成傷害，拿到偏防禦的裝備也不會打不動
   t.atk = atk * (1 + t.atkp / 100); t.hp = hp * (1 + t.hpp / 100);
   const dps = t.atk * (1 + t.cr / 100 * t.cd / 100) * (1 + t.as / 100 * .6 + t.bas / 250) * (1 + t.skd / 160) * (1 + t.cdr / 160 + t.eng / 500 + t.vuln / 300 + t.aoe / 300 + t.chain / 12), ehp = t.hp / (1 - t.dr / 100) * (1 + t.ls * .08);
-  t.pow = Math.floor(dps * 1.6 + ehp * .35 * (1 + upow(h, swap) * .06) + (t.gold + t.drop + t.ms + t.xp) * .4 * SCALE); return t;
+  // 攻擊與生存用乘的：各提升一成就各有固定比重。以前用加的，後期生命只佔戰力 1.5%，「一鍵裝備」會一直留著低等防具
+  t.pow = Math.floor(2 * Math.pow(dps, .6) * Math.pow(ehp, .4) * (1 + upow(h, swap) * .02) * (1 + (t.gold + t.drop + t.ms + t.xp) * .0005)); return t;
 }
 const upow = (h, swap) => SK.reduce((a, s) => { const it = swap && s in swap ? swap[s] : h.eq[s]; return a + (it && it.u ? 1 : 0); }, 0);
 const pwOf = (k, h, swap) => (W.boons[k] || 0) + SK.reduce((a, s) => { const it = swap && s in swap ? swap[s] : h.eq[s]; return a + (it && it.u === k ? 1 : 0); }, 0);
@@ -897,7 +898,7 @@ function spawn(k, x, y, el, mb) {
   e.mhp = e.hp = M.hp * mobHp(f) * (mb ? 34 * 90 / M.hp : el ? 5 : M.boss ? 4.6 : 1) * (e.af === 2 && !mb ? 1.7 : 1) * (mu === 'swarm' && !M.boss ? .75 : 1) * co * (f < 3 ? .8 : 1) * (1 + .85 * up4); e.dmg = M.dmg * mobDmg(f) * (el ? 1.5 : 1) * (mu === 'eclipse' ? 1.2 : 1) * (1 + .22 * up4); if (W.sp.m !== 'tut') { const D = dfOf(), T = tough(f); e.mhp = e.hp *= T[0] * D.hp; e.dmg *= T[1] * D.dmg; } if (el) e.h *= 1.35; clampRoom(e, e.r); W.en.push(e); return e;
 }
 // 難度曲線：[生命, 傷害] 倍率，隨關卡等級變化
-const TGH = [[1, 1, 3], [3, 1.15, 7.5], [8, 1.3, 13], [16, 1.35, 10], [24, 1.3, 4.4], [32, 1.1, 1.9], [40, 1, 1.1]];
+const TGH = [[1, 1, 3], [3, 1.15, 7.5], [8, 1.3, 13], [16, 1.35, 10], [24, 1.3, 5.2], [32, 1.1, 2.6], [40, 1, 1.6]];
 const tough = f => { const i = clamp(TGH.findIndex(q => q[0] >= f), 1, 6), a = TGH[f >= 40 ? 6 : i - 1], b = TGH[f >= 40 ? 6 : i], u = b === a ? 0 : (f - a[0]) / (b[0] - a[0]); const d = f > 40 && !(W.sp && W.sp.m === 'end') ? Math.min(24, f - 40) : 0, m = d === 24 ? f - 64 : 0; // 40 關後裝備成長追不上怪物原本的倍率，這裡補回來，讓「一擊佔血量幾成」維持在同一個範圍；無盡裂隙不補，本來就是比極限
   return [lerp(a[1], b[1], u) * Math.exp(-.07 * d + .0007 * d * d - .06 * m), lerp(a[2], b[2], u) * Math.exp(-.06 * d - .0022 * d * d - .1 * m)]; };
 function updEnemies(dt) {
@@ -1274,7 +1275,7 @@ function autoMove(dt) {
   if (W.ph === 'road' && (!T || dist(T, me) - T.r > 440 || T.k === 'thief' || !see(me, T))) { // 沿路前進，順便撿路邊的東西
     if (L.length && dist(L[0], me) < 420) return to(L[0], 20); let b = null, bd = 1e9; for (const p of W.poi || []) { if (p.on || p.t === 'cage' && W.en.some(e => dist(e, p) < 380) || me.skip[p.id] > 9 || (p.t === 'shrine' && W.buf)) continue; const d = dist(p, me); if (d < (p.t === 'crate' ? 260 : 680) && d < bd) { bd = d; b = p; } } if (b) { me.skip[b.id] = (me.skip[b.id] || 0) + dt; return to(b, 5); } return to(misGoalC(), 5);
   }
-  const G = misGoal(), mk = W.ms && W.ms.k; if (G && me.hp > me.st.hp * .3) { if (mk === 'collect') return to(G, 5); if (mk === 'seal') { if (dist(G, me) > 108) return to(G, 5); if (S.cls !== 'breaker' || !T || dist(T, G) > 110) { const a = Math.atan2(me.y - G.y, me.x - G.x) + (Math.sin(W.t * .45) > 0 ? .7 : -.7); return to({ x: G.x + Math.cos(a) * 88, y: G.y + Math.sin(a) * 88 }, 8); } } if (mk === 'nest' && (!T || dist(T, me) > 150 || T === G || S.cls === 'breaker')) return to(G, S.cls === 'breaker' ? 70 : CLS[S.cls].range * .6); if ((mk === 'escort' && dist(G, me) > 150) || (mk === 'defend' && dist(G, me) > 280)) return to(G, 40); }
+  const G = misGoal(), mk = W.ms && W.ms.k; if (G && me.hp > me.st.hp * .3) { if (mk === 'collect') return to(G, 5); if (mk === 'seal') { if (dist(G, me) > 108) return to(G, 5); if (S.cls !== 'breaker' || !T || dist(T, G) > 110) { const a = Math.atan2(me.y - G.y, me.x - G.x) + (Math.sin(W.t * .45) > 0 ? .7 : -.7); return to({ x: G.x + Math.cos(a) * 88, y: G.y + Math.sin(a) * 88 }, 8); } } if (mk === 'nest' && (!T || dist(T, me) > 150 || T === G || S.cls === 'breaker')) return to(G, S.cls === 'breaker' ? 70 : CLS[S.cls].range * .6); if (mk === 'bounty' && (dist(G, me) > (S.cls === 'breaker' ? 90 : CLS[S.cls].range * .7) || !see(me, G))) return to(G, 5); if ((mk === 'escort' && dist(G, me) > 150) || (mk === 'defend' && dist(G, me) > 280)) return to(G, 40); }
   if (!T) return to(curA().c, 160);
   const C = CLS[S.cls], d = dist(T, me) - T.r, a = Math.atan2(T.y - me.y, T.x - me.x);
   if (d > 60 && !see(me, T)) return to(T, 5); if (S.cls === 'breaker') return d > 62 ? [Math.cos(a), Math.sin(a)] : [0, 0];
